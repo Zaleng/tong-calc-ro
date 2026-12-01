@@ -51617,6 +51617,69 @@
       ]
     }
   },
+  "24911": {
+    "id": 24911,
+    "aegisName": "Gale_Shadow_Pendant",
+    "name": "Gale Shadow Pendant",
+    "unidName": "Shadow Pendant",
+    "resName": "Gale_Shadow_Pendant",
+    "description": "สร้อยคอศักดิ์สิทธิ์ที่กล่าวกันว่าปกป้องผู้สวมใส่ ดึงศักยภาพของผู้สวมใส่ออกมา\r\nเพิ่ม Damage สกิล Gale Storm 5%\r\nทุก ๆ การอัพเกรด 2 ขั้น ATK + 10\r\nทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damage สกิล Gale Storm ขึ้นอีก 1%\r\n \r\n^ffffff<NAVI>^4D4DFF[Shadow Spellbook]^000000<INFO>itemmall,41,63,0,100,0,0</INFO></NAVI>^000000 \r\nสามารถมอบ Random Option ด้วย Shadow Essence 2 ea ได้\r\nประเภท : ^777777Shadow Equipment^000000\r\nตำแหน่ง : ^777777Pendant^000000 น้ำหนัก : ^7777770^000000\r\nเลเวลที่ต้องการ : ^777777200^000000\r\nอาชีพที่ใส่ได้ : ^777777Windhawk^000000",
+    "slots": 0,
+    "itemTypeId": 10,
+    "itemSubTypeId": 530,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": 0,
+    "requiredLevel": 200,
+    "location": "AccessoryLeft",
+    "compositionPos": null,
+    "usableClass": [
+      "Windhawk"
+    ],
+    "script": {
+      "Gale Storm": [
+        "5",
+        "3---1"
+      ],
+      "atk": [
+        "2---10"
+      ]
+    }
+  },
+  "24913": {
+    "id": 24913,
+    "aegisName": "Crescive_Shadow_Shoes",
+    "name": "Crescive Shadow Shoes",
+    "unidName": "Shadow Shoes",
+    "resName": "Crescive_Shadow_Shoes",
+    "description": "รองเท้าที่สามารถสวมทับกับรองเท้าคู่อื่นได้ สามารถใช้งานเดี่ยว ๆ ได้ แต่ผลลัพธ์จะน้อย\r\nเพิ่ม Damage สกิล Crescive Bolt 5%\r\nทุก ๆ การอัพเกรด 2 ขั้น CRI + 1, ATK + 4\r\nทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damage สกิล Crescive Bolt ขึ้นอีก 1%\r\n \r\n^ffffff<NAVI>^4D4DFF[Shadow Spellbook]^000000<INFO>itemmall,41,63,0,100,0,0</INFO></NAVI>^000000 \r\nสามารถมอบ Random Option ด้วย Shadow Essence 2 ea ได้\r\nประเภท : ^777777Shadow Equipment^000000\r\nตำแหน่ง : ^777777Shoes^000000 น้ำหนัก : ^7777770^000000\r\nเลเวลที่ต้องการ : ^777777200^000000\r\nอาชีพที่ใส่ได้ : ^777777Windhawk^000000",
+    "slots": 0,
+    "itemTypeId": 10,
+    "itemSubTypeId": 528,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": 0,
+    "requiredLevel": 200,
+    "location": "Shoes",
+    "compositionPos": null,
+    "usableClass": [
+      "Windhawk"
+    ],
+    "script": {
+      "Crescive Bolt": [
+        "5",
+        "3---1"
+      ],
+      "cri": [
+        "2---1"
+      ],
+      "atk": [
+        "2---4"
+      ]
+    }
+  },
   "26007": {
     "id": 26007,
     "aegisName": "Spectral_Spear_IL",
