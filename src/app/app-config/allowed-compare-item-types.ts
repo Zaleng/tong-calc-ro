@@ -12,6 +12,7 @@ export const AllowedCompareItemTypes = [
 
   'costumeEnchantUpper',
   'costumeEnchantUpper2',
+  'costumeEnchantUpper3',
   'costumeEnchantMiddle',
   'costumeEnchantLower',
   'costumeEnchantGarment',

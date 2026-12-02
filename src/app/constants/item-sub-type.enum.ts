@@ -23,6 +23,7 @@ export enum ItemSubTypeId {
 
   CostumeEnhUpper = 71,
   CostumeEnhUpper2 = 77,
+  CostumeEnhUpper3 = 78,
   CostumeEnhMiddle = 72,
   CostumeEnhLower = 73,
   CostumeEnhGarment = 74,

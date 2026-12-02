@@ -32,6 +32,7 @@ export interface ItemListModel {
 
   costumeEnhUpperList: DropdownModel[];
   costumeEnhUpper2List: DropdownModel[];
+  costumeEnhUpper3List: DropdownModel[];
   costumeEnhMiddleList: DropdownModel[];
   costumeEnhLowerList: DropdownModel[];
   costumeEnhGarmentList: DropdownModel[];

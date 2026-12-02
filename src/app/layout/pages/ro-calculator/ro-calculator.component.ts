@@ -201,6 +201,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
 
   costumeEnhUpperList: DropdownModel[] = [];
   costumeEnhUpper2List: DropdownModel[] = [];
+  costumeEnhUpper3List: DropdownModel[] = [];
   costumeEnhMiddleList: DropdownModel[] = [];
   costumeEnhLowerList: DropdownModel[] = [];
   costumeEnhGarmentList: DropdownModel[] = [];
@@ -1874,6 +1875,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
     const costumeGarmentList = [];
     const costumeEnhUpperList = [];
     const costumeEnhUpper2List = [];
+    const costumeEnhUpper3List = [];
     const costumeEnhMiddleList = [];
     const costumeEnhLowerList = [];
     const costumeEnhGarmentList = [];
@@ -2034,6 +2036,9 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
         case ItemSubTypeId.CostumeEnhUpper2:
           costumeEnhUpper2List.push(item);
           continue;
+        case ItemSubTypeId.CostumeEnhUpper3:
+          costumeEnhUpper3List.push(item);
+          continue;
         case ItemSubTypeId.CostumeEnhMiddle:
           costumeEnhMiddleList.push(item);
           continue;
@@ -2138,6 +2143,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
 
     this.itemList.costumeEnhUpperList = toDropdownList(costumeEnhUpperList, 'name', 'id');
     this.itemList.costumeEnhUpper2List = toDropdownList(costumeEnhUpper2List, 'name', 'id');
+    this.itemList.costumeEnhUpper3List = toDropdownList(costumeEnhUpper3List, 'name', 'id');
     this.itemList.costumeEnhMiddleList = toDropdownList(costumeEnhMiddleList, 'name', 'id');
     this.itemList.costumeEnhLowerList = toDropdownList(costumeEnhLowerList, 'name', 'id');
     this.itemList.costumeEnhGarmentList = toDropdownList(costumeEnhGarmentList, 'name', 'id');
@@ -2238,6 +2244,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
 
     this.costumeEnhUpperList = this.itemList.costumeEnhUpperList.map((a) => a);
     this.costumeEnhUpper2List = this.itemList.costumeEnhUpper2List.map((a) => a);
+    this.costumeEnhUpper3List = this.itemList.costumeEnhUpper3List.map((a) => a);
     this.costumeEnhMiddleList = this.itemList.costumeEnhMiddleList.map((a) => a);
     this.costumeEnhLowerList = this.itemList.costumeEnhLowerList.map((a) => a);
     this.costumeEnhGarmentList = this.itemList.costumeEnhGarmentList.map((a) => a);
@@ -2285,6 +2292,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
       { position: 'costumeList', values: this.costumeGarmentList },
       { position: 'costumeList', values: this.costumeEnhUpperList },
       { position: 'costumeList', values: this.costumeEnhUpper2List },
+      { position: 'costumeList', values: this.costumeEnhUpper3List },
       { position: 'costumeList', values: this.costumeEnhMiddleList },
       { position: 'costumeList', values: this.costumeEnhLowerList },
       { position: 'costumeList', values: this.costumeEnhGarmentList },

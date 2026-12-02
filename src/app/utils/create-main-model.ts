@@ -126,6 +126,7 @@ export const createMainModel = (): MainModel => ({
 
   costumeEnchantUpper: undefined,
   costumeEnchantUpper2: undefined,
+  costumeEnchantUpper3: undefined,
   costumeEnchantMiddle: undefined,
   costumeEnchantLower: undefined,
   costumeEnchantGarment: undefined,

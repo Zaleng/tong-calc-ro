@@ -95,6 +95,7 @@ export enum ItemTypeEnum {
 
   costumeEnchantUpper = 'costumeEnchantUpper',
   costumeEnchantUpper2 = 'costumeEnchantUpper2',
+  costumeEnchantUpper3 = 'costumeEnchantUpper3',
   costumeEnchantMiddle = 'costumeEnchantMiddle',
   costumeEnchantLower = 'costumeEnchantLower',
   costumeEnchantGarment = 'costumeEnchantGarment',
@@ -208,6 +209,7 @@ export const MainItemWithRelations: Partial<Record<ItemTypeEnum, ItemTypeEnum[]>
 
   [ItemTypeEnum.costumeEnchantUpper]: [],
   [ItemTypeEnum.costumeEnchantUpper2]: [],
+  [ItemTypeEnum.costumeEnchantUpper3]: [],
   [ItemTypeEnum.costumeEnchantMiddle]: [],
   [ItemTypeEnum.costumeEnchantLower]: [],
   [ItemTypeEnum.costumeEnchantGarment]: [],

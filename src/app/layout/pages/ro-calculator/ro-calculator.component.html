@@ -1119,6 +1119,36 @@
 
     <!-- Pet / Costume -->
     <div class="grid grid-nogutter mt-3">
+      <!-- Pet -->
+    <div class="col-3 col-offset-9 item_label_pet">
+      <p-dropdown
+        inputId="pet"
+        [autoDisplayFirst]="false"
+        [resetFilterOnHide]="true"
+        [options]="petList"
+        [filter]="true"
+        filterBy="label"
+        scrollHeight="350px"
+        [(ngModel)]="model.pet"
+        [showClear]="true"
+        (onChange)="onSelectItem('pet', $event.value)"
+        placeholder="Pet"
+      >
+        <ng-template let-item pTemplate="selectedItem">
+          <div class="flex gap-1 item_template" *ngIf="model.pet">
+            <img src="assets/demo/images/items/{{ item.value }}.png" alt="" class="item_img" />
+            <div>{{ item.label }}</div>
+          </div>
+        </ng-template>
+        <ng-template let-item pTemplate="item">
+          <div class="flex gap-1">
+            <img src="assets/demo/images/items/{{ item.value }}.png" alt="" style="width: 19px" />
+            <div>{{ item.label }}</div>
+          </div>
+        </ng-template>
+      </p-dropdown>
+    </div>
+
       <!-- Upper -->
       <div class="col-12 grid grid-nogutter item_label_costume">
         <div class="col-3">
@@ -1148,33 +1178,14 @@
             (selectItemChange)="onSelectItem('costumeEnchantUpper2', $event.itemId)"
           ></app-equipment-cos-enchant>
         </div>
-        <div class="col-3 item_label_pet">
-          <p-dropdown
-            inputId="pet"
-            [autoDisplayFirst]="false"
-            [resetFilterOnHide]="true"
-            [options]="petList"
-            [filter]="true"
-            filterBy="label"
-            scrollHeight="350px"
-            [(ngModel)]="model.pet"
-            [showClear]="true"
-            (onChange)="onSelectItem('pet', $event.value)"
-            placeholder="Pet"
-          >
-            <ng-template let-item pTemplate="selectedItem">
-              <div class="flex gap-1 item_template" *ngIf="model.pet">
-                <img src="assets/demo/images/items/{{ item.value }}.png" alt="" class="item_img" />
-                <div>{{ item.label }}</div>
-              </div>
-            </ng-template>
-            <ng-template let-item pTemplate="item">
-              <div class="flex gap-1">
-                <img src="assets/demo/images/items/{{ item.value }}.png" alt="" style="width: 19px" />
-                <div>{{ item.label }}</div>
-              </div>
-            </ng-template>
-          </p-dropdown>
+        <div class="col-3">
+          <app-equipment-cos-enchant
+            [itemType]="'costumeEnchantUpper3'"
+            [placeholder]="'Upper Enchant 3'"
+            [itemList]="costumeEnhUpper3List"
+            [(itemId)]="model.costumeEnchantUpper3"
+            (selectItemChange)="onSelectItem('costumeEnchantUpper3', $event.itemId)"
+          ></app-equipment-cos-enchant>
         </div>
       </div>
 
@@ -1279,6 +1290,15 @@
              [placeholder]="'Upper Enchant 2'"
              [itemList]="costumeEnhUpper2List"
               [(itemId)]="model2.costumeEnchantUpper2"
+             (selectItemChange)="onCompareItemChange()"
+           ></app-equipment-cos-enchant>
+          </div>
+          <div class="col-4" *ngIf="showCompareItemMap.costumeEnchantUpper3">
+            <app-equipment-cos-enchant
+              [itemType]="'costumeEnchantUpper3'"
+             [placeholder]="'Upper Enchant 3'"
+             [itemList]="costumeEnhUpper3List"
+              [(itemId)]="model2.costumeEnchantUpper3"
              (selectItemChange)="onCompareItemChange()"
            ></app-equipment-cos-enchant>
           </div>

@@ -100,6 +100,7 @@ export interface PresetModel {
 
   costumeEnchantUpper: number;
   costumeEnchantUpper2: number;
+  costumeEnchantUpper3: number;
   costumeEnchantMiddle: number;
   costumeEnchantLower: number;
   costumeEnchantGarment: number;
