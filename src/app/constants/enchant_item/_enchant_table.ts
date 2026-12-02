@@ -126,9 +126,8 @@ import { heroBadge2, heroBootLt2, heroBootLt3, heroBootLt4 } from './hero_boots_
 import { heroicHead3, heroicHead4 } from './heroic_hairband';
 import { madBunnyLt4 } from './mad_bunny_lt';
 import { mShadow3, mShadow4, mShadowABC3, mShadowAM3, mShadowAllClass4, mShadowBIO3, mShadowCAR3, mShadowDK3, mShadowEM3, mShadowHYPER3, mShadowIG3, mShadowIQ3, mShadowMEI3, mShadowNW3, mShadowSA3, mShadowSH3, mShadowSHC3, mShadowSKY3, mShadowSS3, mShadowTVTB3, mShadowWH3 } from './master_shadow';
+import { nebulaShadow4, nebulaShadow3, nebulaShadow2 } from './nebula_shadow';
 import { muqaddas3, muqaddas4 } from './muqaddas';
-import { nebularShadow2, nebularShadow34 } from './nebula_shadow';
-import { nebularPendant3, nebularPendant4 } from './nebular';
 import { oasdWeapon3, oasdWeapon4 } from './osad_weapon';
 import { plusWeapon3, plusWeapon4 } from './plus_weapon';
 import { rockPaperScissor } from './rock_paper_scissor';
@@ -140,8 +139,17 @@ import { traitShadow3, traitShadow4 } from './trait_shadow';
 import { unkWatch2, unkWatch34 } from './unknown_watch';
 import { corruptedPoisonArmor2, corruptedPoisonArmor3, corruptedPoisonArmor4, fieryEarthArmor2, fieryEarthArmor3, fieryEarthArmor4, flameRuneArmor2, icyStromArmor2, icyStromArmor3, icyStromArmor4, soulPurifyArmor2, soulPurifyArmor3, soulPurifyArmor4, varmundt3, varmundt4, varmundtAcc3, varmundtAcc4, varmundtHiAcc2 } from './varmundt';
 import { vivatusHead3, vivatusHead4 } from './vivatus';
-import { whiteKnight2, whiteKnight34 } from './white_knigh_man';
+import { whiteKnight2, whiteKnight34, whiteKnight4 } from './white_knigh_man';
 import { yorscalpAcc2, yorscalpAcc3, yorscalpAcc4, yorscalpArmor2, yorscalpArmor3, yorscalpArmor4, yorscalpBoot2, yorscalpBoot3, yorscalpBoot4, yorscalpGarment2, yorscalpGarment3, yorscalpGarment4, yorscalpHeadUpper2, yorscalpHeadUpper3, yorscalpHeadUpper4 } from './yorscalp';
+import { ch1Armor2, ch1Armor3, ch1Armor4, ch1Boot2, ch1Boot3, ch1Boot4, ch1Garment2, ch1Garment3, ch1Garment4, ch1DimenBoot2, ch1DimenBoot3, ch1DimenBoot4 } from './chapter1';
+import { snowfox3, snowfox4 } from './snowfox';
+import { temringLT2, temringLT3, temringLT4 } from './temporal_ring_lt';
+import { type_c_LT2, type_c_LT3, type_c_LT4 } from './type_c_lt';
+import { dim_ring_LT4, dim_ring_LT3 } from './dim_glacier_ring';
+import { snow_shadow2, snow_shadow3, snow_shadow4 } from './snow_shadow';
+import { luckyringLT2, luckyringLT3, luckyringLT4 } from './lucky_ring';
+import { fallenlt2, fallenlt3, fallenlt4 } from './fallen_angel_lt';
+import { promise2, promise3, promise4 } from './frozen_promise';
 
 enum TimeJewel {
   Str2 = 'aegis_313347',
@@ -658,6 +666,38 @@ const nebular3 = [
   'Nebula_Of_HP2',
   'Nebula_Of_HP3',
 ];
+const nebular5 = [
+  Str._2,
+  Str._3,
+  Str._4,
+  Str._5,
+  Int._2,
+  Int._3,
+  Int._4,
+  Int._5,
+  Dex._2,
+  Dex._3,
+  Dex._4,
+  Dex._5,
+  Agi._2,
+  Agi._3,
+  Agi._4,
+  Agi._5,
+  Vit._2,
+  Vit._3,
+  Vit._4,
+  Vit._5,
+  Luk._2,
+  Luk._3,
+  Luk._4,
+  Luk._5,
+  RuneStr._1,
+  RuneDex._1,
+  RuneInt._1,
+  RuneLuk._1,
+  RuneAgi._1,
+  RuneVit._1,
+];
 const nebular4 = [...str(3, 5), ...int(3, 5), ...dex(2, 4), ...agi(3, 5), ...vit(3, 5)];
 
 const moraAtkType1 = [...atkPer13, ...fs13, ...str(1, 3)];
@@ -825,6 +865,7 @@ export const EnchantTable: EntTable[] = [
   { name: 'Twin Cannon', enchants: [null, twinCannon, twinCannon, twinCannon] },
 
   { name: 'Temporal_Ring_TW', enchants: [null, null, null, [...ea410, ...fs410, ...sp46, ...base46]] },
+
   { name: 'Temporal_Ring_LT_TH', enchants: [null, null, null, [...ea410, ...fs410, ...sp46, ...base46]] },
 
   { name: 'Earring_Of_Sarah_L', enchants: [null, null, sarahAcc3, sarahAcc4] },
@@ -1025,6 +1066,9 @@ export const EnchantTable: EntTable[] = [
   { name: 'Star_Robe_Of_Spl', enchants: [null, nebular2, nebular3, nebular4] },
   { name: 'Star_Robe_Of_Wis', enchants: [null, nebular2, nebular3, nebular4] },
 
+  { name: 'Temporal_Armor_TW_LT', enchants: [null, nebular2, nebular3, nebular5] },
+  { name: 'Astraea_Armor_LT', enchants: [null, nebular2, nebular3, nebular5] },
+
   { name: 'Thanos_Helm1_LT', enchants: [null, null, thanosHead3, thanosHead4] },
   { name: 'Thanos_Helm2_LT', enchants: [null, null, thanosHead3, thanosHead4] },
   { name: 'Thanos_Helm3_LT', enchants: [null, null, thanosHead3, thanosHead4] },
@@ -1041,6 +1085,8 @@ export const EnchantTable: EntTable[] = [
   { name: 'Signet_Of_Crt_Star', enchants: [null, stellarAcc2, stellarAcc3, stellarAcc4] },
   { name: 'Signet_Of_Spl_Star', enchants: [null, stellarAcc2, stellarAcc3, stellarAcc4] },
   { name: 'Signet_Of_Wis_Star', enchants: [null, stellarAcc2, stellarAcc3, stellarAcc4] },
+
+  { name: 'Nebula_Nec_LT_TH', enchants: [null, null, stellarAcc3, stellarAcc4] },
 
   { name: 'Signet_Of_Spring', enchants: [null, null, signetAcc3, signetAcc4] },
   { name: 'Signet_Of_Summer', enchants: [null, null, signetAcc3, signetAcc4] },
@@ -1503,6 +1549,24 @@ export const EnchantTable: EntTable[] = [
   { name: 'Time_DM_R_Crown_HN', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
   { name: 'Time_DM_R_Crown_SH', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
 
+  { name: 'Frontier_R_Crown_DK', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+  { name: 'Frontier_R_Crown_IG', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+  { name: 'Frontier_R_Crown_MT', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+  { name: 'Frontier_R_Crown_BO', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+  { name: 'Frontier_R_Crown_SHC', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+  { name: 'Frontier_R_Crown_ABC', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+  { name: 'Frontier_R_Crown_AG', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+  { name: 'Frontier_R_Crown_EM', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+  { name: 'Frontier_R_Crown_CD', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+  { name: 'Frontier_R_Crown_IQ', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+  { name: 'Frontier_R_Crown_WH', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+  { name: 'Frontier_R_Crown_TR', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+  { name: 'Frontier_R_Crown_SS', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+  { name: 'Frontier_R_Crown_NW', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+  { name: 'Frontier_R_Crown_SKE', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+  { name: 'Frontier_R_Crown_SOA', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+  { name: 'Frontier_R_Crown_HN', enchants: [null, dimensionHead2, dimensionHead3, dimensionHead4] },
+
   { name: 'Dimen_IG_Sword', enchants: [null, null, dimensionWeapon3, dimensionWeapon4] },
   { name: 'Dimen_BO_Sword', enchants: [null, null, dimensionWeapon3, dimensionWeapon4] },
   { name: 'Dimen_HN_Sword', enchants: [null, null, dimensionWeapon3, dimensionWeapon4] },
@@ -1620,7 +1684,8 @@ export const EnchantTable: EntTable[] = [
   { name: "WK_Mantle_Melee_TH", enchants: [null, whiteKnight2, whiteKnight34, whiteKnight34] },
   { name: "WK_Mantle_Range_TH", enchants: [null, whiteKnight2, whiteKnight34, whiteKnight34] },
   { name: "WK_Mantle_Magic_TH", enchants: [null, whiteKnight2, whiteKnight34, whiteKnight34] },
-  { name: "WK_Mantle_All_TH_LT", enchants: [null, whiteKnight2, whiteKnight34, whiteKnight34] },
+  { name: "WK_Mantle_All_TH_LT", enchants: [null, whiteKnight2, whiteKnight34, whiteKnight4] },
+  { name: "Fallen_Angel_Wing_LT", enchants: [null, fallenlt2, fallenlt3, fallenlt4] },
 
   { name: "aegis_Kankrai", enchants: [null, rockPaperScissor, rockPaperScissor, rockPaperScissor] },
   { name: "aegis_Khon", enchants: [null, rockPaperScissor, rockPaperScissor, rockPaperScissor] },
@@ -1667,6 +1732,19 @@ export const EnchantTable: EntTable[] = [
   { name: 'Yorscalp_Necklace', enchants: [null, yorscalpAcc2, yorscalpAcc3, yorscalpAcc4] },
   { name: 'Yorscalp_P_Circlet', enchants: [null, yorscalpHeadUpper2, yorscalpHeadUpper3, yorscalpHeadUpper4] },
   { name: 'Yorscalp_M_Circlet', enchants: [null, yorscalpHeadUpper2, yorscalpHeadUpper3, yorscalpHeadUpper4] },
+
+  { name: 'Entwined_Armor', enchants: [null, ch1Armor2, ch1Armor3, ch1Armor4] },
+  { name: 'Entwined_Robe', enchants: [null, ch1Armor2, ch1Armor3, ch1Armor4] },
+  { name: 'Entwined_Boots', enchants: [null, ch1Boot2, ch1Boot3, ch1Boot4] },
+  { name: 'Entwined_Shoes', enchants: [null, ch1Boot2, ch1Boot3, ch1Boot4] },
+  { name: 'Entwined_Manteau', enchants: [null, ch1Garment2, ch1Garment3, ch1Garment4] },
+  { name: 'Entwined_Muffler', enchants: [null, ch1Garment2, ch1Garment3, ch1Garment4] },
+
+  { name: 'Dimension_B_Greave', enchants: [null, ch1DimenBoot2, ch1DimenBoot3, ch1DimenBoot4] },
+  { name: 'Dimension_H_Boots', enchants: [null, ch1DimenBoot2, ch1DimenBoot3, ch1DimenBoot4] },
+  { name: 'Dimension_S_Shoes', enchants: [null, ch1DimenBoot2, ch1DimenBoot3, ch1DimenBoot4] },
+  { name: 'Dimension_M_Shoes', enchants: [null, ch1DimenBoot2, ch1DimenBoot3, ch1DimenBoot4] },
+  { name: 'Dimension_E_Boots', enchants: [null, ch1DimenBoot2, ch1DimenBoot3, ch1DimenBoot4] },
 
   { name: 'Royal_H_Mail_A', enchants: [null, royalHArmor2, royalHArmor3, royalHArmor4] },
   { name: 'Royal_H_Mail_B', enchants: [null, royalHArmor2, royalHArmor3, royalHArmor4] },
@@ -1782,14 +1860,45 @@ export const EnchantTable: EntTable[] = [
   { name: "S_Witty_Pendant", enchants: [null, null, traitShadow3, traitShadow4] },
   { name: "S_Witty_Earring", enchants: [null, null, traitShadow3, traitShadow4] },
 
-  { name: "S_BP8_Melee_W", enchants: [null, null, nebularShadow2, nebularShadow34] },
-  { name: "S_BP8_Melee_S", enchants: [null, null, nebularShadow2, nebularShadow34] },
-  { name: "S_BP8_Range_W", enchants: [null, null, nebularShadow2, nebularShadow34] },
-  { name: "S_BP8_Range_S", enchants: [null, null, nebularShadow2, nebularShadow34] },
-  { name: "S_BP8_Magic_W", enchants: [null, null, nebularShadow2, nebularShadow34] },
-  { name: "S_BP8_Magic_S", enchants: [null, null, nebularShadow2, nebularShadow34] },
+  { name: "S_BP8_Melee_W", enchants: [null, nebulaShadow2, nebulaShadow3, nebulaShadow4] },
+  { name: "S_BP8_Melee_S", enchants: [null, nebulaShadow2, nebulaShadow3, nebulaShadow4] },
+  { name: "S_BP8_Range_W", enchants: [null, nebulaShadow2, nebulaShadow3, nebulaShadow4] },
+  { name: "S_BP8_Range_S", enchants: [null, nebulaShadow2, nebulaShadow3, nebulaShadow4] },
+  { name: "S_BP8_Magic_W", enchants: [null, nebulaShadow2, nebulaShadow3, nebulaShadow4] },
+  { name: "S_BP8_Magic_S", enchants: [null, nebulaShadow2, nebulaShadow3, nebulaShadow4] },
 
-  { name: "Nebula_Nec_LT_TH", enchants: [null, null, nebularPendant3, nebularPendant4] },
+  { name: "Snow_Fox_TH", enchants: [null, ['NY_Enchant_2026'], snowfox3, snowfox4] },
+  { name: "Snow_Fox_TH_LT", enchants: [null, ['NY_Enchant_2026'], snowfox3, snowfox4] },
+
+  { name: "Temporal_Ring_LT_TH", enchants: [null, temringLT2, temringLT3, temringLT4] },
+
+  { name: "Auto_E_WingC_TH_LT", enchants: [null, type_c_LT2, type_c_LT3, type_c_LT4] },
+
+  { name: "ABC_Dim_Ring_TH", enchants: [null, ['DimAcc_ABC'], dim_ring_LT3, dim_ring_LT4] },
+  { name: "IQ_Dim_Ring_TH", enchants: [null, ['DimAcc_IQ'], dim_ring_LT3, dim_ring_LT4] },
+  { name: "WH_Dim_Ring_TH", enchants: [null, ['DimAcc_WH','DimAcc_WH_Gl'], dim_ring_LT3, dim_ring_LT4] },
+  { name: "CD_Dim_Ring_TH", enchants: [null, ['DimAcc_CD'], dim_ring_LT3, dim_ring_LT4] },
+  { name: "MT_Dim_Ring_TH", enchants: [null, ['DimAcc_MT'], dim_ring_LT3, dim_ring_LT4] },
+  { name: "TR_Dim_Ring_TH", enchants: [null, ['DimAcc_TR'], dim_ring_LT3, dim_ring_LT4] },
+  { name: "AG_Dim_Ring_TH", enchants: [null, ['DimAcc_AG'], dim_ring_LT3, dim_ring_LT4] },
+  { name: "SHC_Dim_Ring_TH", enchants: [null, ['DimAcc_SHC'], dim_ring_LT3, dim_ring_LT4] },
+  { name: "DK_Dim_Ring_TH", enchants: [null, ['DimAcc_DK'], dim_ring_LT3, dim_ring_LT4] },
+  { name: "SS_Dim_Ring_TH", enchants: [null, ['DimAcc_SS'], dim_ring_LT3, dim_ring_LT4] },
+  { name: "IG_Dim_Ring_TH", enchants: [null, ['DimAcc_IG'], dim_ring_LT3, dim_ring_LT4] },
+  { name: "HN_Dim_Ring_TH", enchants: [null, ['DimAcc_HN'], dim_ring_LT3, dim_ring_LT4] },
+  { name: "SKE_Dim_Ring_TH", enchants: [null, ['DimAcc_SKE'], dim_ring_LT3, dim_ring_LT4] },
+  { name: "EM_Dim_Ring_TH", enchants: [null, ['DimAcc_EM'], dim_ring_LT3, dim_ring_LT4] },
+
+  { name: "S_BP9_Melee_A", enchants: [null, snow_shadow2, snow_shadow3, snow_shadow4] },
+  { name: "S_BP9_Melee_S", enchants: [null, snow_shadow2, snow_shadow3, snow_shadow4] },
+  { name: "S_BP9_Range_A", enchants: [null, snow_shadow2, snow_shadow3, snow_shadow4] },
+  { name: "S_BP9_Range_S", enchants: [null, snow_shadow2, snow_shadow3, snow_shadow4] },
+  { name: "S_BP9_Magic_A", enchants: [null, snow_shadow2, snow_shadow3, snow_shadow4] },
+  { name: "S_BP9_Magic_S", enchants: [null, snow_shadow2, snow_shadow3, snow_shadow4] },
+
+  { name: "Lucky_Ring_LT", enchants: [null, luckyringLT2, luckyringLT3, luckyringLT4] },
+
+  { name: "SnowPromised_Ring_TH", enchants: [null, promise2, promise3, promise4] },
 ];
 
 Object.freeze(EnchantTable);
