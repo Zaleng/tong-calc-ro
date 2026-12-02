@@ -5,6 +5,7 @@ import { AdditionalBonusInput } from '../models/info-for-class.model';
 import { addBonus, floor } from '../utils';
 import { ArchBishop } from './ArchBishop';
 import { ActiveSkillModel, AtkSkillFormulaInput, AtkSkillModel, PassiveSkillModel } from './_character-base.abstract';
+import { InfoForClass } from '../models/info-for-class.model';
 import { ClassName } from './_class-name';
 
 const jobBonusTable: Record<number, [number, number, number, number, number, number]> = {
@@ -165,7 +166,7 @@ export class Cardinal extends ArchBishop {
   private readonly atkSkillList4th: AtkSkillModel[] = [
     {
       name: 'Framen',
-      label: '[V3] Framen Lv5',
+      label: 'Framen Lv5',
       value: 'Framen==5',
       acd: 0.5,
       fct: 1.5,
@@ -179,21 +180,29 @@ export class Cardinal extends ArchBishop {
         const baseLevel = model.level;
         const fidusLv = this.learnLv('Fidus Animus');
 
-        if (monster.isRace('demon', 'undead')) {
-          return (skillLevel * (900 + fidusLv * 5) + totalSpl * 5) * (baseLevel / 100);
-        }
+        if (this.activeSkillLv('Skill Version') === 0) { // GGT
+          if (monster.isRace('demon', 'undead')) {
+            return (skillLevel * (1050 + fidusLv * 5) + totalSpl * 5) * (baseLevel / 100);
+          }
 
-        return (skillLevel * (800 + fidusLv * 5) + totalSpl * 3) * (baseLevel / 100);
+          return (skillLevel * (950 + fidusLv * 5) + totalSpl * 3) * (baseLevel / 100);
+        } else { // KRO
+          if (monster.isRace('demon', 'undead')) {
+            return (skillLevel * (1350 + fidusLv * 5) + totalSpl * 5) * (baseLevel / 100);
+          }
+
+          return (skillLevel * (1300 + fidusLv * 5) + totalSpl * 3) * (baseLevel / 100);
+        }
       },
     },
     {
       name: 'Arbitrium',
-      label: '[V3] Arbitrium Lv10',
+      label: 'Arbitrium Lv10',
       value: 'Arbitrium==10',
       acd: 0.5,
       fct: 1.5,
       vct: 4,
-      cd: 1.5,
+      cd: 1,
       isMatk: true,
       element: ElementType.Holy,
       formula: (input: AtkSkillFormulaInput): number => {
@@ -202,15 +211,34 @@ export class Cardinal extends ArchBishop {
         const baseLevel = model.level;
         const fidusLv = this.learnLv('Fidus Animus');
 
-        const primaryDmg = (skillLevel * (1250 + fidusLv * 10) + totalSpl * 7) * (baseLevel / 100);
-        const secondaryDmg = (skillLevel * (1000 + fidusLv * 10) + totalSpl * 7) * (baseLevel / 100);
+        const primaryDmg = (skillLevel * (1750 + fidusLv * 50) + totalSpl * 10) * (baseLevel / 100);
+        const secondaryDmg = (skillLevel * (1000 + fidusLv * 10) + totalSpl * 10) * (baseLevel / 100);
 
         return primaryDmg + secondaryDmg;
       },
     },
     {
+      name: 'Divinus Flos',
+      label: 'Divinus Flos Lv5',
+      value: 'Divinus Flos==5',
+      acd: 0.85,
+      fct: 1.5,
+      vct: 2,
+      cd: 0.7,
+      isMatk: true,
+      element: ElementType.Holy,
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const { totalSpl } = status;
+        const baseLevel = model.level;
+        const fidusLv = this.learnLv('Fidus Animus');
+
+        return ((skillLevel * 4000) + (fidusLv * 70) + (totalSpl * 5)) * (baseLevel / 100);
+      },
+    },
+    {
       name: 'Petitio',
-      label: '[V3] Petitio Lv10',
+      label: 'Petitio Lv10',
       value: 'Petitio==10',
       acd: 0.5,
       fct: 0,
@@ -233,11 +261,23 @@ export class Cardinal extends ArchBishop {
         const baseLevel = model.level;
         const mAndBookLv = this.learnLv('Mace & Book Mastery');
 
-        return (skillLevel * (1050 + mAndBookLv * 10) + totalPow * 5) * (baseLevel / 100);
+        return (skillLevel * (1050 + mAndBookLv * 50) + totalPow * 5) * (baseLevel / 100);
       },
     },
   ];
   private readonly activeSkillList4th: ActiveSkillModel[] = [];
+  //private readonly activeSkillList4th: ActiveSkillModel[] = [
+  //  {
+  //    label: 'Power (Dim Crystal)',
+  //    name: 'Power',
+  //    inputType: 'dropdown',
+  //    dropdown: [
+  //      { label: '-', value: 0, isUse: false },
+  //      { label: 'Lv 4', value: 4, isUse: true },
+  //    ],
+  //  }
+  //];
+
   private readonly passiveSkillList4th: PassiveSkillModel[] = [
     {
       name: 'Mace & Book Mastery',
@@ -274,7 +314,7 @@ export class Cardinal extends ArchBishop {
         { label: 'Lv 9', value: 9, isUse: true },
         { label: 'Lv 10', value: 10, isUse: true },
       ],
-    },
+    }
   ];
 
   constructor() {
@@ -310,5 +350,16 @@ export class Cardinal extends ArchBishop {
     }
 
     return totalBonus;
+  }
+
+  override modifyFinalAtk(currentAtk: number, _params: InfoForClass) {
+    const powerLv = this.bonuses.usedSkillMap.get('Power');
+
+    let totalAtk = currentAtk;
+    if (powerLv >= 1) {
+      totalAtk = totalAtk + floor(totalAtk * (powerLv * 20) * 0.01);
+    }
+
+    return totalAtk;
   }
 }

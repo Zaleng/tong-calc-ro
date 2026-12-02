@@ -156,6 +156,15 @@ export class Swordman extends CharacterBase {
   protected readonly _atkSkillList: AtkSkillModel[] = [];
   protected readonly _activeSkillList: ActiveSkillModel[] = [
     {
+      inputType: 'dropdown',
+      label: 'Skill Version',
+      name: 'Skill Version',
+      dropdown: [
+        { label: 'GGT', value: 0, isUse: false },
+        { label: 'Lv275 KRO', value: 1, isUse: true },
+      ],
+    },
+    {
       label: 'Magnum Break 10',
       name: 'Magnum Break',
       inputType: 'selectButton',

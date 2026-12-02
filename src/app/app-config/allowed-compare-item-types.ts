@@ -1,5 +1,6 @@
 export const AllowedCompareItemTypes = [
   'weapon',
+  'shield',
   'headUpper',
   'headMiddle',
   'headLower',
@@ -10,6 +11,7 @@ export const AllowedCompareItemTypes = [
   'accLeft',
 
   'costumeEnchantUpper',
+  'costumeEnchantUpper2',
   'costumeEnchantMiddle',
   'costumeEnchantLower',
   'costumeEnchantGarment',

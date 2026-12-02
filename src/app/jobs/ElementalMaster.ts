@@ -174,7 +174,7 @@ export class ElementalMaster extends Sorcerer {
   private readonly atkSkillList4th: AtkSkillModel[] = [
     {
       name: 'Diamond Storm',
-      label: '[V3] Diamond Storm Lv5',
+      label: 'Diamond Storm Lv5',
       value: 'Diamond Storm==5',
       acd: 0.5,
       fct: 1.5,
@@ -188,18 +188,31 @@ export class ElementalMaster extends Sorcerer {
         const { totalSpl } = status;
         const { level: baseLevel } = model;
 
-        if (this.isSpirit('Divulio')) {
-          return (5400 + skillLevel * 1800 + totalSpl * 10) * (baseLevel / 100);
-        }
+        if (this.activeSkillLv('Skill Version') === 1) { // KRO
+          if (this.isSpirit('Divulio')) {
+            return (7800 + skillLevel * 2600 + totalSpl * 10) * (baseLevel / 100);
+          }
 
-        return (400 + skillLevel * 1550 + totalSpl * 5) * (baseLevel / 100);
+          return (500 + skillLevel * 2400 + totalSpl * 5) * (baseLevel / 100);
+        }
+        else {
+          if (this.isSpirit('Divulio')) {
+            return (5400 + skillLevel * 1800 + totalSpl * 10) * (baseLevel / 100);
+          }
+
+          return (400 + skillLevel * 1550 + totalSpl * 5) * (baseLevel / 100);
+        }
       },
     },
     {
       name: 'Conflagration',
-      label: '[V3] Conflagration Lv5',
+      label: 'Conflagration Lv5',
       value: 'Conflagration==5',
-      acd: 0.5,
+      acd: () => {
+        if (this.activeSkillLv('Skill Version') === 1) return 0.7; // KRO
+
+        return 0.5;
+      },
       fct: 1.5,
       vct: 5,
       cd: 2,
@@ -211,18 +224,31 @@ export class ElementalMaster extends Sorcerer {
         const { totalSpl } = status;
         const { level: baseLevel } = model;
 
-        if (this.isSpirit('Ardor')) {
-          return (500 + skillLevel * 1050 + totalSpl * 7) * (baseLevel / 100);
-        }
+        if (this.activeSkillLv('Skill Version') === 1) { // KRO
+          if (this.isSpirit('Ardor')) {
+            return (700 + skillLevel * 1300 + totalSpl * 7) * (baseLevel / 100);
+          }
 
-        return (500 + skillLevel * 650 + totalSpl * 5) * (baseLevel / 100);
+          return (700 + skillLevel * 1100 + totalSpl * 5) * (baseLevel / 100);
+        }
+        else {
+          if (this.isSpirit('Ardor')) {
+            return (500 + skillLevel * 1050 + totalSpl * 7) * (baseLevel / 100);
+          }
+
+          return (500 + skillLevel * 650 + totalSpl * 5) * (baseLevel / 100);
+        }
       },
     },
     {
       name: 'Lightning Land',
-      label: '[V3] Lightning Land Lv5',
+      label: 'Lightning Land Lv5',
       value: 'Lightning Land==5',
-      acd: 0.5,
+      acd: () => {
+        if (this.activeSkillLv('Skill Version') === 1) return 0.7; // KRO
+
+        return 0.5;
+      },
       fct: 1.5,
       vct: 5,
       cd: 2,
@@ -234,21 +260,30 @@ export class ElementalMaster extends Sorcerer {
         const { totalSpl } = status;
         const { level: baseLevel } = model;
 
-        if (this.isSpirit('Procella')) {
-          return (500 + skillLevel * 1050 + totalSpl * 7) * (baseLevel / 100);
-        }
+        if (this.activeSkillLv('Skill Version') === 1) { // KRO
+          if (this.isSpirit('Procella')) {
+            return (700 + skillLevel * 1300 + totalSpl * 7) * (baseLevel / 100);
+          }
 
-        return (500 + skillLevel * 650 + totalSpl * 5) * (baseLevel / 100);
+          return (700 + skillLevel * 1100 + totalSpl * 5) * (baseLevel / 100);
+        }
+        else {
+          if (this.isSpirit('Procella')) {
+            return (500 + skillLevel * 1050 + totalSpl * 7) * (baseLevel / 100);
+          }
+
+          return (500 + skillLevel * 650 + totalSpl * 5) * (baseLevel / 100);
+        }
       },
     },
     {
       name: 'Terra Drive',
-      label: '[V3] Terra Drive Lv5',
+      label: 'Terra Drive Lv5',
       value: 'Terra Drive==5',
       acd: 0.5,
       fct: 1.5,
       vct: 5,
-      cd: 2,
+      cd: 1,
       hit: 5,
       isMatk: true,
       element: ElementType.Earth,
@@ -257,18 +292,31 @@ export class ElementalMaster extends Sorcerer {
         const { totalSpl } = status;
         const { level: baseLevel } = model;
 
-        if (this.isSpirit('Terramotus')) {
-          return (5400 + skillLevel * 1800 + totalSpl * 10) * (baseLevel / 100);
-        }
+        if (this.activeSkillLv('Skill Version') === 1) { // KRO
+          if (this.isSpirit('Terramotus')) {
+            return (7800 + skillLevel * 2600 + totalSpl * 10) * (baseLevel / 100);
+          }
 
-        return (400 + skillLevel * 1500 + totalSpl * 5) * (baseLevel / 100);
+          return (500 + skillLevel * 2400 + totalSpl * 5) * (baseLevel / 100);
+        }
+        else {
+          if (this.isSpirit('Terramotus')) {
+            return (5400 + skillLevel * 1800 + totalSpl * 10) * (baseLevel / 100);
+          }
+
+          return (400 + skillLevel * 1550 + totalSpl * 5) * (baseLevel / 100);
+        }
       },
     },
     {
       name: 'Venom Swamp',
-      label: '[V3] Venom Swamp Lv5',
+      label: 'Venom Swamp Lv5',
       value: 'Venom Swamp==5',
-      acd: 0.5,
+      acd: () => {
+        if (this.activeSkillLv('Skill Version') === 1) return 0.7; // KRO
+
+        return 0.5;
+      },
       fct: 1.5,
       vct: 5,
       cd: 2,
@@ -280,21 +328,34 @@ export class ElementalMaster extends Sorcerer {
         const { totalSpl } = status;
         const { level: baseLevel } = model;
 
-        if (this.isSpirit('Serpens')) {
-          return (500 + skillLevel * 1050 + totalSpl * 7) * (baseLevel / 100);
-        }
+        if (this.activeSkillLv('Skill Version') === 1) { // KRO
+          if (this.isSpirit('Serpens')) {
+            return (700 + skillLevel * 1300 + totalSpl * 7) * (baseLevel / 100);
+          }
 
-        return (500 + skillLevel * 650 + totalSpl * 5) * (baseLevel / 100);
+          return (700 + skillLevel * 1100 + totalSpl * 5) * (baseLevel / 100);
+        }
+        else {
+          if (this.isSpirit('Serpens')) {
+            return (500 + skillLevel * 1050 + totalSpl * 7) * (baseLevel / 100);
+          }
+
+          return (500 + skillLevel * 650 + totalSpl * 5) * (baseLevel / 100);
+        }
       },
     },
     {
       name: 'Elemental Buster',
-      label: '[V3] Elemental Buster Lv10',
+      label: 'Elemental Buster Lv10',
       value: 'Elemental Buster==10',
       acd: 0.5,
       fct: 1.5,
       vct: 4,
-      cd: 5,
+      cd: () => {
+        if (this.activeSkillLv('Skill Version') === 1) return 2; // KRO
+
+        return 5;
+      },
       isMatk: true,
       hit: 3,
       getElement: () => {
@@ -306,10 +367,42 @@ export class ElementalMaster extends Sorcerer {
         const { model, skillLevel, status, monster } = input;
         const { totalSpl } = status;
         const { level: baseLevel } = model;
-        const raceBonus = monster.isRace('dragon', 'formless') ? 150 : 0;
 
-        return (500 + skillLevel * (2200 + raceBonus) + totalSpl * 10) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 1) { // KRO
+          if (monster.isRace('dragon', 'formless')) {
+            return (550 + skillLevel * 2800 + totalSpl * 10) * (baseLevel / 100);
+          }
+          return (550 + skillLevel * 2650 + totalSpl * 10) * (baseLevel / 100);
+        }
+        else {
+          if (monster.isRace('dragon', 'formless')) {
+            return (500 + skillLevel * 2350 + totalSpl * 10) * (baseLevel / 100);
+          }
+          return (500 + skillLevel * 2200 + totalSpl * 10) * (baseLevel / 100);
+        }
       },
+    },
+    {
+      name: 'Soul Vulcan Strike',
+      label: 'Soul Vulcan Strike 5 (Frontier Crown)',
+      value: 'Soul Vulcan Strike==5',
+      acd: 0.5,
+      fct: 1,
+      vct: 3,
+      cd: 0.7,
+      isMatk: true,
+      element: ElementType.Ghost,
+      totalHit: ({ skillLevel }) => skillLevel + 2,
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const { totalSpl } = status;
+        const { level: baseLevel } = model;
+
+        if (this.activeSkillLv('Skill Version') === 1) // KRO
+          return (skillLevel * 300 + totalSpl * 3) * (baseLevel / 100);
+        else
+          return (skillLevel * 250 + totalSpl * 3) * (baseLevel / 100);
+      }
     },
   ];
   private readonly activeSkillList4th: ActiveSkillModel[] = [
@@ -333,6 +426,18 @@ export class ElementalMaster extends Sorcerer {
       label: 'Magic Book Mastery',
       inputType: 'dropdown',
       dropdown: genSkillList(10),
+    },
+    {
+      name: 'Increase AP',
+      label: 'Increase AP',
+      inputType: 'dropdown',
+      dropdown: genSkillList(5),
+    },
+    {
+      name: 'Spell Enchanting',
+      label: 'Spell Enchanting',
+      inputType: 'dropdown',
+      dropdown: genSkillList(5),
     },
     // {
     //   name: 'Elemental Spirit Mastery',

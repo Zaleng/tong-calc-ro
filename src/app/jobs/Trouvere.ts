@@ -1,12 +1,14 @@
 import { JOB_4_MAX_JOB_LEVEL, JOB_4_MIN_MAX_LEVEL } from '../app-config';
 import { WeaponTypeName } from '../constants';
-import { DebufSonicBrandFn, MysticSymphonyFn, StageMannerFn } from '../constants/share-passive-skills';
+import { MysticSymphonyFn, StageMannerFn } from '../constants/share-passive-skills';
 import { EquipmentSummaryModel } from '../models/equipment-summary.model';
-import { AdditionalBonusInput } from '../models/info-for-class.model';
-import { addBonus } from '../utils';
+import { AdditionalBonusInput, InfoForClass } from '../models/info-for-class.model';
+import { addBonus, floor } from '../utils';
 import { Wanderer } from './Wanderer';
 import { ActiveSkillModel, AtkSkillFormulaInput, AtkSkillModel, PassiveSkillModel } from './_character-base.abstract';
 import { ClassName } from './_class-name';
+import { genSkillList } from '../utils';
+import { NoLimitFn } from '../constants/share-active-skills';
 
 const jobBonusTable: Record<number, [number, number, number, number, number, number]> = {
   1: [0, 0, 0, 0, 1, 0],
@@ -166,12 +168,12 @@ export class Trouvere extends Wanderer {
   private readonly atkSkillList4th: AtkSkillModel[] = [
     {
       name: 'Rhythm Shooting',
-      label: '[V3] Rhythm Shooting Lv5',
+      label: 'Rhythm Shooting Lv5',
       value: 'Rhythm Shooting==5',
       acd: 0,
       fct: 0,
       vct: 2,
-      cd: 0.15,
+      cd: 0.35,
       totalHit: 3,
       verifyItemFn: ({ weapon }) => {
         const requires: WeaponTypeName[] = ['bow', 'instrument', 'whip'];
@@ -184,20 +186,31 @@ export class Trouvere extends Wanderer {
         const baseLevel = model.level;
         const stageMannerLv = this.learnLv('Stage Manner');
 
-        // if (this.isSkillActive('Sonic Brand'))
+        if (this.activeSkillLv('Skill Version') === 0) { // GGT
+          if (this.isSkillActive('Sound Blend')) {
+            return (800 + skillLevel * 750 + status.totalCon * 7 * stageMannerLv) * (baseLevel / 100);
+          }
 
-        return (200 + skillLevel * 120 + status.totalCon * 3 * stageMannerLv) * (baseLevel / 100);
+          return (450 + skillLevel * 650 + status.totalCon * 5 * stageMannerLv) * (baseLevel / 100);
+        }
+        else {
+          if (this.isSkillActive('Sound Blend')) {
+            return (850 + skillLevel * 1050 + status.totalCon * 7 * stageMannerLv) * (baseLevel / 100);
+          }
+          return (550 + skillLevel * 950 + status.totalCon * 5 * stageMannerLv) * (baseLevel / 100);
+        }
       },
     },
     {
-      name: 'Rose Blossom',
-      label: '[V3] Rose Blossom Lv5',
-      value: 'Rose Blossom==5',
-      acd: 0.15,
-      fct: 0.5,
-      vct: 1,
-      cd: 0.7,
+      name: 'Metallic Fury',
+      label: 'Metallic Fury Lv5',
+      value: 'Metallic Fury==5',
+      acd: 0.5,
+      fct: 0,
+      vct: 0,
+      cd: 0.4,
       totalHit: 1,
+      isMatk: true,
       verifyItemFn: ({ weapon }) => {
         const requires: WeaponTypeName[] = ['bow', 'instrument', 'whip'];
         if (requires.some(wType => weapon.isType(wType))) return '';
@@ -209,22 +222,124 @@ export class Trouvere extends Wanderer {
         const baseLevel = model.level;
         const stageMannerLv = this.learnLv('Stage Manner');
 
-        if (this.isSkillActive('_Debuf_Sonic_Brand')) {
-          const main = ((200 + skillLevel * 2200) + (status.totalCon * 3 * stageMannerLv)) * (baseLevel / 100);
-          const second = ((250 + skillLevel * 3000) + (status.totalCon * 3 * stageMannerLv)) * (baseLevel / 100);
-
-          return main + second;
+        if (this.activeSkillLv('Skill Version') === 1) { // KRO
+          if (this.isSkillActive('Sound Blend')) {
+            return (skillLevel * 4650 + status.totalSpl * 2 * stageMannerLv) * (baseLevel / 100);
+          }
+          return (skillLevel * 3850 + status.totalSpl * 3 * stageMannerLv / 2) * (baseLevel / 100);
         }
+        else {
+          if (this.isSkillActive('Sound Blend')) { // GGT
+            return (skillLevel * 3600 + status.totalSpl * 2 * stageMannerLv) * (baseLevel / 100);
+          }
+          return (skillLevel * 2600 + status.totalSpl * 3 * stageMannerLv / 2) * (baseLevel / 100);
+        }
+      },
+    },
+    {
+      name: 'Rhythmical Wave',
+      label: 'Rhythmical Wave Lv5',
+      value: 'Rhythmical Wave==5',
+      acd: 1,
+      fct: 1,
+      vct: 2,
+      cd: 0.4,
+      totalHit: 1,
+      isMatk: true,
+      verifyItemFn: ({ weapon }) => {
+        const requires: WeaponTypeName[] = ['bow', 'instrument', 'whip'];
+        if (requires.some(wType => weapon.isType(wType))) return '';
 
-        const main = ((200 + skillLevel * 2000) + (status.totalCon * 3 * stageMannerLv)) * (baseLevel / 100);
-        const second = ((250 + skillLevel * 2800) + (status.totalCon * 3 * stageMannerLv)) * (baseLevel / 100);
+        return requires.join(', ');
+      },
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const baseLevel = model.level;
+        const stageMannerLv = this.learnLv('Stage Manner');
 
-        return main + second;
+        if (this.isSkillActive('Mystic Symphony')) {
+          return (450 + skillLevel * 4650 + status.totalSpl * 3 * stageMannerLv / 2) * (baseLevel / 100);
+        }
+        return (250 + skillLevel * 3650 + status.totalSpl * 3 * stageMannerLv / 2) * (baseLevel / 100);
+      },
+    },
+    {
+      name: 'Rose Blossom',
+      label: 'Rose Blossom Lv5',
+      value: 'Rose Blossom==5',
+      acd: 0.15,
+      fct: 0.5,
+      vct: 1,
+      cd: 0.7,
+      verifyItemFn: ({ weapon }) => {
+        const requires: WeaponTypeName[] = ['bow', 'instrument', 'whip'];
+        if (requires.some(wType => weapon.isType(wType))) return '';
+
+        return requires.join(', ');
+      },
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const baseLevel = model.level;
+        const stageMannerLv = this.learnLv('Stage Manner');
+
+        if (this.isSkillActive('Sound Blend')) {
+          const primaryDmg = (200 + skillLevel * 2200 + status.totalCon * 3 * stageMannerLv) * (baseLevel / 100);
+          const secondaryDmg = (250 + skillLevel * 3000 + status.totalCon * 3 * stageMannerLv) * (baseLevel / 100);
+
+          return primaryDmg + secondaryDmg;
+        } else {
+          const primaryDmg = (200 + skillLevel * 2000 + status.totalCon * 3 * stageMannerLv) * (baseLevel / 100);
+          const secondaryDmg = (250 + skillLevel * 2800 + status.totalCon * 3 * stageMannerLv) * (baseLevel / 100);
+
+          return primaryDmg + secondaryDmg;
+        }
       },
     },
   ];
-  private readonly activeSkillList4th: ActiveSkillModel[] = [MysticSymphonyFn(), DebufSonicBrandFn()];
-  private readonly passiveSkillList4th: PassiveSkillModel[] = [StageMannerFn()];
+  private readonly activeSkillList4th: ActiveSkillModel[] = [
+    {
+      inputType: 'selectButton',
+      label: 'Sound Blend',
+      name: 'Sound Blend',
+      dropdown: [
+        { label: 'Yes', value: 1, isUse: true },
+        { label: 'No', value: 0, isUse: false },
+      ],
+    },
+    {
+      label: 'Power (Dim Glacial)',
+      name: 'Power',
+      inputType: 'dropdown',
+      dropdown: [
+        { label: '-', value: 0, isUse: false },
+        { label: 'Lv 4', value: 4, isUse: true },
+      ],
+    },
+    MysticSymphonyFn(),
+    NoLimitFn(),
+  ];
+  private readonly passiveSkillList4th: PassiveSkillModel[] = [
+    {
+      inputType: 'dropdown',
+      label: 'Sound Blend',
+      name: 'Sound Blend',
+      dropdown: [
+        { label: '-', isUse: false, value: 0 },
+        { label: 'Lv 1', isUse: true, value: 1 },
+        { label: 'Lv 2', isUse: true, value: 2 },
+        { label: 'Lv 3', isUse: true, value: 3 },
+        { label: 'Lv 4', isUse: true, value: 4 },
+        { label: 'Lv 5', isUse: true, value: 5 },
+      ],
+    },
+    StageMannerFn(),
+    {
+      name: 'Rhythm Shooting',
+      label: 'Rhythm Shooting',
+      inputType: 'dropdown',
+      dropdown: genSkillList(5),
+    },
+  ];
 
   constructor() {
     super();
@@ -249,5 +364,16 @@ export class Trouvere extends Wanderer {
     }
 
     return totalBonus;
+  }
+
+  override modifyFinalAtk(currentAtk: number, _params: InfoForClass) {
+    const powerLv = this.bonuses.usedSkillMap.get('Power');
+
+    let totalAtk = currentAtk;
+    if (powerLv >= 1) {
+      totalAtk = totalAtk + floor(totalAtk * (powerLv * 20) * 0.01);
+    }
+
+    return totalAtk;
   }
 }

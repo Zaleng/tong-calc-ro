@@ -157,6 +157,15 @@ export class Archer extends CharacterBase {
   protected _atkSkillList: AtkSkillModel[] = [];
   protected _activeSkillList: ActiveSkillModel[] = [
     {
+      inputType: 'dropdown',
+      label: 'Skill Version',
+      name: 'Skill Version',
+      dropdown: [
+        { label: 'GGT', value: 0, isUse: false },
+        { label: 'Lv275 KRO', value: 1, isUse: true },
+      ],
+    },
+    {
       isEquipAtk: true,
       inputType: 'selectButton',
       label: 'Improve Concen 10',

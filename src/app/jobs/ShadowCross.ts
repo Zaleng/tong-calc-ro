@@ -165,7 +165,7 @@ export class ShadowCross extends GuillotineCross {
   private readonly atkSkillList4th: AtkSkillModel[] = [
     {
       name: 'Shadow Stab',
-      label: '[V3] Shadow Stab Lv5',
+      label: 'Shadow Stab Lv5',
       value: 'Shadow Stab==5',
       acd: 0,
       fct: 0,
@@ -180,21 +180,32 @@ export class ShadowCross extends GuillotineCross {
       },
       isIgnoreDef: true,
       totalHit: () => {
-        if (this.isSkillActive('Cloaking Exceed')) return 2;
-
-        return 1;
+        if (this.activeSkillLv('Skill Version') === 0) { // GGT
+          if (this.isSkillActive('Cloaking Exceed')) return 3;
+          return 2;
+        }
+        return 3; // KRO
       },
       formula: (input: AtkSkillFormulaInput): number => {
         const { model, skillLevel, status } = input;
         const { totalPow } = status;
         const baseLevel = model.level;
 
-        return (skillLevel * 300 + totalPow * 5) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) { // GGT
+          if (this.isSkillActive('Cloaking Exceed'))
+            return (skillLevel * 400 + totalPow * 7) * (baseLevel / 100);
+          return (skillLevel * 350 + totalPow * 5) * (baseLevel / 100);
+        }
+        else { // KRO
+          if (this.isSkillActive('Cloaking Exceed'))
+            return (skillLevel * 650 + totalPow * 7) * (baseLevel / 100);
+          return (skillLevel * 550 + totalPow * 5) * (baseLevel / 100);
+        }
       },
     },
     {
       name: 'Dancing Knife',
-      label: '[V3] Dancing Knife Lv5',
+      label: 'Dancing Knife Lv5',
       value: 'Dancing Knife==5',
       acd: 1,
       fct: 1,
@@ -218,7 +229,7 @@ export class ShadowCross extends GuillotineCross {
     },
     {
       name: 'Eternal Slash',
-      label: '[V3] Eternal Slash Lv5 (1 hit)',
+      label: 'Eternal Slash Lv5 (1 hit)',
       value: 'Eternal Slash==5',
       acd: 0.5,
       fct: 0,
@@ -233,6 +244,14 @@ export class ShadowCross extends GuillotineCross {
         const { totalPow } = status;
         const baseLevel = model.level;
 
+        if (this.activeSkillLv('Skill Version') === 1) { // KRO
+          if (this.isSkillActive('Shadow Exceed')) {
+            return (skillLevel * 420 + totalPow * 3) * (baseLevel / 100);
+          }
+
+          return (skillLevel * 300 + totalPow * 2) * (baseLevel / 100);
+        }
+
         if (this.isSkillActive('Shadow Exceed')) {
           return (skillLevel * 365 + totalPow * 3) * (baseLevel / 100);
         }
@@ -246,13 +265,38 @@ export class ShadowCross extends GuillotineCross {
       // },
     },
     {
-      name: 'Savage Impact',
-      label: '[V3] Savage Impact Lv5',
-      value: 'Savage Impact==5',
-      acd: 0.3,
+      name: 'Cross Slash SHC',
+      label: 'Cross Slash Lv5 (Shadow Cross)',
+      value: 'Cross Slash SHC==5',
+      acd: 0.7,
       fct: 0,
       vct: 0,
       cd: 1,
+      isMelee: true,
+      canCri: true,
+      baseCriPercentage: 0.5,
+      criDmgPercentage: 0.5,
+      totalHit: 3,
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const { totalPow } = status;
+        const baseLevel = model.level;
+
+        if (this.isSkillActive('Shadow Exceed')) {
+          return (skillLevel * 360 + totalPow * 7) * (baseLevel / 100);
+        }
+
+        return (skillLevel * 300 + totalPow * 5) * (baseLevel / 100);
+      },
+    },
+    {
+      name: 'Savage Impact',
+      label: 'Savage Impact Lv10',
+      value: 'Savage Impact==10',
+      acd: 0.3,
+      fct: 0,
+      vct: 0,
+      cd: 0.7,
       isMelee: true,
       canCri: true,
       baseCriPercentage: 0.5,
@@ -273,6 +317,15 @@ export class ShadowCross extends GuillotineCross {
         const { totalPow } = status;
         const baseLevel = model.level;
 
+
+        if (this.activeSkillLv('Skill Version') === 1) { // KRO
+          if (this.isSkillActive('Shadow Exceed')) {
+            return (skillLevel * 125 + totalPow * 7) * (baseLevel / 100);
+          }
+
+          return (skillLevel * 105 + totalPow * 5) * (baseLevel / 100);
+        }
+        
         if (this.isSkillActive('Shadow Exceed')) {
           return (skillLevel * 110 + totalPow * 7) * (baseLevel / 100);
         }
@@ -282,7 +335,7 @@ export class ShadowCross extends GuillotineCross {
     },
     {
       name: 'Impact Crater',
-      label: '[V3] Impact Crater Lv5',
+      label: 'Impact Crater Lv5',
       value: 'Impact Crater==5',
       acd: 0.5,
       fct: 0,
@@ -311,7 +364,7 @@ export class ShadowCross extends GuillotineCross {
     },
     {
       name: 'Fatal Shadow Claw',
-      label: '[V3] Fatal Shadow Claw Lv10',
+      label: 'Fatal Shadow Claw Lv10',
       value: 'Fatal Shadow Claw==10',
       acd: 0.5,
       fct: 1.5,
@@ -345,7 +398,7 @@ export class ShadowCross extends GuillotineCross {
       name: 'Potent Venom',
       label: 'Potent Venom',
       inputType: 'dropdown',
-      dropdown: genSkillList(10, (lv) => ({ pene_res: lv * 3 })),
+      dropdown: genSkillList(10, (lv) => ({ pene_res: lv * 2 })),
     },
     {
       name: 'Shadow Exceed',
@@ -363,6 +416,12 @@ export class ShadowCross extends GuillotineCross {
       label: 'Shadow Sense',
       inputType: 'dropdown',
       dropdown: genSkillList(10, (lv) => ({ flee: lv * 10 })),
+    },
+    {
+      name: 'Cross Slash SHC',
+      label: 'Cross Slash SHC',
+      inputType: 'dropdown',
+      dropdown: genSkillList(5)
     },
   ];
 

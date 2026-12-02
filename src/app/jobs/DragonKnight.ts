@@ -3,6 +3,7 @@ import { WeaponTypeName } from '../constants';
 import { RuneKnight } from './RuneKnight';
 import { ActiveSkillModel, AtkSkillFormulaInput, AtkSkillModel, PassiveSkillModel } from './_character-base.abstract';
 import { ClassName } from './_class-name';
+import { genSkillList } from '../utils';
 
 const jobBonusTable: Record<number, [number, number, number, number, number, number]> = {
   1: [1, 0, 0, 0, 0, 0],
@@ -163,7 +164,7 @@ export class DragonKnight extends RuneKnight {
   private readonly atkSkillList4th: AtkSkillModel[] = [
     {
       name: 'Servant Weapon',
-      label: '[V3] Servant Weapon Lv5',
+      label: 'Servant Weapon Lv5',
       value: 'Servant Weapon==5',
       acd: 0,
       fct: 0,
@@ -173,24 +174,34 @@ export class DragonKnight extends RuneKnight {
       criDmgPercentage: 0.5,
       baseCriPercentage: 1,
       isMelee: true,
-      totalHit: 2,
+      totalHit: () => {
+        if (this.activeSkillLv('Skill Version') === 1) return 3;
+
+        return 2;
+      },
       formula: (input: AtkSkillFormulaInput): number => {
         const { model, skillLevel, status } = input;
         const { totalPow } = status;
         const baseLevel = model.level;
+
+        if (this.activeSkillLv('Skill Version') === 1) // KRO
+          return (600 + skillLevel * 850 + totalPow * 5) * (baseLevel / 100);
 
         return (500 + skillLevel * 400 + totalPow * 5) * (baseLevel / 100);
       },
     },
     {
       name: 'Hack and Slasher',
-      label: '[V3] Hack and Slasher Lv10',
+      label: 'Hack and Slasher Lv10',
       value: 'Hack and Slasher==10',
       acd: 0.25,
       fct: 0,
       vct: 0,
       cd: 0.7,
       totalHit: 2,
+      canCri: true,
+      criDmgPercentage: 0.5,
+      baseCriPercentage: 1,
       verifyItemFn: ({ weapon }) => {
         const requires: WeaponTypeName[] = ['twohandSword', 'twohandSpear'];
         if (requires.some(wType => weapon.isType(wType))) return '';
@@ -205,17 +216,20 @@ export class DragonKnight extends RuneKnight {
         const { totalPow } = status;
         const baseLevel = model.level;
 
-        return (300 + skillLevel * 700 + totalPow * 7) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) // GGT
+          return (200 + skillLevel * 750 + totalPow * 7) * (baseLevel / 100);
+        else// KRO
+          return (350 + skillLevel * 820 + totalPow * 7) * (baseLevel / 100);
       },
     },
     {
       name: 'Storm Slash',
-      label: '[V3] Storm Slash Lv5',
+      label: 'Storm Slash Lv5',
       value: 'Storm Slash==5',
       acd: 0.5,
       fct: 0,
       vct: 0,
-      cd: 0.3,
+      cd: 0.35,
       canCri: true,
       baseCriPercentage: 1,
       criDmgPercentage: 0.5,
@@ -232,12 +246,15 @@ export class DragonKnight extends RuneKnight {
         const { totalPow } = status;
         const baseLevel = model.level;
 
-        return (100 + skillLevel * 170 + totalPow * 5) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) // GGT
+          return (200 + skillLevel * 400 + totalPow * 5) * (baseLevel / 100);
+        else // KRO
+          return (300 + skillLevel * 750 + totalPow * 5) * (baseLevel / 100);
       },
     },
     {
       name: 'Madness Crusher',
-      label: '[V3] Madness Crusher Lv5',
+      label: 'Madness Crusher Lv5',
       value: 'Madness Crusher==5',
       acd: 0.5,
       fct: 0.5,
@@ -255,12 +272,15 @@ export class DragonKnight extends RuneKnight {
         const baseLevel = model.level;
         const { weight, baseWeaponLevel } = weapon.data;
 
-        return (400 + skillLevel * 600 + totalPow * 5 + weight * baseWeaponLevel) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) // GGT
+          return (350 + skillLevel * 1600 + totalPow * 10 + weight * baseWeaponLevel) * (baseLevel / 100);
+        else // KRO
+          return (1000 + skillLevel * 3800 + totalPow * 10 + weight * baseWeaponLevel) * (baseLevel / 100);
       },
     },
     {
       name: 'Dragonic Breath',
-      label: '[V3] Dragonic Breath Lv10',
+      label: 'Dragonic Breath Lv10',
       value: 'Dragonic Breath==10',
       acd: 0.15,
       fct: 0.5,
@@ -269,10 +289,20 @@ export class DragonKnight extends RuneKnight {
       hit: 2,
       isIgnoreDef: true,
       isIgnoreSDef: true,
+      phyHit: false,
       formula: (input: AtkSkillFormulaInput): number => {
         const { model, skillLevel, status, maxHp, maxSp } = input;
         const { totalPow } = status;
         const baseLevel = model.level;
+
+        if (this.activeSkillLv('Skill Version') === 1) { // KRO
+          if (this.activeSkillLv('Dragonic Aura')) {
+            return (50 + skillLevel * (350 + 0.07 * (maxHp / 4 + maxSp / 2)) + totalPow * 10) * (baseLevel / 100);
+          }
+
+          return (50 + skillLevel * (350 + 0.05 * (maxHp / 4 + maxSp / 2)) + totalPow * 7) * (baseLevel / 100);
+        }
+
         if (this.activeSkillLv('Dragonic Aura')) {
           return (50 + skillLevel * (350 + 0.07 * (maxHp / 8 + maxSp / 4)) + totalPow * 10) * (baseLevel / 100);
         }
@@ -297,10 +327,19 @@ export class DragonKnight extends RuneKnight {
       label: 'Dragonic Aura',
       name: 'Dragonic Aura',
       inputType: 'dropdown',
-      dropdown: [
-        { label: '-', value: 0, isUse: false },
-        { label: 'Lv 10', value: 10, isUse: true },
-      ],
+      dropdown: genSkillList(10),
+    },
+    {
+      label: 'Two Hand Defending',
+      name: 'Two Hand Defending',
+      inputType: 'dropdown',
+      dropdown: genSkillList(10),
+    },
+    {
+      label: 'Hack and Slasher',
+      name: 'Hack and Slasher',
+      inputType: 'dropdown',
+      dropdown: genSkillList(10),
     },
   ];
 

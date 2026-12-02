@@ -6,6 +6,11 @@ import { addBonus } from '../utils';
 import { RoyalGuard } from './RoyalGuard';
 import { ActiveSkillModel, AtkSkillFormulaInput, AtkSkillModel, PassiveSkillModel } from './_character-base.abstract';
 import { ClassName } from './_class-name';
+import { genSkillList } from '../utils';
+import { WeaponTypeName } from '../constants';
+import { InfoForClass } from '../models/info-for-class.model';
+import { floor } from '../utils';
+
 
 const jobBonusTable: Record<number, [number, number, number, number, number, number]> = {
   1: [0, 0, 0, 0, 0, 0],
@@ -165,7 +170,7 @@ export class ImperialGuard extends RoyalGuard {
   private readonly atkSkillList4th: AtkSkillModel[] = [
     {
       name: 'Overslash',
-      label: '[V3] Overslash Lv10 (1 hit)',
+      label: 'Overslash Lv10 (1 hit)',
       value: 'Overslash==10',
       acd: 0.5,
       fct: 0.5,
@@ -178,12 +183,15 @@ export class ImperialGuard extends RoyalGuard {
         const baseLevel = model.level;
         const ssMastLv = this.learnLv('Spear & Sword Mastery');
 
-        return (skillLevel * (120 + ssMastLv * 10) + totalPow * 5) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) // GGT
+          return (skillLevel * (160 + ssMastLv * 25) + totalPow * 7) * (baseLevel / 100);
+        else // KRO
+          return (skillLevel * (220 + ssMastLv * 50) + totalPow * 7) * (baseLevel / 100);
       },
     },
     {
       name: 'Shield Shooting',
-      label: '[V3] Shield Shooting Lv5',
+      label: 'Shield Shooting Lv5',
       value: 'Shield Shooting==5',
       acd: 0.5,
       fct: 0.5,
@@ -198,31 +206,97 @@ export class ImperialGuard extends RoyalGuard {
         const { level: baseLevel } = model;
         const shieldMastLv = this.learnLv('Shield Mastery');
 
-        return (200 + skillLevel * (1300 + shieldMastLv * 15) + totalPow * 5 + weight + refine * 4) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) // GGT
+          return (650 + skillLevel * (2850 + shieldMastLv * 50) + totalPow * 7 + weight + refine * 25) * (baseLevel / 100);
+        else // KRO
+          return (1000 + skillLevel * (3500 + shieldMastLv * 150) + totalPow * 10 + weight + refine * 100) * (baseLevel / 100);
       },
     },
     {
       name: 'Cross Rain',
-      label: '[V3] Cross Rain Lv10',
+      label: 'Cross Rain Lv10',
       value: 'Cross Rain==10',
       acd: 0.15,
       fct: 1.5,
       vct: 4,
-      cd: 4.5,
+      cd: 2.4,
       isMatk: true,
       element: ElementType.Holy,
-      totalHit: 15,
+      totalHit: 8,
       formula: (input: AtkSkillFormulaInput): number => {
         const { model, skillLevel, status } = input;
         const { totalSpl } = status;
         const baseLevel = model.level;
         const ssMastLv = this.learnLv('Spear & Sword Mastery');
 
-        if (this.isSkillActive('Holy Shield')) {
-          return (skillLevel * (450 + ssMastLv * 10) + totalSpl * 5) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) { // GGT
+          if (this.isSkillActive('Holy Shield')) {
+            return (skillLevel * (450 + ssMastLv * 15) + totalSpl * 5) * (baseLevel / 100);
+          }
+
+          return (skillLevel * (320 + ssMastLv * 10) + totalSpl * 2) * (baseLevel / 100);
+        }
+        else { // KRO
+          if (this.isSkillActive('Holy Shield')) {
+            return (skillLevel * (650 + ssMastLv * 15) + totalSpl * 5) * (baseLevel / 100);
+          }
+
+          return (skillLevel * (450 + ssMastLv * 10) + totalSpl * 2) * (baseLevel / 100);
+        }
+      },
+    },
+    {
+      name: 'Radiant Spear',
+      label: 'Radiant Spear Lv10',
+      value: 'Radiant Spear==10',
+      acd: 1.2,
+      fct: 1,
+      vct: 1,
+      cd: 0.7,
+      canCri: true,
+      verifyItemFn: ({ weapon }) => {
+        const requires: WeaponTypeName[] = ['spear'];
+        if (requires.some(wType => weapon.isType(wType))) return '';
+
+        return requires.join(', ');
+      },
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const { totalPow } = status;
+        const baseLevel = model.level;
+        const ssMastLv = this.learnLv('Spear & Sword Mastery');
+
+        if (this.isSkillActive('Grand Judgement')) {
+          return (3500 + skillLevel * 1400 + ssMastLv * 50 + totalPow * 5) * (baseLevel / 100);
         }
 
-        return (skillLevel * (320 + ssMastLv * 5) + totalSpl * 2) * (baseLevel / 100);
+        return (3500 + skillLevel * 1150 + ssMastLv * 50 + totalPow * 5) * (baseLevel / 100);
+      },
+    },
+    {
+      name: 'Judgement Cross',
+      label: 'Judgement Cross Lv10',
+      value: 'Judgement Cross==10',
+      acd: 0,
+      fct: 1.5,
+      vct: 4,
+      cd: 0.5,
+      isMatk: true,
+      getElement: () => {
+        if (this.activeSkillLv('Skill Version') === 1) // KRO
+          return ElementType.Neutral;
+
+        return ElementType.Holy;
+      },
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status, monster } = input;
+        const { totalSpl } = status;
+        const baseLevel = model.level;
+
+        if (monster.isRace('plant', 'insect')) {
+          return (skillLevel * (2100) + totalSpl * 10) * (baseLevel / 100);
+        }
+        return (skillLevel * (1950) + totalSpl * 10) * (baseLevel / 100);
       },
     },
   ];
@@ -271,6 +345,15 @@ export class ImperialGuard extends RoyalGuard {
         { label: 'No', value: 0, isUse: false },
       ],
     },
+    {
+      label: 'Power (Good&Evil)',
+      name: 'Power',
+      inputType: 'dropdown',
+      dropdown: [
+        { label: '-', value: 0, isUse: false },
+        { label: 'Lv 4', value: 4, isUse: true },
+      ],
+    },
   ];
   private readonly passiveSkillList4th: PassiveSkillModel[] = [
     {
@@ -309,6 +392,12 @@ export class ImperialGuard extends RoyalGuard {
         { label: 'Lv 10', value: 10, isUse: true, bonus: { res: 10 * 3 } },
       ],
     },
+    {
+      label: 'Cross Rain',
+      name: 'Cross Rain',
+      inputType: 'dropdown',
+      dropdown: genSkillList(10),
+    },
   ];
 
   constructor() {
@@ -333,5 +422,16 @@ export class ImperialGuard extends RoyalGuard {
     }
 
     return totalBonus;
+  }
+
+  override modifyFinalAtk(currentAtk: number, _params: InfoForClass) {
+    const powerLv = this.bonuses.usedSkillMap.get('Power');
+
+    let totalAtk = currentAtk;
+    if (powerLv >= 1) {
+      totalAtk = totalAtk + floor(totalAtk * (powerLv * 20) * 0.01);
+    }
+
+    return totalAtk;
   }
 }

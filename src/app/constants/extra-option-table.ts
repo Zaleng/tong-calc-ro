@@ -6,7 +6,7 @@ export const ExtraOptionTable = {
   Temporal_M_Dex: 1,
   Temporal_M_Luk: 1,
 
-  Temporal_Armor_TW: 2,
+  Temporal_Armor_TW: 3,
   Temporal_Cape_TW: 1,
 
   Imperial_Breath_Armor: 1,
@@ -94,6 +94,8 @@ export const ExtraOptionTable = {
   Overwhelm_Agi_Armor: 2,
   Overwhelm_Dex_Armor: 2,
 
+  //Temporal_Armor_TW_LT: 2,
+
   DragonA_Red: 3,
   DragonA_Green: 3,
   DragonA_Gold: 3,
@@ -119,6 +121,7 @@ export const ExtraOptionTable = {
   Body_Power_Up_Ring: 2,
 
   Bloody_Knight_Shield_: 2,
+  Bloody_Knight_Shield__: 3,
   Gambler_Seal: 2,
   Droop_Gunslinger: 2,
   Cat_Lace_Hairband_K: 2,
@@ -131,4 +134,12 @@ export const ExtraOptionTable = {
   Ear_Of_Flame_TH: 2,
   Ear_Of_Soul_TH: 2,
   Ear_Of_Abyss_TH: 3,
+ 
+  Gambler_Seal_KR_: 3,
+
+  MD_Geffen_Shield: 3,
+  MD_Geffen_Shield2: 3,
+  //Spade_Ace_Melee: 2,
+  Temporal_Armor_TW_LT: 3,
+
 } as const;

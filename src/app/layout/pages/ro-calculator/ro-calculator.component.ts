@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ConfirmationService, MenuItem, MessageService, PrimeIcons, SelectItemGroup } from 'primeng/api';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { Observable, Subject, Subscription, catchError, debounceTime, filter, finalize, forkJoin, mergeMap, of, switchMap, take, tap, throwError } from 'rxjs';
+import { Observable, Subject, Subscription, catchError, debounceTime, finalize, forkJoin, mergeMap, of, switchMap, take, tap, throwError } from 'rxjs';
 import { AuthService, PresetModel, PresetService } from 'src/app/api-services';
 import { RoService } from 'src/app/api-services/ro.service';
 import { AllowedCompareItemTypes } from 'src/app/app-config';
@@ -29,6 +29,7 @@ import {
   WeaponTypeName,
   WeaponTypeNameMapBySubTypeId,
   getMonsterSpawnMap,
+  extrabuff,
 } from 'src/app/constants';
 import { ActiveSkillModel, AtkSkillModel, CharacterBase, ClassID, ClassIcon, ClassName, JobPromotionMapper, PassiveSkillModel } from 'src/app/jobs';
 import {
@@ -199,6 +200,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
   costumeGarmentList: DropdownModel[] = [];
 
   costumeEnhUpperList: DropdownModel[] = [];
+  costumeEnhUpper2List: DropdownModel[] = [];
   costumeEnhMiddleList: DropdownModel[] = [];
   costumeEnhLowerList: DropdownModel[] = [];
   costumeEnhGarmentList: DropdownModel[] = [];
@@ -223,6 +225,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
   consumableList2: DropdownModel[][] = FoodStatList;
   aspdPotionList: DropdownModel[] = [];
   aspdPotionList2: DropdownModel[] = AspdPotionList2;
+  extrabuff: DropdownModel[] = extrabuff;
 
   totalPoints = 0;
   availablePoints = 0;
@@ -240,8 +243,27 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
   isShowMonsterEle = false;
   allSelectedMonsterIds: number[];
 
+  get isBetelgeuse(): boolean {
+    const normalize = (s: string | undefined) => (s || '').toString().replace(/[^a-z0-9]/gi, '').toLowerCase();
+    return normalize(this.selectedMonsterName).includes('betelgeuse');
+  }
+
+  get isAquila(): boolean {
+    const normalize = (s: string | undefined) => (s || '').toString().replace(/[^a-z0-9]/gi, '').toLowerCase();
+    return normalize(this.selectedMonsterName).includes('aquila');
+  }
+
+  get monsterImageId(): number {
+    if (this.isAquila) {
+      return 21531;
+    }
+    return this.selectedMonster;
+  }
+
   chanceList = [] as ChanceModel[];
   selectedChances = [] as string[];
+  chanceList2 = [] as ChanceModel[];
+  selectedChances2 = [] as string[];
 
   isCalculating = false;
   private calculator = new Calculator();
@@ -349,7 +371,18 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
         }),
       )
       .subscribe(() => {
-        //
+        // Apply saved HP/DEF star overrides (e.g., Betelgeuse) after initial data + model load
+        try {
+          // model.hpStars / model.defStars are populated by loadItemSet
+          if (this.model?.hpStars !== undefined && this.model.hpStars !== null) {
+            this.onhpStarsChange();
+          }
+          if (this.model?.defStars !== undefined && this.model.defStars !== null) {
+            this.ondefStarsChange();
+          }
+        } catch (err) {
+          console.error('Failed to apply hp/def star overrides on init', err);
+        }
       });
 
     const laySub = this.layoutService.configUpdate$.pipe(debounceTime(300)).subscribe((c) => {
@@ -385,6 +418,11 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
           this.model.shield = undefined;
           this.onSelectItem(ItemTypeEnum.shield);
           this.onClearItem(ItemTypeEnum.shield);
+          // Remove shield from compare list when it's hidden
+          if (this.compareItemNames?.includes(ItemTypeEnum.shield)) {
+            this.compareItemNames = this.compareItemNames.filter(item => item !== ItemTypeEnum.shield);
+            this.onListItemComparingChange();
+          }
           return;
         }
 
@@ -489,6 +527,8 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
           this.calcCompare();
         } else {
           this.resetModel2();
+          this.chanceList2 = [];
+          this.selectedChances2 = [];
         }
         this.onSelectItemDescription(this.isEnableCompare && Boolean(this.selectedCompareItemDesc));
 
@@ -500,24 +540,10 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
       .pipe(
         tap(() => (this.isCalculating = true)),
         debounceTime(300),
-        filter(() => {
-          const needCalc = this.selectedChances?.length > 0;
-          if (!needCalc) {
-            this.isCalculatingEvent.next(false);
-            this.calculator.setSelectedChances([]);
-            this.calculateToSelectedMonsters();
-          }
-
-          return needCalc;
-        }),
         tap(() => {
           this.calculator.setSelectedChances(this.selectedChances).recalcExtraBonus(this.model.selectedAtkSkill);
           this.totalSummary = this.calculator.getTotalSummary();
           this.calculateToSelectedMonsters();
-
-          if (this.isEnableCompare) {
-            this.onCompareItemChange();
-          }
         }),
         debounceTime(100),
       )
@@ -525,6 +551,49 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
         this.isCalculatingEvent.next(false);
       });
     this.allSubs.push(cObs);
+  }
+
+  onhpStarsChange() {
+    // If selected monster is Betelgeuse, override its health according to star selection
+    const hpMap = [500_000_000, 800_000_000, 1100_000_000, 1400_000_000, 1700_000_000, 2000_000_000];
+    const star = Number(this.model.hpStars) || 0;
+
+    // Update all monster entries that match Betelgeuse (dbname or name)
+    for (const [id, mon] of Object.entries(this.monsterDataMap)) {
+      const name = (mon?.name || '').toString();
+      if (name.includes('Betelgeuse')) {
+        if (!mon.stats) mon.stats = { ...mon.stats } as any;
+        mon.stats.health = hpMap[Math.max(0, Math.min(5, star))];
+        // if this is the currently selected monster update selectedMonsterName
+        if (Number(id) === this.selectedMonster) {
+          this.selectedMonsterName = mon.name;
+        }
+      }
+    }
+
+    this.updateItemEvent.next(1);
+    this.updateMonsterListEvent.next(1);
+  }
+
+  ondefStarsChange() {
+    // Map def stars to damage taken percent (dmgtaken expected as percent value)
+    const defMap = [1, 0.9, 0.8, 0.7, 0.6, 0.5];
+    const star = Number(this.model.defStars) || 0;
+
+    for (const [id, mon] of Object.entries(this.monsterDataMap)) {
+      const name = (mon?.name || '').toString();
+      if (name.includes('Betelgeuse')) {
+        if (!mon.stats) mon.stats = { ...mon.stats } as any;
+        // set dmgtaken as percent value (100 means 100%)
+        mon.stats.dmgtaken = defMap[Math.max(0, Math.min(5, star))];
+        if (Number(id) === this.selectedMonster) {
+          this.selectedMonsterName = mon.name;
+        }
+      }
+    }
+
+    this.updateItemEvent.next(1);
+    this.updateMonsterListEvent.next(1);
   }
 
   ngOnDestroy(): void {
@@ -650,7 +719,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
     this.selectedColumns = defaultCols;
   }
 
-  private prepare(calculator: Calculator, compareModel?: any) {
+  private prepare(calculator: Calculator, compareModel?: any, selectedChanceList: string[] = this.selectedChances) {
     const { activeSkills, passiveSkills, selectedAtkSkill } = this.model;
     const { equipAtks, masteryAtks, activeSkillNames, learnedSkillMap } = this.selectedCharacter
       .setLearnSkills({
@@ -781,7 +850,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
       .setOffensiveSkill(selectedAtkSkill)
       .prepareAllItemBonus()
       .calcAllAtk()
-      .setSelectedChances(this.selectedChances)
+      .setSelectedChances(selectedChanceList)
       .calcAllDefs()
       .calculateHpSp({ isUseHpL: usedHpL })
       .calculateAllDamages(selectedAtkSkill);
@@ -819,9 +888,16 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
   private calcCompare() {
     if (this.compareItemNames?.length > 0) {
       const m2 = JSON.parse(JSON.stringify(this.model2));
-      const calc2 = this.prepare(this.calculator2, m2);
+      const calc2 = this.prepare(this.calculator2, m2, this.selectedChances2);
       this.totalSummary2 = calc2.getTotalSummary();
       this.compareItemSummaryModel = calc2.getItemSummary();
+
+      this.chanceList2 = calc2.chanceList;
+      this.selectedChances2 = this.chanceList2
+        .filter(({ name }) => {
+          return this.selectedChances2.includes(name);
+        })
+        .map(({ name }) => name);
     }
   }
 
@@ -1732,7 +1808,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
       const { id, name, spawn, stats } = mon;
       const { level, health, mvp, class: _class, elementShortName, raceName, scaleName } = stats;
 
-      const spawnMap = mvp === 1 ? ' Boss' : getMonsterSpawnMap(spawn) || (_class === 1 ? ' Boss' : 'Etc');
+      const spawnMap = getMonsterSpawnMap(spawn) ? getMonsterSpawnMap(spawn) : mvp === 1 ? ' Boss' : (_class === 1 ? ' Boss' : 'Etc');
       const group = groupMap.get(spawnMap);
       const monster: DropdownModel = {
         label: `${level} ${name} (${raceName} ${scaleName.at(0)})`,
@@ -1797,6 +1873,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
     const costumeLowerList = [];
     const costumeGarmentList = [];
     const costumeEnhUpperList = [];
+    const costumeEnhUpper2List = [];
     const costumeEnhMiddleList = [];
     const costumeEnhLowerList = [];
     const costumeEnhGarmentList = [];
@@ -1954,6 +2031,9 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
         case ItemSubTypeId.CostumeEnhUpper:
           costumeEnhUpperList.push(item);
           continue;
+        case ItemSubTypeId.CostumeEnhUpper2:
+          costumeEnhUpper2List.push(item);
+          continue;
         case ItemSubTypeId.CostumeEnhMiddle:
           costumeEnhMiddleList.push(item);
           continue;
@@ -2012,6 +2092,17 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
             accRightCardList.push(item);
             accCardList.push(item);
             continue;
+          case CardPosition.All:
+            weaponCardList.push(item);
+            headCardList.push(item);
+            shieldCardList.push(item);
+            garmentCardList.push(item);
+            armorCardList.push(item);
+            bootCardList.push(item);
+            accLeftCardList.push(item);
+            accRightCardList.push(item);
+            accCardList.push(item);
+            continue;
         }
       }
     }
@@ -2046,6 +2137,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
     this.itemList.costumeGarmentList = toDropdownList(costumeGarmentList, 'name', 'id');
 
     this.itemList.costumeEnhUpperList = toDropdownList(costumeEnhUpperList, 'name', 'id');
+    this.itemList.costumeEnhUpper2List = toDropdownList(costumeEnhUpper2List, 'name', 'id');
     this.itemList.costumeEnhMiddleList = toDropdownList(costumeEnhMiddleList, 'name', 'id');
     this.itemList.costumeEnhLowerList = toDropdownList(costumeEnhLowerList, 'name', 'id');
     this.itemList.costumeEnhGarmentList = toDropdownList(costumeEnhGarmentList, 'name', 'id');
@@ -2145,6 +2237,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
     this.costumeGarmentList = this.itemList.costumeGarmentList.filter(onlyMe);
 
     this.costumeEnhUpperList = this.itemList.costumeEnhUpperList.map((a) => a);
+    this.costumeEnhUpper2List = this.itemList.costumeEnhUpper2List.map((a) => a);
     this.costumeEnhMiddleList = this.itemList.costumeEnhMiddleList.map((a) => a);
     this.costumeEnhLowerList = this.itemList.costumeEnhLowerList.map((a) => a);
     this.costumeEnhGarmentList = this.itemList.costumeEnhGarmentList.map((a) => a);
@@ -2191,6 +2284,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
       { position: 'costumeList', values: this.costumeLowerList },
       { position: 'costumeList', values: this.costumeGarmentList },
       { position: 'costumeList', values: this.costumeEnhUpperList },
+      { position: 'costumeList', values: this.costumeEnhUpper2List },
       { position: 'costumeList', values: this.costumeEnhMiddleList },
       { position: 'costumeList', values: this.costumeEnhLowerList },
       { position: 'costumeList', values: this.costumeEnhGarmentList },
@@ -2300,6 +2394,14 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
     if (itemType === ItemTypeEnum.weapon) {
       this.calculator.setWeapon({ itemId, refine });
       this.isWeaponCanGrade = this.items[itemId]?.canGrade || false;
+    }
+
+    // Remove shield from compare list when leftWeapon is selected
+    if (itemType === ItemTypeEnum.leftWeapon && itemId) {
+      if (this.compareItemNames?.includes(ItemTypeEnum.shield)) {
+        this.compareItemNames = this.compareItemNames.filter(item => item !== ItemTypeEnum.shield);
+        this.onListItemComparingChange();
+      }
     }
 
     this.updateItemEvent.next(itemType);
@@ -2507,6 +2609,10 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
 
   onSelecteChance(_a: any) {
     this.updateChanceEvent.next(1);
+  }
+
+  onSelectCompareChance(_a: any) {
+    this.onCompareItemChange();
   }
 
   onJobPromotionClick() {

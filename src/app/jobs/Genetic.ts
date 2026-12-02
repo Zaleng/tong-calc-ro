@@ -218,6 +218,10 @@ export class Genetic extends Creator {
         { label: 'Lv 180', value: 180, isUse: true, bonus: { atk: 100 + 180 } },
         { label: 'Lv 190', value: 190, isUse: true, bonus: { atk: 100 + 190 } },
         { label: 'Lv 200', value: 200, isUse: true, bonus: { atk: 100 + 200 } },
+        { label: 'Lv 240', value: 240, isUse: true, bonus: { atk: 100 + 240 } },
+        { label: 'Lv 250', value: 250, isUse: true, bonus: { atk: 100 + 250 } },
+        { label: 'Lv 260', value: 260, isUse: true, bonus: { atk: 100 + 260 } },
+        { label: 'Lv 275', value: 275, isUse: true, bonus: { atk: 100 + 275 } },
       ],
     },
   ];
@@ -291,6 +295,19 @@ export class Genetic extends Creator {
     {
       label: 'Cart Cannon',
       name: 'Cart Cannon',
+      inputType: 'dropdown',
+      dropdown: [
+        { label: '-', value: 0, isUse: false },
+        { label: 'Lv 1', value: 1, isUse: true },
+        { label: 'Lv 2', value: 2, isUse: true },
+        { label: 'Lv 3', value: 3, isUse: true },
+        { label: 'Lv 4', value: 4, isUse: true },
+        { label: 'Lv 5', value: 5, isUse: true },
+      ],
+    },
+    {
+      label: 'Cart Tornado',
+      name: 'Cart Tornado',
       inputType: 'dropdown',
       dropdown: [
         { label: '-', value: 0, isUse: false },

@@ -4,6 +4,7 @@ import { AdditionalBonusInput, InfoForClass } from '../models/info-for-class.mod
 import { floor } from '../utils';
 import { ElementType } from '../constants/element-type.const';
 import { Champion } from './Champion';
+import { genSkillList } from '../utils';
 
 const jobBonusTable: Record<number, [number, number, number, number, number, number]> = {
   1: [0, 1, 0, 0, 0, 0],
@@ -224,6 +225,7 @@ export class Sura extends Champion {
       acd: 1,
       cd: 3,
       isMelee: true,
+      phyHit: false,
       formula: (input: AtkSkillFormulaInput): number => {
         const { model, skillLevel, maxHp, maxSp, monster } = input;
         if (monster.isElement(ElementType.Ghost)) return 0;
@@ -406,16 +408,16 @@ export class Sura extends Champion {
       inputType: 'dropdown',
       dropdown: [
         { label: '-', value: 0, isUse: false },
-        { label: 'Lv 1', value: 1, isUse: true, bonus: { hpPercent: 1, spPercent: 1 } },
-        { label: 'Lv 2', value: 2, isUse: true, bonus: { hpPercent: 2, spPercent: 2 } },
-        { label: 'Lv 3', value: 3, isUse: true, bonus: { hpPercent: 3, spPercent: 3 } },
-        { label: 'Lv 4', value: 4, isUse: true, bonus: { hpPercent: 4, spPercent: 4 } },
-        { label: 'Lv 5', value: 5, isUse: true, bonus: { hpPercent: 5, spPercent: 5 } },
-        { label: 'Lv 6', value: 6, isUse: true, bonus: { hpPercent: 6, spPercent: 6 } },
-        { label: 'Lv 7', value: 7, isUse: true, bonus: { hpPercent: 7, spPercent: 7 } },
-        { label: 'Lv 8', value: 8, isUse: true, bonus: { hpPercent: 8, spPercent: 8 } },
-        { label: 'Lv 9', value: 9, isUse: true, bonus: { hpPercent: 9, spPercent: 9 } },
-        { label: 'Lv 10', value: 10, isUse: true, bonus: { hpPercent: 10, spPercent: 10 } },
+        { label: 'Lv 1', value: 1, isUse: true, bonus: { hpPercent: 1, spPercent: 1, cri: 20 } },
+        { label: 'Lv 2', value: 2, isUse: true, bonus: { hpPercent: 2, spPercent: 2, cri: 20 } },
+        { label: 'Lv 3', value: 3, isUse: true, bonus: { hpPercent: 3, spPercent: 3, cri: 20 } },
+        { label: 'Lv 4', value: 4, isUse: true, bonus: { hpPercent: 4, spPercent: 4, cri: 20 } },
+        { label: 'Lv 5', value: 5, isUse: true, bonus: { hpPercent: 5, spPercent: 5, cri: 20 } },
+        { label: 'Lv 6', value: 6, isUse: true, bonus: { hpPercent: 6, spPercent: 6, cri: 20 } },
+        { label: 'Lv 7', value: 7, isUse: true, bonus: { hpPercent: 7, spPercent: 7, cri: 20 } },
+        { label: 'Lv 8', value: 8, isUse: true, bonus: { hpPercent: 8, spPercent: 8, cri: 20 } },
+        { label: 'Lv 9', value: 9, isUse: true, bonus: { hpPercent: 9, spPercent: 9, cri: 20 } },
+        { label: 'Lv 10', value: 10, isUse: true, bonus: { hpPercent: 10, spPercent: 10, cri: 20 } },
       ],
     },
     {
@@ -658,6 +660,19 @@ export class Sura extends Champion {
       ],
     },
     {
+      label: 'GT - Energy Gain',
+      name: 'Gentle Touch - Energy Gain',
+      inputType: 'dropdown',
+      dropdown: [
+        { label: '-', value: 0, isUse: false },
+        { label: 'Lv 1', value: 1, isUse: true },
+        { label: 'Lv 2', value: 2, isUse: true },
+        { label: 'Lv 3', value: 3, isUse: true },
+        { label: 'Lv 4', value: 4, isUse: true },
+        { label: 'Lv 5', value: 5, isUse: true },
+      ],
+    },
+    {
       label: 'Rampage Blast',
       name: 'Rampage Blast',
       inputType: 'dropdown',
@@ -700,6 +715,12 @@ export class Sura extends Champion {
         { label: 'Lv 4', value: 4, isUse: true },
         { label: 'Lv 5', value: 5, isUse: true },
       ],
+    },
+    {
+      name: 'Tiger Cannon',
+      label: 'Tiger Cannon',
+      inputType: 'dropdown',
+      dropdown: genSkillList(10)
     },
   ];
 

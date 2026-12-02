@@ -155,7 +155,17 @@ export class Thief extends CharacterBase {
 
   protected readonly classNames = [ClassName.Thief];
   protected readonly _atkSkillList: AtkSkillModel[] = [];
-  protected readonly _activeSkillList: ActiveSkillModel[] = [];
+  protected readonly _activeSkillList: ActiveSkillModel[] = [
+    {
+      inputType: 'dropdown',
+      label: 'Skill Version',
+      name: 'Skill Version',
+      dropdown: [
+        { label: 'GGT', value: 0, isUse: false },
+        { label: 'Lv275 KRO', value: 1, isUse: true },
+      ],
+    },
+  ];
   protected readonly _passiveSkillList: PassiveSkillModel[] = [
     ImproveDodgeFn(),
     {

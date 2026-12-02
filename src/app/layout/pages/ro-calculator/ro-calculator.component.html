@@ -391,6 +391,8 @@
                   <div class="col-12">
                     Flee:
                     <span class="font-semibold px-1 summary_stat_def">{{ totalSummary?.calc?.totalFlee || 0 }} + {{ totalSummary?.calc?.totalPerfectDodge || 0 }}</span>
+                    HitPhysical:
+                    <span class="font-semibold px-1 summary_stat_atk">{{ totalSummary?.hitDmg || 0 }} %</span>
                   </div>
                 </div>
               </div>
@@ -680,6 +682,17 @@
           (gradeChange)="onSelectGrade($event.itemType, $event.itemId, $event.grade)"
           (optionChange)="onOptionChange()"
         ></app-equipment>
+      </div>
+    </div>
+    <div class="grid grid-nogutter item_label_compare" *ngIf="showCompareItemMap.shield">
+      <div class="col-12" [hidden]="!model.weapon || hiddenMap.shield || !!model.leftWeapon">
+        <app-equipment [itemType]="'shield'" [placeholder]="'Shield'" [items]="items" [mapEnchant]="mapEnchant"
+          [itemList]="shieldList" [refineList]="refineList" [cardList]="shieldCardList" [optionList]="optionList"
+          [(itemId)]="model2.shield" [(itemRefine)]="model2.shieldRefine" [(card1Id)]="model2.shieldCard"
+          [(itemGrade)]="model2.shieldGrade" [(enchant2Id)]="model2.shieldEnchant1" [(enchant3Id)]="model2.shieldEnchant2"
+          [(enchant4Id)]="model2.shieldEnchant3" [(option1Value)]="model2.rawOptionTxts[itemOptionNumber.Shield_1]"
+          [(option2Value)]="model2.rawOptionTxts[itemOptionNumber.Shield_2]" (selectItemChange)="onCompareItemChange()"
+          (optionChange)="onCompareItemChange()" (gradeChange)="onCompareItemChange()"></app-equipment>
       </div>
     </div>
 
@@ -1126,8 +1139,16 @@
             (selectItemChange)="onSelectItem('costumeEnchantUpper', $event.itemId)"
           ></app-equipment-cos-enchant>
         </div>
-
-        <div class="col-3 col-offset-3 item_label_pet">
+        <div class="col-3">
+          <app-equipment-cos-enchant
+            [itemType]="'costumeEnchantUpper2'"
+            [placeholder]="'Upper Enchant 2'"
+            [itemList]="costumeEnhUpper2List"
+            [(itemId)]="model.costumeEnchantUpper2"
+            (selectItemChange)="onSelectItem('costumeEnchantUpper2', $event.itemId)"
+          ></app-equipment-cos-enchant>
+        </div>
+        <div class="col-3 item_label_pet">
           <p-dropdown
             inputId="pet"
             [autoDisplayFirst]="false"
@@ -1242,14 +1263,25 @@
       </div>
 
       <div class="col-9 col-offset-3 grid grid-nogutter item_label_costume flex flex-column">
-        <div class="col-4 item_label_compare" *ngIf="showCompareItemMap.costumeEnchantUpper">
-          <app-equipment-cos-enchant
-            [itemType]="'costumeEnchantUpper'"
-            [placeholder]="'Upper Enchant'"
-            [itemList]="costumeEnhUpperList"
-            [(itemId)]="model2.costumeEnchantUpper"
-            (selectItemChange)="onCompareItemChange()"
-          ></app-equipment-cos-enchant>
+        <div class="col-12 grid grid-nogutter item_label_compare">
+          <div class="col-4" *ngIf="showCompareItemMap.costumeEnchantUpper">
+            <app-equipment-cos-enchant
+              [itemType]="'costumeEnchantUpper'"
+              [placeholder]="'Upper Enchant'"
+              [itemList]="costumeEnhUpperList"
+              [(itemId)]="model2.costumeEnchantUpper"
+              (selectItemChange)="onCompareItemChange()"
+            ></app-equipment-cos-enchant>
+          </div>
+          <div class="col-4" *ngIf="showCompareItemMap.costumeEnchantUpper2">
+            <app-equipment-cos-enchant
+              [itemType]="'costumeEnchantUpper2'"
+             [placeholder]="'Upper Enchant 2'"
+             [itemList]="costumeEnhUpper2List"
+              [(itemId)]="model2.costumeEnchantUpper2"
+             (selectItemChange)="onCompareItemChange()"
+           ></app-equipment-cos-enchant>
+          </div>
         </div>
         <div class="col-4 item_label_compare" *ngIf="showCompareItemMap.costumeEnchantMiddle">
           <app-equipment-cos-enchant
@@ -1316,6 +1348,7 @@
             [optionList]="basicOptions"
             [(itemId)]="model.shadowWeapon"
             [(itemRefine)]="model.shadowWeaponRefine"
+            [(enchant2Id)]="model.shadowWeaponEnchant1"
             [(enchant3Id)]="model.shadowWeaponEnchant2"
             [(enchant4Id)]="model.shadowWeaponEnchant3"
             [(optionValue)]="model.rawOptionTxts[itemOptionNumber.SD_Wp_1]"
@@ -1337,6 +1370,7 @@
             [optionList]="basicOptions"
             [(itemId)]="model.shadowShield"
             [(itemRefine)]="model.shadowShieldRefine"
+            [(enchant2Id)]="model.shadowShieldEnchant1"
             [(enchant3Id)]="model.shadowShieldEnchant2"
             [(enchant4Id)]="model.shadowShieldEnchant3"
             [(optionValue)]="model.rawOptionTxts[itemOptionNumber.SD_Sh_1]"
@@ -1358,6 +1392,7 @@
             [optionList]="basicOptions"
             [(itemId)]="model.shadowArmor"
             [(itemRefine)]="model.shadowArmorRefine"
+            [(enchant2Id)]="model.shadowArmorEnchant1"
             [(enchant3Id)]="model.shadowArmorEnchant2"
             [(enchant4Id)]="model.shadowArmorEnchant3"
             [(optionValue)]="model.rawOptionTxts[itemOptionNumber.SD_Ar_1]"
@@ -1379,6 +1414,7 @@
             [optionList]="basicOptions"
             [(itemId)]="model.shadowBoot"
             [(itemRefine)]="model.shadowBootRefine"
+            [(enchant2Id)]="model.shadowBootEnchant1"
             [(enchant3Id)]="model.shadowBootEnchant2"
             [(enchant4Id)]="model.shadowBootEnchant3"
             [(optionValue)]="model.rawOptionTxts[itemOptionNumber.SD_B_1]"
@@ -1400,6 +1436,7 @@
             [optionList]="basicOptions"
             [(itemId)]="model.shadowEarring"
             [(itemRefine)]="model.shadowEarringRefine"
+            [(enchant2Id)]="model.shadowEarringEnchant1"
             [(enchant3Id)]="model.shadowEarringEnchant2"
             [(enchant4Id)]="model.shadowEarringEnchant3"
             [(optionValue)]="model.rawOptionTxts[itemOptionNumber.SD_Ear_1]"
@@ -1421,6 +1458,7 @@
             [optionList]="basicOptions"
             [(itemId)]="model.shadowPendant"
             [(itemRefine)]="model.shadowPendantRefine"
+            [(enchant2Id)]="model.shadowPendantEnchant1"
             [(enchant3Id)]="model.shadowPendantEnchant2"
             [(enchant4Id)]="model.shadowPendantEnchant3"
             [(optionValue)]="model.rawOptionTxts[itemOptionNumber.SD_Pan_1]"
@@ -1441,6 +1479,7 @@
             [optionList]="basicOptions"
             [(itemId)]="model2.shadowWeapon"
             [(itemRefine)]="model2.shadowWeaponRefine"
+            [(enchant2Id)]="model2.shadowWeaponEnchant1"
             [(enchant3Id)]="model2.shadowWeaponEnchant2"
             [(enchant4Id)]="model2.shadowWeaponEnchant3"
             [(optionValue)]="model2.rawOptionTxts[itemOptionNumber.SD_Wp_1]"
@@ -1459,6 +1498,7 @@
             [optionList]="basicOptions"
             [(itemId)]="model2.shadowShield"
             [(itemRefine)]="model2.shadowShieldRefine"
+            [(enchant2Id)]="model2.shadowShieldEnchant1"
             [(enchant3Id)]="model2.shadowShieldEnchant2"
             [(enchant4Id)]="model2.shadowShieldEnchant3"
             [(optionValue)]="model2.rawOptionTxts[itemOptionNumber.SD_Sh_1]"
@@ -1477,6 +1517,7 @@
             [optionList]="basicOptions"
             [(itemId)]="model2.shadowArmor"
             [(itemRefine)]="model2.shadowArmorRefine"
+            [(enchant2Id)]="model2.shadowArmorEnchant1"
             [(enchant3Id)]="model2.shadowArmorEnchant2"
             [(enchant4Id)]="model2.shadowArmorEnchant3"
             [(optionValue)]="model2.rawOptionTxts[itemOptionNumber.SD_Ar_1]"
@@ -1495,6 +1536,7 @@
             [optionList]="basicOptions"
             [(itemId)]="model2.shadowBoot"
             [(itemRefine)]="model2.shadowBootRefine"
+            [(enchant2Id)]="model2.shadowBootEnchant1"
             [(enchant3Id)]="model2.shadowBootEnchant2"
             [(enchant4Id)]="model2.shadowBootEnchant3"
             [(optionValue)]="model2.rawOptionTxts[itemOptionNumber.SD_B_1]"
@@ -1513,6 +1555,7 @@
             [optionList]="basicOptions"
             [(itemId)]="model2.shadowEarring"
             [(itemRefine)]="model2.shadowEarringRefine"
+            [(enchant2Id)]="model2.shadowEarringEnchant1"
             [(enchant3Id)]="model2.shadowEarringEnchant2"
             [(enchant4Id)]="model2.shadowEarringEnchant3"
             [(optionValue)]="model2.rawOptionTxts[itemOptionNumber.SD_Ear_1]"
@@ -1531,6 +1574,7 @@
             [optionList]="basicOptions"
             [(itemId)]="model2.shadowPendant"
             [(itemRefine)]="model2.shadowPendantRefine"
+            [(enchant2Id)]="model2.shadowPendantEnchant1"
             [(enchant3Id)]="model2.shadowPendantEnchant2"
             [(enchant4Id)]="model2.shadowPendantEnchant3"
             [(optionValue)]="model2.rawOptionTxts[itemOptionNumber.SD_Pan_1]"
@@ -1588,6 +1632,16 @@
               </div>
               <div class="col-12">
                 <p-listbox [options]="aspdPotionList2" [(ngModel)]="model.aspdPotions" [multiple]="true" [metaKeySelection]="false" (onChange)="onConsumableChange()">
+                  <ng-template let-item pTemplate="item">
+                    <div class="flex gap-2">
+                      <img src="assets/demo/images/items/{{ item.value }}.png" alt="" style="width: 19px" />
+                      <div class="text_ellips">{{ item.label }}</div>
+                    </div>
+                  </ng-template>
+                </p-listbox>
+              </div>
+			  <div class="col-12">
+                <p-listbox [options]="extrabuff" [(ngModel)]="model.aspdPotions" [multiple]="true" [metaKeySelection]="false" (onChange)="onConsumableChange()">
                   <ng-template let-item pTemplate="item">
                     <div class="flex gap-2">
                       <img src="assets/demo/images/items/{{ item.value }}.png" alt="" style="width: 19px" />
@@ -1732,6 +1786,22 @@
               </div>
             </p-fieldset>
           </div>
+          <div class="col-12" [hidden]="!isEnableCompare || !chanceList2?.length">
+            <p-fieldset legend="Has a chance (Compare)" [toggleable]="true">
+              <div *ngFor="let category of chanceList2" class="field-checkbox my-2">
+                <p-checkbox
+                  name="groupCompare"
+                  [value]="category.name"
+                  [(ngModel)]="selectedChances2"
+                  [inputId]="category.name + '_compare'"
+                  (ngModelChange)="onSelectCompareChance($event)"
+                ></p-checkbox>
+                <label class="font-semibold summary_compare" [for]="category.name + '_compare'">{{ category.label }}</label
+                ><i class="pi pi-arrow-right px-1"></i>
+                <span>{{ category.label2 }}</span>
+              </div>
+            </p-fieldset>
+          </div>
 
           <!-- Monster -->
           <div class="col-5">
@@ -1767,11 +1837,37 @@
                   ></button> -->
                 </div>
               </div>
-              <!-- <div class="col-12">{{ selectedMonsterName }}</div> -->
-              <div class="col-5 flex align-items-center justify-content-center">
+                  <!-- <div class="col-12">{{ selectedMonsterName }}</div> -->
+                  <div *ngIf="isBetelgeuse" class="col-6 flex align-items-center justify-content-center">
+                    <div class="p-inputgroup" style="width:100%">
+                      <span class="p-inputgroup-addon" style="width: 70px">HP Lv.</span>
+                      <p-dropdown
+                        inputId="hpStars"
+                        [options]="[0,1,2,3,4,5]"
+                        [autoDisplayFirst]="false"
+                        [(ngModel)]="model.hpStars"
+                        (onChange)="onhpStarsChange()"
+                        [style]="{ width: '100%' }"
+                      ></p-dropdown>
+                    </div>
+                  </div>
+                  <div *ngIf="isBetelgeuse" class="col-6 flex align-items-center justify-content-center">
+                    <div class="p-inputgroup" style="width:100%">
+                      <span class="p-inputgroup-addon" style="width: 70px">DEF Lv.</span>
+                      <p-dropdown
+                        inputId="defStars"
+                        [options]="[0,1,2,3,4,5]"
+                        [autoDisplayFirst]="false"
+                        [(ngModel)]="model.defStars"
+                        (onChange)="ondefStarsChange()"
+                        [style]="{ width: '100%' }"
+                      ></p-dropdown>
+                    </div>
+                  </div>
+                  <div class="col-5 flex align-items-center justify-content-center">
                 <div class="grid grid-nogutter" style="height: 100%; width: 100%">
                   <div class="col-12 flex align-items-center justify-content-center">
-                    <img src="https://static.divine-pride.net/images/mobs/png/{{ selectedMonster }}.png" class="img_monster" alt="-" />
+                    <img src="https://static.divine-pride.net/images/mobs/png/{{ monsterImageId }}.png" class="img_monster" alt="-" />
                   </div>
                 </div>
               </div>
@@ -1827,6 +1923,7 @@
                   [isEnableCompare]="isEnableCompare"
                   [isInProcessingPreset]="isInProcessingPreset"
                   [selectedChances]="selectedChances"
+                  [selectedChances2]="selectedChances2"
                   [hideBasicAtk]="hideBasicAtk"
                   [showLeftWeapon]="showLeftWeapon"
                   (showElementTableClick)="onShowElementalTableClick()"

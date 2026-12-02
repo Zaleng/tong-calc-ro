@@ -150,6 +150,7 @@ import { snow_shadow2, snow_shadow3, snow_shadow4 } from './snow_shadow';
 import { luckyringLT2, luckyringLT3, luckyringLT4 } from './lucky_ring';
 import { fallenlt2, fallenlt3, fallenlt4 } from './fallen_angel_lt';
 import { promise2, promise3, promise4 } from './frozen_promise';
+import { RefEnchantTable } from './_enchant_ref';
 
 enum TimeJewel {
   Str2 = 'aegis_313347',
@@ -715,7 +716,34 @@ const shoeOfJudge = [...dex(2, 4), ...int(1, 2), AtkPercent._2];
 
 const heroRing4 = [Spell._3, Spell._5, EA._3, EA._5, AttackDelay._2, AttackDelay._4, ExpertFighter._3, ExpertFighter._5, ExpertMagician._3, ExpertMagician._5];
 
-export const EnchantTable: EntTable[] = [
+const orrRange = (prefix: string, from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, i) => `${prefix}${from + i}`);
+
+const orrivaneCrownA = [
+  ...orrRange('Acute', 2, 10),
+  ...orrRange('Tenacity', 2, 10),
+  ...orrRange('MasterArcher', 2, 10),
+  ...orrRange('Mettle', 2, 10),
+  ...orrRange('MagicEessence', 2, 10),
+  ...orrRange('Adamatine', 2, 10),
+];
+const orrivaneCrownB = [
+  'Expert_Fighter3', 'Expert_Fighter5', 'Expert_Archer3', 'Expert_Archer5',
+  'Expert_Magician3', 'Expert_Magician5', 'Spell3', 'Spell5',
+  'Attack_Delay_2', 'Attack_Delay_4', 'Skill_Delay1', 'Skill_Delay3',
+];
+const orrivaneRingA = ['Ba_Stead', 'Ba_Tenacity', 'Ba_Intelligence', 'Ba_focus', 'Ba_Agility', 'Ba_Mental'].flatMap((p) =>
+  orrRange(p, 1, 5),
+);
+const orrivaneRingB = [
+  'Spell3', 'Spell5', 'Attack_Delay_2', 'Attack_Delay_4',
+  'Expert_Archer3', 'Expert_Archer5', 'Expert_Fighter3', 'Expert_Fighter5',
+  'Expert_Magician3', 'Expert_Magician5',
+];
+const orrivaneCrownCodes = ['ABC', 'AG', 'BO', 'CD', 'DK', 'EM', 'HN', 'IG', 'IQ', 'MT', 'NW', 'SH', 'SHC', 'SKE', 'SOA', 'SS', 'TR', 'WH'];
+const orrivaneRingCodes = ['ABC', 'AG', 'BO', 'CA', 'DK', 'EM', 'HN', 'IG', 'IQ', 'MT', 'NW', 'SH', 'SHC', 'SKE', 'SOA', 'SS', 'TR', 'WH'];
+
+const OurEnchantTable: EntTable[] = [
   { name: 'Lush_Rose', enchants: [null, null, BaseState._1_3, toyFactory] },
   { name: 'Celines_Ribbon', enchants: [null, null, BaseState._1_3, toyFactory] },
 
@@ -1065,6 +1093,9 @@ export const EnchantTable: EntTable[] = [
   { name: 'Star_Suit_Of_Crt', enchants: [null, nebular2, nebular3, nebular4] },
   { name: 'Star_Robe_Of_Spl', enchants: [null, nebular2, nebular3, nebular4] },
   { name: 'Star_Robe_Of_Wis', enchants: [null, nebular2, nebular3, nebular4] },
+  { name: 'Sunglasses_', enchants: [null, ['Evt_HonorEnc_A'], ['Evt_HonorEnc_Melee', 'Evt_HonorEnc_Range', 'Evt_HonorEnc_Magic'], ['Evt_HonorEnc_Melee', 'Evt_HonorEnc_Range', 'Evt_HonorEnc_Magic']] },
+    ...orrivaneCrownCodes.map((c) => ({ name: `LMN_Orrivane_C_${c}`, enchants: [null, null, orrivaneCrownA, orrivaneCrownB] as EntTable['enchants'] })),
+  ...orrivaneRingCodes.map((c) => ({ name: `${c}_Orrivane_R_TH`, enchants: [null, [`Orrivane_Enc_${c}`], orrivaneRingA, orrivaneRingB] as EntTable['enchants'] })),
 
   { name: 'Temporal_Armor_TW_LT', enchants: [null, nebular2, nebular3, nebular5] },
   { name: 'Astraea_Armor_LT', enchants: [null, nebular2, nebular3, nebular5] },
@@ -1899,6 +1930,13 @@ export const EnchantTable: EntTable[] = [
   { name: "Lucky_Ring_LT", enchants: [null, luckyringLT2, luckyringLT3, luckyringLT4] },
 
   { name: "SnowPromised_Ring_TH", enchants: [null, promise2, promise3, promise4] },
+];
+
+const refEnchantNames = new Set(RefEnchantTable.map((r) => r.name));
+
+export const EnchantTable: EntTable[] = [
+  ...OurEnchantTable.filter((r) => !refEnchantNames.has(r.name)),
+  ...(RefEnchantTable as unknown as EntTable[]),
 ];
 
 Object.freeze(EnchantTable);

@@ -245,6 +245,7 @@ export class Calculator {
 
   private res = 0;
   private mres = 0;
+  private dmgtaken = 0;
 
   private damageSummary = {} as BasicDamageSummaryModel & Partial<SkillDamageSummaryModel>;
   private miscSummary = {} as MiscModel;
@@ -1231,7 +1232,27 @@ export class Calculator {
     const consumableBonus: Record<string, number> = {};
     for (const cons of this.consumableBonuses) {
       for (const [attr, value] of Object.entries(cons)) {
-        const valNum = Number(value);
+        let valNum = Number(value);
+
+        switch(valNum) {
+          case 10020: // Betelgeuse +20%
+            if (this.monster.data.name === 'Betelgeuse') {
+              valNum = 20;
+            } else
+              valNum = 0;
+            break;
+        }
+
+        // Betelgeuse one one
+        if (attr === 'p_final') {
+            this.finalPhyMultipliers.push(valNum);
+          continue;
+        }
+        if (attr === 'm_final') {
+            this.finalMagicMultipliers.push(valNum);
+          continue;
+        }
+
         if (mainStatuses.includes(attr as any) && consumableBonus[attr]) {
           consumableBonus[attr] = Math.max(consumableBonus[attr], valNum);
           continue;

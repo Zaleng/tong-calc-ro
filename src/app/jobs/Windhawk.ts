@@ -5,6 +5,8 @@ import { AdditionalBonusInput } from '../models/info-for-class.model';
 import { Ranger } from './Ranger';
 import { ActiveSkillModel, AtkSkillFormulaInput, AtkSkillModel, PassiveSkillModel } from './_character-base.abstract';
 import { ClassName } from './_class-name';
+import { genSkillList } from '../utils';
+import { ElementType } from '../constants/element-type.const';
 
 const jobBonusTable: Record<number, [number, number, number, number, number, number]> = {
   1: [0, 0, 0, 0, 1, 0],
@@ -164,12 +166,12 @@ export class Windhawk extends Ranger {
   private readonly atkSkillList4th: AtkSkillModel[] = [
     {
       name: 'Crescive Bolt',
-      label: '[V3] Crescive Bolt Lv10',
+      label: 'Crescive Bolt Lv10',
       value: 'Crescive Bolt==10',
-      acd: 0.3,
+      acd: 0.7,
       fct: 1,
       vct: 1,
-      cd: 0.15,
+      cd: 0.35,
       maxStack: 3,
       canCri: true,
       criDmgPercentage: 0.5,
@@ -180,29 +182,41 @@ export class Windhawk extends Ranger {
         const totalStack = stack;
         const calaBonus = this.isSkillActive('Calamity Gale') ? 1.2 : 1;
 
-        return (skillLevel * 340 + status.totalCon * 10) * (baseLevel / 100) * (1 + 0.1 * totalStack) * calaBonus;
+        if (this.activeSkillLv('Skill Version') === 0) // GGT
+          return (400 + skillLevel * 900 + status.totalCon * 10) * (baseLevel / 100) * (1 + 0.1 * totalStack) * calaBonus;
+        else // KRO
+          return (500 + skillLevel * 1300 + status.totalCon * 10) * (baseLevel / 100) * (1 + 0.2 * totalStack) * calaBonus;
       },
     },
     {
       name: 'Gale Storm',
-      label: '[V3] Gale Storm Lv10',
+      label: 'Gale Storm Lv10',
       value: 'Gale Storm==10',
       acd: 0.15,
       fct: 0.5,
       vct: 1,
-      cd: 1.5,
+      cd: () => {
+        if (this.activeSkillLv('Skill Version') === 1) return 0.7; // KRO
+
+        return 1.2; // GGT
+      },
       hit: 5,
       canCri: () => this.isSkillActive('Calamity Gale'),
+      criDmgPercentage: 0.5,
+      baseCriPercentage: 1,
       formula: (input: AtkSkillFormulaInput): number => {
         const { model, skillLevel, status } = input;
         const baseLevel = model.level;
 
-        return (skillLevel * 950 + status.totalCon * 5) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) // GGT
+          return (skillLevel * 1000 + status.totalCon * 10) * (baseLevel / 100);
+        else // KRO
+          return (skillLevel * 1350 + status.totalCon * 10) * (baseLevel / 100);
       },
     },
     {
       name: 'Hawk Rush',
-      label: '[V3] Hawk Rush Lv5',
+      label: 'Hawk Rush Lv5',
       value: 'Hawk Rush==5',
       acd: 0,
       fct: 0,
@@ -225,6 +239,78 @@ export class Windhawk extends Ranger {
         return (skillLevel * 500 + status.totalCon * 5) * (1 + 0.1 * natureFrieldlyLv) * (baseLevel / 100);
       },
     },
+    {
+      name: 'Solid Trap',
+      label: 'Solid Trap Lv5',
+      value: 'Solid Trap==5',
+      acd: 0.5,
+      fct: 1,
+      vct: 1,
+      cd: 2.5,
+      isMelee: true,
+      element: ElementType.Earth,
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const baseLevel = model.level;
+        const advancedTrapLv = this.learnLv('Advanced Trap');
+
+        return (skillLevel * 850 + status.totalCon * 5) * (1 + 0.2 * advancedTrapLv) * (baseLevel / 100);
+      },
+    },
+    {
+      name: 'Flame Trap',
+      label: 'Flame Trap Lv5',
+      value: 'Flame Trap==5',
+      acd: 0.5,
+      fct: 1,
+      vct: 1,
+      cd: 2.5,
+      isMelee: true,
+      element: ElementType.Fire,
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const baseLevel = model.level;
+        const advancedTrapLv = this.learnLv('Advanced Trap');
+
+        return (skillLevel * 850 + status.totalCon * 5) * (1 + 0.2 * advancedTrapLv) * (baseLevel / 100);
+      },
+    },
+    {
+      name: 'Deep Blind Trap',
+      label: 'Deep Blind Trap Lv5',
+      value: 'Deep Blind Trap==5',
+      acd: 0.5,
+      fct: 1,
+      vct: 1,
+      cd: 2.5,
+      isMelee: true,
+      element: ElementType.Dark,
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const baseLevel = model.level;
+        const advancedTrapLv = this.learnLv('Advanced Trap');
+
+        return (skillLevel * 850 + status.totalCon * 5) * (1 + 0.2 * advancedTrapLv) * (baseLevel / 100);
+      },
+    },
+    {
+      name: 'Swift Trap',
+      label: 'Swift Trap Lv5',
+      value: 'Swift Trap==5',
+      acd: 0.5,
+      fct: 1,
+      vct: 1,
+      cd: 2.5,
+      isMelee: true,
+      element: ElementType.Wind,
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const baseLevel = model.level;
+        const advancedTrapLv = this.learnLv('Advanced Trap');
+
+        return (skillLevel * 850 + status.totalCon * 5) * (1 + 0.2 * advancedTrapLv) * (baseLevel / 100);
+      },
+    },
   ];
   private readonly activeSkillList4th: ActiveSkillModel[] = [
     {
@@ -233,6 +319,15 @@ export class Windhawk extends Ranger {
       inputType: 'selectButton',
       dropdown: [
         { label: 'Yes', value: 1, isUse: true, bonus: { range: 350 } },
+        { label: 'No', value: 0, isUse: false },
+      ],
+    },
+    {
+      name: 'Dagger & Bow Mastery',
+      label: 'Dagger&Bow M. Lv10',
+      inputType: 'selectButton',
+      dropdown: [
+        { label: 'Yes', value: 10, isUse: true, bonus: { p_size_s: 10, p_size_m: 15, p_size_l: 20 } },
         { label: 'No', value: 0, isUse: false },
       ],
     },
@@ -250,6 +345,24 @@ export class Windhawk extends Ranger {
         { label: 'Lv 5', value: 5, isUse: true },
         { label: '-', value: 0, isUse: false },
       ],
+    },
+    {
+      name: 'Gale Storm',
+      label: 'Gale Storm',
+      inputType: 'dropdown',
+      dropdown: genSkillList(10),
+    },
+    {
+      name: 'Wind Sign',
+      label: 'Wind Sign',
+      inputType: 'dropdown',
+      dropdown: genSkillList(5),
+    },
+    {
+      name: 'Advanced Trap',
+      label: 'Advanced Trap',
+      inputType: 'dropdown',
+      dropdown: genSkillList(5),
     },
   ];
 

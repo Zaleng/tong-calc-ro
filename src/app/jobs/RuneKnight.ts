@@ -222,6 +222,7 @@ export class RuneKnight extends LordKnight {
       vct: 2,
       cd: 0,
       isHit100: true,
+      phyHit: false,
       currentHpFn: (maxHp) => this.getCurrentHp(maxHp),
       getElement: () => {
         if (this.isSkillActive('Lux Anima Runestone')) {
@@ -249,6 +250,7 @@ export class RuneKnight extends LordKnight {
       vct: 2,
       cd: 0,
       isHit100: true,
+      phyHit: false,
       currentHpFn: (maxHp) => this.getCurrentHp(maxHp),
       getElement: () => {
         if (this.isSkillActive('Lux Anima Runestone')) {
@@ -563,6 +565,10 @@ export class RuneKnight extends LordKnight {
     return maxHp * curHp * 0.01;
   }
 
+  private toPercent(n: number) {
+    return round(n * 0.01, 4);
+  }
+
   private calcDragonBreathFormula(input: AtkSkillFormulaInput) {
     const { model, skillLevel, currentHp, maxSp, status, totalBonus } = input;
     const baseLevel = model.level;
@@ -584,7 +590,10 @@ export class RuneKnight extends LordKnight {
     skillName: string,
   ) {
     const { baseSkillDamage, propertyMultiplier, totalBonus, reducedHardDef, finalSoftDef, monster } = input;
-    const { cometMultiplier } = input
+    const { cometMultiplier } = input;
+    const { bloomMultiplier } = input;
+    const { evilMultiplier } = input;
+    const { oratioMultiplier } = input;
     const _getRaidMultiplier = (): number => {
       if (!totalBonus['raid']) return 0;
 
@@ -633,7 +642,14 @@ export class RuneKnight extends LordKnight {
     totalDamage = floor(totalDamage * (100 + (totalBonus[skillName] || 0)) * 0.01);
     totalDamage = floor(totalDamage * propertyMultiplier);
 
-    totalDamage = floor(totalDamage * cometMultiplier);
+    if (skillName == 'Dragon Breath' && this.isSkillActive('Lux Anima Runestone')) // Dark
+      totalDamage = floor(totalDamage * this.toPercent(cometMultiplier + evilMultiplier + 100));
+    else if (skillName == 'Dragon Breath' && !this.isSkillActive('Lux Anima Runestone') && this.isSkillActive('Turisus Runestone')) // Holy
+      totalDamage = floor(totalDamage * this.toPercent(cometMultiplier + oratioMultiplier + 100));
+    else if (skillName == 'Dragon Breath' && !this.isSkillActive('Lux Anima Runestone') && !this.isSkillActive('Turisus Runestone')) // Fire
+      totalDamage = floor(totalDamage * this.toPercent(cometMultiplier + bloomMultiplier + 100));
+    else
+      totalDamage = floor(totalDamage * this.toPercent(cometMultiplier + 100));
     totalDamage = floor(totalDamage * getDebuffMultiplier());
     // if (this.isSkillActive('Dragonic Aura')) {
     //   totalDamage += (totalDamage * this.learnLv('Dragonic Aura')) / 10;

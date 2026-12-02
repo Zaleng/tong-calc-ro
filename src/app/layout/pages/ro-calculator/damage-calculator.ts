@@ -21,6 +21,7 @@ interface DamageResultModel {
   sizePenalty: number;
   canCri: boolean;
   criDmgToMonster: number;
+  phyHit: boolean;
 }
 
 export class DamageCalculator {
@@ -59,6 +60,7 @@ export class DamageCalculator {
     isAutoSpell: false,
     skillSizePenalty: 0,
     skillCanCri: false,
+    skillPhyHit: false,
     skillPropertyAtk: ElementType.Neutral,
     skillPropertyMultiplier: 0,
     skillTotalPene: 0,
@@ -253,6 +255,9 @@ export class DamageCalculator {
       skillName: this.skillName,
       ammoElement: this.ammoPropertyAtk,
       cometMultiplier: this.getCometMultiplier(),
+      bloomMultiplier: this.getBloomMultiplier(ElementType.Fire),
+      evilMultiplier: this.getEvilMultiplier(ElementType.Dark),
+      oratioMultiplier: this.getOratioMultiplier(ElementType.Holy),
     };
   }
 
@@ -288,7 +293,53 @@ export class DamageCalculator {
   }
 
   private getCometMultiplier() {
-    return this.toPercent(100 + (this.totalBonus['comet'] || 0));
+    return (this.totalBonus['comet'] || 0);
+  }
+
+  private getVIMultiplier(propertyAtk: ElementType) {
+
+    if (propertyAtk === ElementType.Poison)
+      return (this.totalBonus['vi'] || 0);
+  
+    return 0;
+  }
+
+  private getBloomMultiplier(propertyAtk: ElementType) {
+
+    if (propertyAtk === ElementType.Fire)
+      return (this.totalBonus['bloom'] || 0);
+
+    return 0;
+  }
+
+  private getOratioMultiplier(propertyAtk: ElementType) {
+
+    if (propertyAtk === ElementType.Holy)
+      return (this.totalBonus['oratio'] || 0);
+
+    return 0;
+  }
+
+  private getEvilMultiplier(propertyAtk: ElementType) {
+
+    if (propertyAtk === ElementType.Dark)
+      return (this.totalBonus['evil'] || 0);
+
+    return 0;
+  }
+
+  private getInsigniaMultiplier(propertyAtk: ElementType) {
+
+    if (propertyAtk === ElementType.Fire && this.totalBonus['insignia'] === 4)
+      return this.toPercent(150);
+    if (propertyAtk === ElementType.Water && this.totalBonus['insignia'] === 1)
+      return this.toPercent(150);
+    if (propertyAtk === ElementType.Wind && this.totalBonus['insignia'] === 2)
+      return this.toPercent(150);
+    if (propertyAtk === ElementType.Earth && this.totalBonus['insignia'] === 3)
+      return this.toPercent(150);
+
+    return this.toPercent(100);
   }
 
   /**
@@ -380,10 +431,18 @@ export class DamageCalculator {
     return weaponLvl * 18 + endowLearnedLv * 5;
   }
 
-  private getVIAmp(propertyAtk: ElementType) {
+  /*private getVIAmp(propertyAtk: ElementType) {
     if (propertyAtk !== ElementType.Poison) return 1;
 
     return this.toPercent((this.totalBonus['vi'] || 0) + 100);
+  }*/
+
+  private getLandSage(propertyAtk: ElementType) {
+    if (propertyAtk === ElementType.Fire && this.totalBonus['land_sage'] === 1) return 20;
+    if (propertyAtk === ElementType.Water && this.totalBonus['land_sage'] === 2) return 20;
+    if (propertyAtk === ElementType.Wind && this.totalBonus['land_sage'] === 3) return 20;
+
+    return 0;
   }
 
   private isIncludingOverUpgrade() {
@@ -448,7 +507,7 @@ export class DamageCalculator {
     };
 
     const totalHit = formula();
-    const totalPerfectHit = floor(totalLuk / 10) + perfectHit;
+    const totalPerfectHit = perfectHit;
 
     const { hitRequireFor100 } = this.monster.data;
 
@@ -581,14 +640,13 @@ export class DamageCalculator {
     const size = this.toPercent(this.getSizeMultiplier('p'));
     const element = this.toPercent(this.getElementMultiplier('p'));
     const monsterType = this.toPercent(this.getMonsterTypeMultiplier('p'));
-    const comet = this.getCometMultiplier();
-    // console.log({ race, size, element, monsterType, comet, monster: this.monster.name });
+    // console.log({ race, size, element, monsterType, monster: this.monster.name });
 
     let total = floor(totalAtk * race);
     total = floor(total * size);
     total = floor(total * element); // tested
     total = floor(total * monsterType); // tested
-    total = floor(total * comet);
+
     total = this.applyFinalMultiplier(total, 'phy');
 
     return total;
@@ -762,7 +820,8 @@ export class DamageCalculator {
   private getPropertyMultiplier(propertyAtk: ElementType) {
     // Neutral 1
     let pMultiplier = ElementMapper[this.monster.elementName][propertyAtk];
-    pMultiplier = pMultiplier * this.getVIAmp(propertyAtk);
+    //pMultiplier = pMultiplier * this.getVIAmp(propertyAtk);
+    pMultiplier = pMultiplier + this.getLandSage(propertyAtk);
 
     return round(this.toPercent(pMultiplier), 2);
   }
@@ -804,9 +863,17 @@ export class DamageCalculator {
 
     const pAtkMultiplier = 1 + this.traitBonus.pAtk / 100;
 
-    const totalMin = (statusAtk + floor((aMin + bMin) * propertyMultiplier)) * pAtkMultiplier + masteryAtk;
-    const totalMax = (statusAtk + floor((aMax + bMax) * propertyMultiplier)) * pAtkMultiplier + masteryAtk;
-    const totalMaxOver = (statusAtk + floor((aMaxOver + bMaxOver) * propertyMultiplier)) * pAtkMultiplier + masteryAtk;
+    // Element Amplifier
+    const cometMultiplier = this.getCometMultiplier();
+    const viMultiplier = this.getVIMultiplier(propertyAtk);
+    const bloomMultiplier = this.getBloomMultiplier(propertyAtk);
+    const evilMultiplier = this.getEvilMultiplier(propertyAtk);
+    const oratioMultiplier = this.getOratioMultiplier(propertyAtk);
+    const elementAmplifier = this.toPercent(cometMultiplier + viMultiplier + bloomMultiplier + oratioMultiplier + evilMultiplier + 100);
+
+    const totalMin = ((statusAtk + floor((aMin + bMin) * propertyMultiplier)) * pAtkMultiplier + masteryAtk) * elementAmplifier;
+    const totalMax = ((statusAtk + floor((aMax + bMax) * propertyMultiplier)) * pAtkMultiplier + masteryAtk) * elementAmplifier;
+    const totalMaxOver = ((statusAtk + floor((aMaxOver + bMaxOver) * propertyMultiplier)) * pAtkMultiplier + masteryAtk) * elementAmplifier;
 
     return { totalMin, totalMax, totalMaxOver, propertyMultiplier };
   }
@@ -835,6 +902,7 @@ export class DamageCalculator {
       name: skillName,
       element,
       canCri: canCriFn,
+      phyHit: phyHitFn,
       isMelee: _isMelee,
       isHDefToSDef = false,
       isIgnoreDef = false,
@@ -848,11 +916,12 @@ export class DamageCalculator {
     const { criDmgPercentage = 1 } = skillData;
     const _canCri = typeof canCriFn === 'function' ? canCriFn(formulaParams) : canCriFn;
     const canCri = this.isForceSkillCri || _canCri || forceCri;
+    const { phyHit = true } = skillData;
     const { reducedHardDef, finalDmgReduction, finalSoftDef, resReduction } = this.getPhisicalDefData();
     const hardDef = isIgnoreDef || isHDefToSDef ? 1 : finalDmgReduction;
     const softDef = isIgnoreSDef ? 0 : finalSoftDef + (isHDefToSDef ? reducedHardDef : 0);
 
-    const { range, melee, criDmg } = this.totalBonus;
+    const { range, melee, criDmg, hitDmg } = this.totalBonus;
     const isMelee = _isMelee != null && typeof _isMelee === 'function' ? _isMelee(this.weaponData.data.typeName) : !!_isMelee;
     const ranged = isMelee ? melee : range;
     const rangedMultiplier = this.toPercent(ranged + 100);
@@ -860,6 +929,7 @@ export class DamageCalculator {
     const equipSkillMultiplier = this.toPercent(100 + this.getSkillBonus(skillName));
     const criDmgToMonster = floor(criDmg * criDmgPercentage || 0);
     const criMultiplier = canCri ? this.toPercent(criDmgToMonster + 100) : 1;
+    const phyHitMultiplier = phyHit ? this.toPercent(hitDmg + 100) : 1;
 
     const dmgType = isMelee ? SkillType.MELEE : SkillType.RANGE;
     const advKatar = 100 + this.getAdvanceKatar();
@@ -867,9 +937,10 @@ export class DamageCalculator {
     const finalDmgMultipliers = [advKatar].map((b) => this.toPercent(b));
     const infoForClass = this.infoForClass;
 
-    const skillFormula = (_totalAtk: number, _calcCri: boolean) => {
+    const skillFormula = (_totalAtk: number, _calcCri: boolean, _phyHit: boolean) => {
       let total = this._class.modifyFinalAtk(_totalAtk, infoForClass);
       if (_calcCri) total = floor(total * criMultiplier); // tested
+      else if (_phyHit) total = floor(total * phyHitMultiplier);
       total = floor(total * rangedMultiplier); // tested
       total = floor(total * baseSkillMultiplier); // tested
       total = floor(total * equipSkillMultiplier);
@@ -883,6 +954,13 @@ export class DamageCalculator {
       }
 
       total = floor(total * debuffMultiplier);
+      
+      // Insignia bonus
+      total = floor(total * this.getInsigniaMultiplier(weaponPropertyAtk));
+
+      if (this.monster.data.dmgtaken > 0) {
+        total = floor(total * this.toPercent(this.monster.data.dmgtaken));
+      }
 
       total = this.toPreventNegativeDmg(total);
 
@@ -902,24 +980,25 @@ export class DamageCalculator {
     });
 
     const extraDmg = this._class.getAdditionalDmg(infoForClass);
+    const extraDmgPhyHit = phyHit ? floor(extraDmg * phyHitMultiplier) : extraDmg;
     const extraDmgCri = canCri ? floor(extraDmg * criMultiplier) : extraDmg;
 
-    const rawMaxDamage = skillFormula(totalMaxOver, canCri) + extraDmgCri;
+    const rawMaxDamage = skillFormula(totalMaxOver, canCri, phyHit) + extraDmgPhyHit + extraDmgCri;
     const maxDamage = this._class.calcSkillDmgByTotalHit({
       info: this.infoForClass,
       finalDamage: rawMaxDamage,
       skill: skillData,
     });
 
-    const rawMinDamage = canCri ? skillFormula(totalMax, canCri) : skillFormula(totalMin, canCri);
+    const rawMinDamage = canCri ? skillFormula(totalMax, canCri, phyHit) : skillFormula(totalMin, canCri, phyHit);
     const minDamage = this._class.calcSkillDmgByTotalHit({
       info: this.infoForClass,
-      finalDamage: rawMinDamage + extraDmgCri,
+      finalDamage: rawMinDamage + extraDmgPhyHit + extraDmgCri,
       skill: skillData,
     });
 
-    const rawMinNoCri = canCri ? skillFormula(totalMin, false) + extraDmgCri : 0;
-    const rawMaxNoCri = canCri ? skillFormula(totalMaxOver, false) + extraDmgCri : 0;
+    const rawMinNoCri = canCri ? skillFormula(totalMin, false, phyHit) +  extraDmgCri : 0;
+    const rawMaxNoCri = canCri ? skillFormula(totalMaxOver, false, phyHit) + extraDmgCri : 0;
 
     return {
       minDamage,
@@ -933,6 +1012,7 @@ export class DamageCalculator {
       sizePenalty,
       canCri,
       criDmgToMonster,
+      phyHit,
     };
   }
 
@@ -987,6 +1067,10 @@ export class DamageCalculator {
 
     const sMatkMultiplier = 1 + this.traitBonus.sMatk * 0.01;
     const cometMultiplier = this.getCometMultiplier();
+    const viMultiplier = this.getVIMultiplier(skillPropertyAtk);
+    const bloomMultiplier = this.getBloomMultiplier(skillPropertyAtk);
+    const oratioMultiplier = this.getOratioMultiplier(skillPropertyAtk);
+    const evilMultiplier = this.getEvilMultiplier(skillPropertyAtk);
     const raceMultiplier = this.toPercent(this.getRaceMultiplier('m'));
     const sizeMultiplier = this.toPercent(this.getSizeMultiplier('m'));
     const elementMultiplier = this.toPercent(this.getElementMultiplier('m'));
@@ -1002,7 +1086,9 @@ export class DamageCalculator {
       total = floor(total * elementMultiplier); //tested
       total = floor(total * monsterTypeMultiplier);
       total = floor(total * matkPercentMultiplier); //tested
-      total = floor(total * cometMultiplier);
+
+      // Comet + Venom Impress
+      total = floor(total * this.toPercent(100 + (cometMultiplier + viMultiplier + bloomMultiplier + oratioMultiplier + evilMultiplier))); //tested
 
       total = floor(total * baseSkillMultiplier); //tested
 
@@ -1015,6 +1101,13 @@ export class DamageCalculator {
       total = floor(total * finalDmgMultiplier);
       total = this.applyFinalMultiplier(total, 'magic');
       total = floor(total * debuffMultiplier);
+
+      // Insignia bonus
+      total = floor(total * this.getInsigniaMultiplier(skillPropertyAtk));
+
+      if (this.monster.data.dmgtaken > 0) {
+        total = floor(total * this.toPercent(this.monster.data.dmgtaken));
+      }
 
       if (!!finalDmgFormula && typeof finalDmgFormula === 'function') {
         return finalDmgFormula({ damage: total, ...formulaParams });
@@ -1070,6 +1163,7 @@ export class DamageCalculator {
       sizePenalty: 1,
       canCri: false,
       criDmgToMonster: 0,
+      phyHit: true,
     };
   }
 
@@ -1099,6 +1193,10 @@ export class DamageCalculator {
       total = floor(total * advKatarMultiplier);
       total = floor(total * debuffMultiplier);
 
+      if (this.monster.data.dmgtaken > 0) {
+        total = floor(total * this.toPercent(this.monster.data.dmgtaken));
+      }
+
       return this.toPreventNegativeDmg(total);
     };
 
@@ -1108,7 +1206,7 @@ export class DamageCalculator {
     return { basicMinDamage, basicMaxDamage };
   }
 
-  private calcBasicCriDamage(params: { totalMaxAtk: number; totalMaxAtkOver: number; }) {
+  private calcBasicCriDamage(params: { totalMaxAtk: number; totalMaxAtkOver: number; propertyAtk: ElementType; }) {
     const { totalMaxAtk, totalMaxAtkOver } = params;
     const { range, melee, criDmg, dmg } = this.totalBonus;
 
@@ -1126,6 +1224,7 @@ export class DamageCalculator {
     const { finalDmgReduction, finalSoftDef, resReduction } = this.getPhisicalDefData();
     const hardDef = finalDmgReduction;
     const softDef = finalSoftDef;
+    const propertyAtk = params.propertyAtk;
 
     const formula = (totalAtk: number, isCalcDef = true) => {
       let total = floor(totalAtk * bonusCriDmgMultiplier);
@@ -1138,11 +1237,23 @@ export class DamageCalculator {
       total = floor(total * this.criMultiplier);
       total = floor(total * debuffMultiplier);
 
+      if (this.monster.data.dmgtaken > 0) {
+        total = floor(total * this.toPercent(this.monster.data.dmgtaken));
+      }
+
       return this.toPreventNegativeDmg(total);
     };
 
-    const criMinDamage = formula(totalMaxAtk) + extraDmg + formula(extraBasic, false);
-    const criMaxDamage = formula(totalMaxAtkOver) + extraDmg + formula(extraBasic, false);
+    const cometMultiplier = this.getCometMultiplier();
+    const viMultiplier = this.getVIMultiplier(propertyAtk);
+    const bloomMultiplier = this.getBloomMultiplier(propertyAtk);
+    const oratioMultiplier = this.getOratioMultiplier(propertyAtk);
+    const evilMultiplier = this.getEvilMultiplier(propertyAtk);
+
+    const elementAmplifier = this.toPercent(cometMultiplier + viMultiplier + bloomMultiplier + oratioMultiplier + evilMultiplier + 100);
+
+    const criMinDamage = (formula(totalMaxAtk) + extraDmg + formula(extraBasic, false)) * elementAmplifier;
+    const criMaxDamage = (formula(totalMaxAtkOver) + extraDmg + formula(extraBasic, false)) * elementAmplifier;
 
     return { criMinDamage, criMaxDamage, sizePenalty: 100 };
   }
@@ -1161,6 +1272,7 @@ export class DamageCalculator {
     const { criMinDamage, criMaxDamage } = this.calcBasicCriDamage({
       totalMaxAtk: totalMax,
       totalMaxAtkOver: totalMaxOver,
+      propertyAtk: propertyAtk,
     });
 
     const criShield = this.monster.data.criShield;
@@ -1289,6 +1401,7 @@ export class DamageCalculator {
       });
       calculated = {
         canCri: false,
+        phyHit: true,
         minDamage: d,
         maxDamage: d,
         rawMinNoCri: d,
@@ -1397,9 +1510,10 @@ export class DamageCalculator {
       skillPropertyAtk: calculated.propertyAtk,
       skillPropertyMultiplier: calculated.propertyMultiplier,
       skillCanCri: calculated.canCri,
+      skillPhyHit: calculated.phyHit,
       skillTotalPene: isIgnoreDef ? 100 : totalPene,
       skillTotalPeneLabel: isMatk ? 'เจาะเวท' : 'เจาะกาย',
-      skillTotalPeneRes: isMatk ? totalPeneMres : totalPeneRes,
+      skillTotalPeneRes: isMatk ? Math.min(totalPeneMres, 50) : Math.min(totalPeneRes, 50),
       skillTotalPeneResLabel: isMatk ? 'เจาะ MRes' : 'เจาะ Res',
       skillMinDamage: minDamage,
       skillMaxDamage: maxDamage,

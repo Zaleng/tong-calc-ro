@@ -5,6 +5,8 @@ import { Mechanic } from './Mechanic';
 import { ActiveSkillModel, AtkSkillFormulaInput, AtkSkillModel, PassiveSkillModel } from './_character-base.abstract';
 import { ClassName } from './_class-name';
 import { genMeisterMonsterSkillList } from './summons';
+import { InfoForClass } from '../models/info-for-class.model';
+import { floor } from '../utils';
 
 const jobBonusTable: Record<number, [number, number, number, number, number, number]> = {
   1: [1, 0, 0, 0, 0, 0],
@@ -164,9 +166,13 @@ export class Meister extends Mechanic {
   private atkSkillList4th: AtkSkillModel[] = [
     {
       name: 'Axe Stomp',
-      label: '[V3] Axe Stomp Lv5',
+      label: 'Axe Stomp Lv5',
       value: 'Axe Stomp==5',
-      acd: 0.25,
+      acd: () => {
+        if (this.activeSkillLv('Skill Version') === 1) return 0.7; // KRO
+
+        return 0.25;
+      },
       fct: 0,
       vct: 0,
       cd: 0.7,
@@ -177,7 +183,11 @@ export class Meister extends Mechanic {
         const baseLevel = model.level;
         const { totalPow } = status;
 
-        return (350 + skillLevel * 850 + totalPow * 5) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) // GGT
+          return (350 + skillLevel * 950 + totalPow * 5) * (baseLevel / 100);
+        else // KRO
+          return (450 + skillLevel * 1150 + totalPow * 5) * (baseLevel / 100);
+
       },
     },
     // {
@@ -200,12 +210,12 @@ export class Meister extends Mechanic {
     // },
     {
       name: 'Spark Blaster',
-      label: '[V3] Spark Blaster Lv10',
+      label: 'Spark Blaster Lv10',
       value: 'Spark Blaster==10',
       acd: 0.25,
       fct: 0.5,
       vct: 1.5,
-      cd: 0.7,
+      cd: 0.5,
       totalHit: 2,
       isIgnoreDef: true,
       isIgnoreSDef: true,
@@ -214,17 +224,20 @@ export class Meister extends Mechanic {
         const baseLevel = model.level;
         const { totalPow } = status;
 
-        return (250 + skillLevel * 750 + totalPow * 7) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) // GGT
+          return (250 + skillLevel * 900 + totalPow * 7) * (baseLevel / 100);
+        else // KRO
+          return (600 + skillLevel * 1400 + totalPow * 7) * (baseLevel / 100);
       },
     },
     {
       name: 'Triple Laser',
-      label: '[V3] Triple Laser Lv5',
+      label: 'Triple Laser Lv5',
       value: 'Triple Laser==5',
       acd: 0.25,
       fct: 0.5,
-      vct: 1.5,
-      cd: 0.7,
+      vct: 1,
+      cd: 0.35,
       totalHit: 3,
       canCri: true,
       criDmgPercentage: 0.5,
@@ -234,19 +247,29 @@ export class Meister extends Mechanic {
         const baseLevel = model.level;
         const { totalPow } = status;
 
-        return (300 + skillLevel * 600 + totalPow * 10) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) // GGT
+          return (550 + skillLevel * 900 + totalPow * 12) * (baseLevel / 100);
+        else // KRO
+          return (650 + skillLevel * 1150 + totalPow * 12) * (baseLevel / 100);
       },
     },
     {
       name: 'Mighty Smash',
-      label: '[V3] Mighty Smash Lv10',
+      label: 'Mighty Smash Lv10',
       value: 'Mighty Smash==10',
-      acd: 0,
+      acd: () => {
+        if (this.activeSkillLv('Skill Version') === 1)
+          return 0.7; // KRO
+
+        return 0.25;
+      },
       fct: 0,
       vct: 0,
-      cd: 0.3,
+      cd: 0.5,
       isMelee: true,
-      totalHit: () => this.isSkillActive('Axe Stomp') ? 5 : 3,
+      totalHit: () => {
+        return this.isSkillActive('Axe Stomp') ? 7 : 5;
+      },
       verifyItemFn: ({ weapon }) => {
         const requires: WeaponTypeName[] = ['axe', 'twohandAxe'];
         if (requires.some(wType => weapon.isType(wType))) return '';
@@ -258,7 +281,45 @@ export class Meister extends Mechanic {
         const baseLevel = model.level;
         const { totalPow } = status;
 
-        return (100 + skillLevel * 300 + totalPow * 7) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) { // GGT
+          if (this.isSkillActive('Axe Stomp'))
+            return (50 + skillLevel * 180 + totalPow * 10) * (baseLevel / 100);
+          else
+            return (25 + skillLevel * 180 + totalPow * 7) * (baseLevel / 100);
+        } else { // KRO
+          if (this.isSkillActive('Axe Stomp'))
+            return (100 + skillLevel * 240 + totalPow * 10) * (baseLevel / 100);
+          else
+            return (80 + skillLevel * 240 + totalPow * 7) * (baseLevel / 100);
+        }
+      },
+    },
+    {
+      name: 'Mayhemic Thorns',
+      label: 'Mayhemic Thorns Lv10',
+      value: 'Mayhemic Thorns==10',
+      acd: 0.25,
+      fct: 0.5,
+      vct: 1.5,
+      cd: 0.7,
+      totalHit: () => {
+        if (this.isSkillActive('Research Report'))
+          return 4;
+        else
+          return 3;
+      },
+      canCri: true,
+      baseCriPercentage: 1,
+      criDmgPercentage: 0.5,
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const { totalPow } = status;
+        const baseLevel = model.level;
+        if (this.isSkillActive('Research Report')) {
+          return (350 + skillLevel * 300 + totalPow * 10) * (baseLevel / 100);
+        }
+
+        return (200 + skillLevel * 300 + totalPow * 7) * (baseLevel / 100);
       },
     },
   ];
@@ -287,6 +348,15 @@ export class Meister extends Mechanic {
         { label: 'No', value: 0, isUse: false },
       ],
     },
+    {
+      label: 'Power (Good&Evil) / (Dim Crystal)',
+      name: 'Power',
+      inputType: 'dropdown',
+      dropdown: [
+        { label: '-', value: 0, isUse: false },
+        { label: 'Lv 4', value: 4, isUse: true },
+      ],
+    },
   ];
   private passiveSkillList4th: PassiveSkillModel[] = [
     {
@@ -294,6 +364,12 @@ export class Meister extends Mechanic {
       label: 'Two Hand Defending',
       inputType: 'dropdown',
       dropdown: genSkillList(10),
+    },
+    {
+      name: 'Manufacture Machine',
+      label: 'Manufacture Machine',
+      inputType: 'dropdown',
+      dropdown: genSkillList(5),
     },
   ];
 
@@ -306,5 +382,16 @@ export class Meister extends Mechanic {
       passiveSkillList: this.passiveSkillList4th,
       classNames: this.classNames4th,
     });
+  }
+
+  override modifyFinalAtk(currentAtk: number, _params: InfoForClass) {
+    const powerLv = this.bonuses.usedSkillMap.get('Power');
+
+    let totalAtk = currentAtk;
+    if (powerLv >= 1) {
+      totalAtk = totalAtk + floor(totalAtk * (powerLv * 20) * 0.01);
+    }
+
+    return totalAtk;
   }
 }

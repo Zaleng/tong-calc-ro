@@ -165,7 +165,7 @@ export class ArchMage extends Warlock {
   private readonly atkSkillList4th: AtkSkillModel[] = [
     {
       name: 'Soul Vulcan Strike',
-      label: '[V3] Soul Vulcan Strike Lv5',
+      label: 'Soul Vulcan Strike Lv5',
       value: 'Soul Vulcan Strike==5',
       acd: 0.5,
       fct: 1,
@@ -179,14 +179,21 @@ export class ArchMage extends Warlock {
         const { totalSpl } = status;
         const { level: baseLevel } = model;
 
-        return (skillLevel * 250 + totalSpl * 3) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 1) // KRO
+          return (skillLevel * 300 + totalSpl * 3) * (baseLevel / 100);
+        else
+          return (skillLevel * 250 + totalSpl * 3) * (baseLevel / 100);
       }
     },
     {
       name: 'Mystery Illusion',
-      label: '[V3] Mystery Illusion Lv5',
+      label: 'Mystery Illusion Lv5',
       value: 'Mystery Illusion==5',
-      acd: 0.5,
+      acd: () => {
+        if (this.activeSkillLv('Skill Version') == 1) return 0.75;
+
+        return 0.5;
+      },
       fct: 1.5,
       vct: 4,
       cd: 4,
@@ -203,9 +210,13 @@ export class ArchMage extends Warlock {
     },
     {
       name: 'Floral Flare Road',
-      label: '[V3] Floral Flare Road Lv5',
+      label: 'Floral Flare Road Lv5',
       value: 'Floral Flare Road==5',
-      acd: 0.25,
+      acd: () => {
+        if (this.activeSkillLv('Skill Version') == 1) return 0.75;
+
+        return 0.25;
+      },
       fct: 1.5,
       vct: 3,
       cd: 5,
@@ -222,9 +233,13 @@ export class ArchMage extends Warlock {
     },
     {
       name: 'Rain of Crystal',
-      label: '[V3] Rain of Crystal Lv5',
+      label: 'Rain of Crystal Lv5',
       value: 'Rain of Crystal==5',
-      acd: 0.25,
+      acd: () => {
+        if (this.activeSkillLv('Skill Version') == 1) return 0.75;
+
+        return 0.25;
+      },
       fct: 1.5,
       vct: 3,
       cd: 5,
@@ -241,9 +256,13 @@ export class ArchMage extends Warlock {
     },
     {
       name: 'Tornado Storm',
-      label: '[V3] Tornado Storm Lv5',
+      label: 'Tornado Storm Lv5',
       value: 'Tornado Storm==5',
-      acd: 0.25,
+      acd: () => {
+        if (this.activeSkillLv('Skill Version') == 1) return 0.75;
+
+        return 0.25;
+      },
       fct: 1.5,
       vct: 3,
       cd: 5,
@@ -260,9 +279,13 @@ export class ArchMage extends Warlock {
     },
     {
       name: 'Stratum Tremor',
-      label: '[V3] Stratum Tremor Lv5',
+      label: 'Stratum Tremor Lv5',
       value: 'Stratum Tremor==5',
-      acd: 0.25,
+      acd: () => {
+        if (this.activeSkillLv('Skill Version') == 1) return 0.75;
+
+        return 0.25;
+      },
       fct: 1.5,
       vct: 3,
       cd: 4,
@@ -279,7 +302,7 @@ export class ArchMage extends Warlock {
     },
     {
       name: 'Crimson Arrow',
-      label: '[V3] Crimson Arrow Lv5',
+      label: 'Crimson Arrow Lv5',
       value: 'Crimson Arrow==5',
       acd: 0.5,
       fct: 1.5,
@@ -291,17 +314,25 @@ export class ArchMage extends Warlock {
         const { model, skillLevel, status } = input;
         const { totalSpl } = status;
         const { level: baseLevel } = model;
-        const blimaxBonus = this.isSkillActive('Climax') ? 600 : 0;
 
-        const directDmg = floor((skillLevel * 300 + totalSpl * 3) * (baseLevel / 100));
-        const bomDmg = floor((skillLevel * (600 + blimaxBonus) + totalSpl * 5) * (baseLevel / 100));
+        if (this.activeSkillLv('Skill Version') == 0) { // GGT
+          const blimaxBonus = this.isSkillActive('Climax') ? 750 : 0;
+          const directDmg = floor((skillLevel * 350 + totalSpl * 3) * (baseLevel / 100));
+          const bomDmg = floor((skillLevel * (700 + blimaxBonus) + totalSpl * 5) * (baseLevel / 100));
 
-        return directDmg + bomDmg;
+          return directDmg + bomDmg;
+        } else {
+          const blimaxBonus = this.isSkillActive('Climax') ? 750 : 0;
+          const directDmg = floor((skillLevel * 400 + totalSpl * 3) * (baseLevel / 100));
+          const bomDmg = floor((skillLevel * (750 + blimaxBonus) + totalSpl * 5) * (baseLevel / 100));
+
+          return directDmg + bomDmg;
+        }
       },
     },
     {
       name: 'Frozen Slash',
-      label: '[V3] Frozen Slash Lv5',
+      label: 'Frozen Slash Lv5',
       value: 'Frozen Slash==5',
       acd: 0.5,
       fct: 1.5,
@@ -314,16 +345,25 @@ export class ArchMage extends Warlock {
         const { model, skillLevel, status } = input;
         const { totalSpl } = status;
         const { level: baseLevel } = model;
-        if (this.isSkillActive('Climax')) {
-          return (400 + skillLevel * 1250 + totalSpl * 5) * (baseLevel / 100);
+
+        if (this.activeSkillLv('Skill Version') == 1) { // KRO
+          if (this.isSkillActive('Climax')) {
+            return (600 + skillLevel * 1300 + totalSpl * 5) * (baseLevel / 100);
+          }
+
+          return (450 + skillLevel * 950 + totalSpl * 5) * (baseLevel / 100);
         }
 
-        return (250 + skillLevel * 900 + totalSpl * 5) * (baseLevel / 100);
+        if (this.isSkillActive('Climax')) {
+          return (550 + skillLevel * 1250 + totalSpl * 5) * (baseLevel / 100);
+        }
+
+        return (400 + skillLevel * 900 + totalSpl * 5) * (baseLevel / 100);
       },
     },
     {
       name: 'Storm Cannon',
-      label: '[V3] Storm Cannon Lv5',
+      label: 'Storm Cannon Lv5',
       value: 'Storm Cannon==5',
       acd: 0.5,
       fct: 1.5,
@@ -336,16 +376,25 @@ export class ArchMage extends Warlock {
         const { model, skillLevel, status } = input;
         const { totalSpl } = status;
         const { level: baseLevel } = model;
-        if (this.isSkillActive('Climax')) {
-          return (skillLevel * 1250 + totalSpl * 5) * (baseLevel / 100);
+
+        if (this.activeSkillLv('Skill Version') == 1) { // KRO
+          if (this.isSkillActive('Climax')) {
+            return (skillLevel * 1850 + totalSpl * 5) * (baseLevel / 100);
+          }
+
+          return (skillLevel * 1550 + totalSpl * 5) * (baseLevel / 100);
         }
 
-        return (skillLevel * 950 + totalSpl * 5) * (baseLevel / 100);
+        if (this.isSkillActive('Climax')) { // GGT
+          return (skillLevel * 1500 + totalSpl * 5) * (baseLevel / 100);
+        }
+
+        return (skillLevel * 1200 + totalSpl * 5) * (baseLevel / 100);
       },
     },
     {
       name: 'Rock Down',
-      label: '[V3] Rock Down Lv5',
+      label: 'Rock Down Lv5',
       value: 'Rock Down==5',
       acd: 0.5,
       fct: 1.5,
@@ -358,18 +407,30 @@ export class ArchMage extends Warlock {
         const { model, skillLevel, status } = input;
         const { totalSpl } = status;
         const { level: baseLevel } = model;
-        if (this.isSkillActive('Climax')) {
-          return (skillLevel * 1250 + totalSpl * 5) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') == 1) { // KRO
+          if (this.isSkillActive('Climax')) {
+            return (skillLevel * 1850 + totalSpl * 5) * (baseLevel / 100);
+          }
+
+          return (skillLevel * 1550 + totalSpl * 5) * (baseLevel / 100);
         }
 
-        return (skillLevel * 950 + totalSpl * 5) * (baseLevel / 100);
+        if (this.isSkillActive('Climax')) { // GGT
+          return (skillLevel * 1500 + totalSpl * 5) * (baseLevel / 100);
+        }
+
+        return (skillLevel * 1200 + totalSpl * 5) * (baseLevel / 100);
       },
     },
     {
       name: 'All Bloom',
-      label: '[V3] All Bloom Lv5 (1 hit)',
+      label: 'All Bloom Lv5 (1 hit)',
       value: 'All Bloom==5',
-      acd: 0.5,
+      acd: () => {
+        if (this.activeSkillLv('Skill Version') == 1) return 1;
+
+        return 0.5;
+      },
       fct: 1.5,
       vct: 4,
       cd: 6,
@@ -379,16 +440,20 @@ export class ArchMage extends Warlock {
         const { model, skillLevel, status } = input;
         const { totalSpl } = status;
         const { level: baseLevel } = model;
-        const climaxBonus = this.activeSkillLv('Climax') === 3 ? 300 : 0;
+        //const climaxBonus = this.activeSkillLv('Climax') === 3 ? 300 : 0;
 
-        return (200 + skillLevel * 1200 + totalSpl * 5) * (baseLevel / 100) + climaxBonus;
+        return (200 + skillLevel * 1200 + totalSpl * 5) * (baseLevel / 100);
       },
     },
     {
       name: 'Violent Quake',
-      label: '[V3] Violent Quake Lv5 (1 hit)',
+      label: 'Violent Quake Lv5 (1 hit)',
       value: 'Violent Quake==5',
-      acd: 0.5,
+      acd: () => {
+        if (this.activeSkillLv('Skill Version') == 1) return 1;
+
+        return 0.5;
+      },
       fct: 1.5,
       vct: 4,
       cd: 6,
@@ -398,9 +463,72 @@ export class ArchMage extends Warlock {
         const { model, skillLevel, status } = input;
         const { totalSpl } = status;
         const { level: baseLevel } = model;
-        const climaxBonus = this.activeSkillLv('Climax') === 3 ? 200 : 0;
+        //const climaxBonus = this.activeSkillLv('Climax') === 3 ? 200 : 0;
 
-        return (200 + skillLevel * 1200 + totalSpl * 5) * (baseLevel / 100) + climaxBonus;
+        return (200 + skillLevel * 1200 + totalSpl * 5) * (baseLevel / 100);
+      },
+    },
+    {
+      name: 'Crystal Impact',
+      label: 'Crystal Impact Lv5',
+      value: 'Crystal Impact==5',
+      acd: 0.5,
+      fct: 1.5,
+      vct: 4,
+      cd: 2,
+      totalHit: () => {
+        if (this.activeSkillLv('Climax') === 2) {
+          return 2;
+        } else {
+          return 1;
+        }
+      },
+      isMatk: true,
+      element: ElementType.Water,
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const { totalSpl } = status;
+        const { level: baseLevel } = model;
+
+        const blimaxBonus = this.isSkillActive('Climax') ? 600 : 0;
+        if (this.activeSkillLv('Climax') === 3 || this.activeSkillLv('Climax') === -3) {
+          const directDmg = floor(((250 + (skillLevel * 1300 + totalSpl * 5)) * (baseLevel / 100)) * 150 / 100);
+          const bomDmg = floor((250 + (skillLevel * 1300 + totalSpl * 5)) * (baseLevel / 100));
+          return directDmg + bomDmg;
+        } else if (this.activeSkillLv('Climax') === 4) {
+          const directDmg = floor(((250 + (skillLevel * 1300 + totalSpl * 5)) * (baseLevel / 100)) * 50 / 100);
+          const bomDmg = floor(((250 + (skillLevel * 1300 + totalSpl * 5)) * (baseLevel / 100)) * 250 / 100);
+          return directDmg + bomDmg;
+        } else if (this.activeSkillLv('Climax') === 1) {
+          return 0;
+        }
+        else {
+          const directDmg = floor((250 + (skillLevel * 1300 + totalSpl * 5)) * (baseLevel / 100));
+          const bomDmg = floor((250 + (skillLevel * 1300 + totalSpl * 5)) * (baseLevel / 100));
+          return directDmg + bomDmg;
+        }
+      },
+    },
+    {
+      name: 'Destructive Hurricane',
+      label: 'Destructive Hurricane Lv5',
+      value: 'Destructive Hurricane==5',
+      acd: 1,
+      fct: 1.5,
+      vct: 4,
+      cd: 2.5,
+      isMatk: true,
+      element: ElementType.Wind,
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const { totalSpl } = status;
+        const { level: baseLevel } = model;
+        //const climaxBonus = this.activeSkillLv('Climax') === 3 ? 200 : 0;
+
+        if (this.activeSkillLv('Climax') === 1)
+          return ((600 + skillLevel * 2850 + totalSpl * 5) * (baseLevel / 100)) + 12500;
+        else
+          return (600 + skillLevel * 2850 + totalSpl * 5) * (baseLevel / 100);
       },
     },
     // {
@@ -435,9 +563,27 @@ export class ArchMage extends Warlock {
         { label: '-', value: 0, isUse: false },
         { label: 'Lv 1', value: 1, isUse: true },
         { label: 'Lv 2', value: 2, isUse: true },
-        { label: 'Lv 3', value: 3, isUse: true },
+        { label: 'Lv 3', value: 3, isUse: true, bonus: { "All Bloom": 300, "Violent Quake": 200, "Destructive Hurricane": 150 } },
         { label: 'Lv 4', value: 4, isUse: true },
-        { label: 'Lv 5', value: 5, isUse: true },
+        { label: 'Lv 5', value: 5, isUse: true, bonus: { "Destructive Hurricane": 20 } },
+      ],
+    },
+    {
+      name: 'Climax 4 Des Hurricane',
+      label: 'Climax 4 Des Hurricane',
+      inputType: 'selectButton',
+      dropdown: [
+        { label: 'Yes', value: 1, isUse: true, bonus: { "matk": 100, "m_my_element_wind": 30 } },
+        { label: 'No', value: 0, isUse: false },
+      ],
+    },
+    {
+      name: 'Climax 1 Crys Impact',
+      label: 'Climax 1 Crys Impact',
+      inputType: 'selectButton',
+      dropdown: [
+        { label: 'Yes', value: 1, isUse: true, bonus: { "m_my_element_water": 30 } },
+        { label: 'No', value: 0, isUse: false },
       ],
     },
   ];
@@ -447,6 +593,12 @@ export class ArchMage extends Warlock {
       label: 'Two hand Staff Mastery',
       inputType: 'dropdown',
       dropdown: genSkillList(10),
+    },
+    {
+      name: 'Soul Vulcan Strike',
+      label: 'Soul Vulcan Strike',
+      inputType: 'dropdown',
+      dropdown: genSkillList(5),
     },
   ];
 

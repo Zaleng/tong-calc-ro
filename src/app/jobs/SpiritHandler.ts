@@ -163,7 +163,7 @@ export class SpiritHandler extends Doram {
   private readonly atkSkillList4th: AtkSkillModel[] = [
     {
       name: 'Chulho Sonic Claw',
-      label: '[V2] Chulho Sonic Claw Lv7',
+      label: 'Chulho Sonic Claw Lv7',
       value: 'Chulho Sonic Claw==7',
       acd: 0.5,
       fct: 0,
@@ -178,16 +178,26 @@ export class SpiritHandler extends Doram {
         const { totalPow } = status;
         const baseLevel = model.level;
         const skillBonusLv = this.learnLv('Mystical Creature Mastery');
-        if (this.learnLv('Commune with Chulho')) {
-          return (500 + skillLevel * (850) + skillBonusLv * 100 + totalPow * 5) * (baseLevel / 100);
-        }
 
-        return (400 + skillLevel * (750) + skillBonusLv * 50 + totalPow * 5) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) { // GGT
+          if (this.learnLv('Commune with Chulho') || this.isSkillActive('Temporary Communion')) {
+            return (850 + skillLevel * (2050) + skillBonusLv * 100 + totalPow * 5) * (baseLevel / 100);
+          }
+
+          return (850 + skillLevel * (1650) + skillBonusLv * 50 + totalPow * 5) * (baseLevel / 100);
+        }
+        else { // KRO
+          if (this.learnLv('Commune with Chulho') || this.isSkillActive('Temporary Communion')) {
+            return (1100 + skillLevel * (2600) + skillBonusLv * 100 + totalPow * 5) * (baseLevel / 100);
+          }
+
+          return (1100 + skillLevel * (2200) + skillBonusLv * 50 + totalPow * 5) * (baseLevel / 100);
+        }
       },
     },
     {
       name: 'Howling of Chulho',
-      label: '[V2] Howling of Chulho Lv7',
+      label: 'Howling of Chulho Lv7',
       value: 'Howling of Chulho==7',
       acd: 0,
       fct: 1,
@@ -198,7 +208,7 @@ export class SpiritHandler extends Doram {
         const { totalPow } = status;
         const baseLevel = model.level;
         const skillBonusLv = this.learnLv('Mystical Creature Mastery');
-        if (this.learnLv('Commune with Chulho')) {
+        if (this.learnLv('Commune with Chulho') || this.isSkillActive('Temporary Communion')) {
           return (700 + skillLevel * (1150) + skillBonusLv * 100 + totalPow * 5) * (baseLevel / 100);
         }
 
@@ -207,7 +217,7 @@ export class SpiritHandler extends Doram {
     },
     {
       name: 'Hogogong Strike',
-      label: '[V2] Hogogong Strike Lv7',
+      label: 'Hogogong Strike Lv7',
       value: 'Hogogong Strike==7',
       acd: 0,
       fct: 1,
@@ -222,7 +232,7 @@ export class SpiritHandler extends Doram {
         const { totalPow } = status;
         const baseLevel = model.level;
         const skillBonusLv = this.learnLv('Mystical Creature Mastery');
-        if (this.learnLv('Commune with Chulho')) {
+        if (this.learnLv('Commune with Chulho') || this.isSkillActive('Temporary Communion')) {
           return (250 + skillLevel * (350) + skillBonusLv * 20 + totalPow * 5) * (baseLevel / 100);
         }
 
@@ -231,53 +241,65 @@ export class SpiritHandler extends Doram {
     },
     {
       name: 'Hyunrok Breeze',
-      label: '[V2] Hyunrok Breeze Lv7',
+      label: 'Hyunrok Breeze Lv7',
       value: 'Hyunrok Breeze==7',
       acd: 0.5,
       fct: 1.5,
       vct: 3,
       cd: 4.5,
       isMatk: true,
-      getElement: () => ColorOfHyunrokValue[this.activeSkillLv('Colors of Hynrok')] || ElementType.Neutral,
+      totalHit: 15,
+      getElement: () => ColorOfHyunrokValue[this.activeSkillLv('Colors of Hyunrok')] || ElementType.Neutral,
       formula: (input: AtkSkillFormulaInput): number => {
         const { model, skillLevel, status } = input;
         const { totalSpl } = status;
         const baseLevel = model.level;
         const skillBonusLv = this.learnLv('Mystical Creature Mastery');
-        if (this.learnLv('Commune with Hyunrok')) {
-          return (700 + skillLevel * 800 + skillBonusLv * 40 + totalSpl * 5) * (baseLevel / 100);
+
+        if (this.learnLv('Commune with Hyunrok') || this.isSkillActive('Temporary Communion')) {
+          return (750 + skillLevel * 950 + skillBonusLv * 40 + totalSpl * 5) * (baseLevel / 100);
         }
 
-        return (600 + skillLevel * 600 + skillBonusLv * 20 + totalSpl * 5) * (baseLevel / 100);
+        return (650 + skillLevel * 750 + skillBonusLv * 20 + totalSpl * 5) * (baseLevel / 100);
       },
     },
     {
       name: 'Hyunrok Cannon',
-      label: '[V2] Hyunrok Cannon Lv7',
+      label: 'Hyunrok Cannon Lv7',
       value: 'Hyunrok Cannon==7',
       acd: 0,
       fct: 1.5,
       vct: 2,
       cd: 0.3,
       isMatk: true,
-      getElement: () => ColorOfHyunrokValue[this.activeSkillLv('Colors of Hynrok')] || ElementType.Neutral,
+      getElement: () => ColorOfHyunrokValue[this.activeSkillLv('Colors of Hyunrok')] || ElementType.Neutral,
       formula: (input: AtkSkillFormulaInput): number => {
         const { model, skillLevel, status } = input;
         const { totalSpl } = status;
         const baseLevel = model.level;
         const skillBonusLv = this.learnLv('Mystical Creature Mastery');
-        if (this.learnLv('Commune with Hyunrok')) {
-          return (800 + skillLevel * 1100 + skillBonusLv * 75 + totalSpl * 5) * (baseLevel / 100);
+
+        if (this.activeSkillLv('Skill Version') === 0) { // GGT
+          if (this.learnLv('Commune with Hyunrok') || this.isSkillActive('Temporary Communion')) {
+            return (1050 + skillLevel * 1850 + skillBonusLv * 75 + totalSpl * 5) * (baseLevel / 100);
+          }
+
+          return (1050 + skillLevel * 1550 + skillBonusLv * 50 + totalSpl * 5) * (baseLevel / 100);
         }
 
-        return (700 + skillLevel * 950 + skillBonusLv * 50 + totalSpl * 5) * (baseLevel / 100);
+        // KRO
+        if (this.learnLv('Commune with Hyunrok') || this.isSkillActive('Temporary Communion')) {
+          return (1100 + skillLevel * 2450 + skillBonusLv * 75 + totalSpl * 5) * (baseLevel / 100);
+        }
+
+        return (1100 + skillLevel * 2050 + skillBonusLv * 50 + totalSpl * 5) * (baseLevel / 100);
       },
     },
   ];
   private readonly activeSkillList4th: ActiveSkillModel[] = [
     {
-      label: 'Colors of Hynrok',
-      name: 'Colors of Hynrok',
+      label: 'Colors of Hyunrok',
+      name: 'Colors of Hyunrok',
       inputType: 'dropdown',
       dropdown: [
         { label: '-', value: 0, isUse: false },
@@ -288,6 +310,19 @@ export class SpiritHandler extends Doram {
         { label: 'Darkness', value: 5, isUse: true, },
         { label: 'Holy', value: 6, isUse: true, },
         { label: 'Nuetral', value: 7, isUse: true, },
+      ],
+    },
+    {
+      label: 'Temporary Communion',
+      name: 'Temporary Communion',
+      inputType: 'dropdown',
+      dropdown: [
+        { label: '-', isUse: false, value: 0 },
+        { label: 'Lv 1', isUse: true, value: 1, bonus: { pAtk: 3, sMatk: 3, hplus: 3 } },
+        { label: 'Lv 2', isUse: true, value: 2, bonus: { pAtk: 6, sMatk: 6, hplus: 6 } },
+        { label: 'Lv 3', isUse: true, value: 3, bonus: { pAtk: 9, sMatk: 9, hplus: 9 } },
+        { label: 'Lv 4', isUse: true, value: 4, bonus: { pAtk: 12, sMatk: 12, hplus: 12 } },
+        { label: 'Lv 5', isUse: true, value: 5, bonus: { pAtk: 15, sMatk: 15, hplus: 15 } },
       ],
     },
   ];
@@ -315,6 +350,18 @@ export class SpiritHandler extends Doram {
       label: 'Mystical Cre Mastery',
       inputType: 'dropdown',
       dropdown: genSkillList(10, lv => ({ pAtk: floor(lv * 1.5), sMatk: floor(lv * 1.5) }))
+    },
+    {
+      name: 'Howling of Chulho',
+      label: 'Howling of Chulho',
+      inputType: 'dropdown',
+      dropdown: genSkillList(7),
+    },
+    {
+      name: 'Colors of Hyunrok',
+      label: 'Colors of Hyunrok',
+      inputType: 'dropdown',
+      dropdown: genSkillList(7),
     },
   ];
 

@@ -3,6 +3,9 @@ import { Genetic } from './Genetic';
 import { ActiveSkillModel, AtkSkillFormulaInput, AtkSkillModel, PassiveSkillModel } from './_character-base.abstract';
 import { ClassName } from './_class-name';
 import { genBioloMonsterSkillList } from './summons';
+import { genSkillList } from '../utils';
+import { InfoForClass } from '../models/info-for-class.model';
+import { floor } from '../utils';
 
 const jobBonusTable: Record<number, [number, number, number, number, number, number]> = {
   1: [0, 0, 0, 1, 0, 0],
@@ -162,7 +165,7 @@ export class Biolo extends Genetic {
   private readonly atkSkillList4th: AtkSkillModel[] = [
     {
       name: 'Explosive Powder',
-      label: '[V3] Explosive Powder Lv5',
+      label: 'Explosive Powder Lv5',
       value: 'Explosive Powder==5',
       acd: 0.25,
       fct: 0,
@@ -175,21 +178,32 @@ export class Biolo extends Genetic {
         const { totalPow } = status;
         const baseLevel = model.level;
         if (this.isSkillActive('Research Report')) {
-          return (400 + skillLevel * 550 + totalPow * 10) * (baseLevel / 100);
+          if (this.activeSkillLv('Skill Version') === 0) // GGT
+            return (400 + skillLevel * 650 + totalPow * 10) * (baseLevel / 100);
+          else // KRO
+            return (500 + skillLevel * 750 + totalPow * 10) * (baseLevel / 100);
+        } else {
+          if (this.activeSkillLv('Skill Version') === 0) // GGT
+            return (400 + skillLevel * 550 + totalPow * 7) * (baseLevel / 100);
+          else // KRO
+            return (500 + skillLevel * 650 + totalPow * 7) * (baseLevel / 100);
         }
-
-        return (400 + skillLevel * 450 + totalPow * 7) * (baseLevel / 100);
       },
     },
     {
       name: 'Mayhemic Thorns',
-      label: '[V3] Mayhemic Thorns Lv10',
+      label: 'Mayhemic Thorns Lv10',
       value: 'Mayhemic Thorns==10',
       acd: 0.25,
       fct: 0.5,
       vct: 1.5,
       cd: 0.7,
-      totalHit: () => this.isSkillActive('Research Report') ? 5 : 3,
+      totalHit: () => {
+        if (this.isSkillActive('Research Report'))
+          return 4;
+        else
+          return 3;
+      },
       canCri: true,
       baseCriPercentage: 1,
       criDmgPercentage: 0.5,
@@ -198,10 +212,49 @@ export class Biolo extends Genetic {
         const { totalPow } = status;
         const baseLevel = model.level;
         if (this.isSkillActive('Research Report')) {
-          return (250 + skillLevel * 300 + totalPow * 10) * (baseLevel / 100);
+          return (350 + skillLevel * 300 + totalPow * 10) * (baseLevel / 100);
         }
 
-        return (200 + skillLevel * 250 + totalPow * 7) * (baseLevel / 100);
+        return (200 + skillLevel * 300 + totalPow * 7) * (baseLevel / 100);
+      },
+    },
+    {
+      name: 'Dust Explosion',
+      label: 'Dust Explosion Lv5',
+      value: 'Dust Explosion==5',
+      acd: 0.5,
+      fct: 0,
+      vct: 0,
+      cd: 0.5,
+      isMelee: true,
+      totalHit: 5,
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const { totalPow } = status;
+        const baseLevel = model.level;
+        if (this.isSkillActive('Research Report')) {
+          return (450 + skillLevel * 800 + totalPow * 10) * (baseLevel / 100);
+        }
+
+        return (450 + skillLevel * 600 + totalPow * 7) * (baseLevel / 100);
+      },
+    },
+    {
+      name: 'Mystery Powder',
+      label: 'Mystery Powder Lv5',
+      value: 'Mystery Powder==5',
+      acd: 0.5,
+      fct: 0,
+      vct: 0,
+      cd: 1.5,
+      isMelee: true,
+      totalHit: 5,
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const { totalPow } = status;
+        const baseLevel = model.level;
+
+        return (1500 + skillLevel * 4000 + totalPow * 10) * (baseLevel / 100);
       },
     },
   ];
@@ -221,8 +274,39 @@ export class Biolo extends Genetic {
         { label: 'No', value: 0, isUse: false },
       ],
     },
+    {
+      name: 'Tempering',
+      label: 'Tempering',
+      inputType: 'selectButton',
+      dropdown: [
+        { label: 'Yes', value: 1, isUse: true, bonus: { pAtk: 15 } },
+        { label: 'No', value: 0, isUse: false },
+      ],
+    },
+    {
+      label: 'Power (Good&Evil)',
+      name: 'Power',
+      inputType: 'dropdown',
+      dropdown: [
+        { label: '-', value: 0, isUse: false },
+        { label: 'Lv 4', value: 4, isUse: true },
+      ],
+    },
   ];
-  private readonly passiveSkillList4th: PassiveSkillModel[] = [];
+  private readonly passiveSkillList4th: PassiveSkillModel[] = [
+    {
+      name: 'Mayhemic Thorns',
+      label: 'Mayhemic Thorns',
+      inputType: 'dropdown',
+      dropdown: genSkillList(5)
+    },
+    {
+      name: 'Bionic Pharmacy',
+      label: 'Bionic Pharmacy',
+      inputType: 'dropdown',
+      dropdown: genSkillList(5)
+    },
+  ];
 
   constructor() {
     super();
@@ -233,5 +317,16 @@ export class Biolo extends Genetic {
       passiveSkillList: this.passiveSkillList4th,
       classNames: this.classNames4th,
     });
+  }
+
+  override modifyFinalAtk(currentAtk: number, _params: InfoForClass) {
+    const powerLv = this.bonuses.usedSkillMap.get('Power');
+
+    let totalAtk = currentAtk;
+    if (powerLv >= 1) {
+      totalAtk = totalAtk + floor(totalAtk * (powerLv * 20) * 0.01);
+    }
+
+    return totalAtk;
   }
 }

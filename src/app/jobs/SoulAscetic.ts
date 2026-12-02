@@ -172,7 +172,7 @@ export class SoulAscetic extends SoulReaper {
   private readonly atkSkillList4th: AtkSkillModel[] = [
     {
       name: 'Exorcism of Malicious Soul',
-      label: '[V2] Exorcism of Malicious Soul Lv5',
+      label: 'Exorcism of Malicious Soul Lv5',
       value: 'Exorcism of Malicious Soul==5',
       acd: 0,
       fct: 1.5,
@@ -187,17 +187,17 @@ export class SoulAscetic extends SoulReaper {
         const soulMasteryLv = this.learnLv('Soul Mastery');
         const totalSoul = this.activeSkillLv('Total Soul') || 1;
 
-        if (this.isSkillActive('Totem of Tutelary')) {
-          return (150 * skillLevel + soulMasteryLv * 2 + totalSpl) * totalSoul * (baseLevel / 100);
+        if (this.isSkillActive('Totem of Tutelary') || this.isSkillActive('Evil Soul Curse')) {
+          return (250 * skillLevel + soulMasteryLv * 2 + totalSpl) * totalSoul * (baseLevel / 100);
 
         }
 
-        return (250 * skillLevel + soulMasteryLv * 2 + totalSpl) * totalSoul * (baseLevel / 100);
+        return (150 * skillLevel + soulMasteryLv * 2 + totalSpl) * totalSoul * (baseLevel / 100);
       },
     },
     {
       name: 'Talisman of Blue Dragon',
-      label: '[V2] Talisman of Blue Dragon Lv5',
+      label: 'Talisman of Blue Dragon Lv5',
       value: 'Talisman of Blue Dragon==5',
       acd: 0,
       fct: 1.5,
@@ -210,17 +210,25 @@ export class SoulAscetic extends SoulReaper {
         const baseLevel = model.level;
         const talisMaster = this.learnLv('Talisman Mastery');
 
-        if (this.isSkillActive('Talisman of Five Elements')) {
-          return (350 + skillLevel * (1650 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) { // GGT
+          if (this.activeSkillLv('_SoulAscetic_Blessing') === BlessingValue.Four_Directions) {
+            return (600 + skillLevel * (2200 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+          }
 
+          return (600 + skillLevel * (1700 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
         }
+        else { // KRO
+          if (this.activeSkillLv('_SoulAscetic_Blessing') === BlessingValue.Four_Directions) {
+            return (950 + skillLevel * (2950 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+          }
 
-        return (250 + skillLevel * (1450 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+          return (850 + skillLevel * (2250 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+        }
       },
     },
     {
       name: 'Talisman of White Tiger',
-      label: '[V2] Talisman of White Tiger Lv5',
+      label: 'Talisman of White Tiger Lv5',
       value: 'Talisman of White Tiger==5',
       acd: 0,
       fct: 1.5,
@@ -234,17 +242,16 @@ export class SoulAscetic extends SoulReaper {
         const baseLevel = model.level;
         const talisMaster = this.learnLv('Talisman Mastery');
 
-        if (this.isSkillActive('Talisman of Five Elements')) {
-          return (350 + skillLevel * (1350 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
-
+        if (this.activeSkillLv('_SoulAscetic_Blessing') === BlessingValue.Four_Directions) {
+          return (400 + skillLevel * (1400 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
         }
 
-        return (350 + skillLevel * (950 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+        return (400 + skillLevel * (1000 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
       },
     },
     {
       name: 'Talisman of Red Phoenix',
-      label: '[V2] Talisman of Red Phoenix Lv5',
+      label: 'Talisman of Red Phoenix Lv5',
       value: 'Talisman of Red Phoenix==5',
       acd: 0,
       fct: 1.5,
@@ -258,17 +265,25 @@ export class SoulAscetic extends SoulReaper {
         const baseLevel = model.level;
         const talisMaster = this.learnLv('Talisman Mastery');
 
-        if (this.isSkillActive('Talisman of Five Elements')) {
-          return (1200 + skillLevel * (1300 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) { // GGT
+          if (this.activeSkillLv('_SoulAscetic_Blessing') === BlessingValue.Four_Directions) {
+            return (1400 + skillLevel * (1650 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
 
+          }
+          return (1200 + skillLevel * (1250 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
         }
+        else { // KRO
+          if (this.activeSkillLv('_SoulAscetic_Blessing') === BlessingValue.Four_Directions) {
+            return (1600 + skillLevel * (1850 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
 
-        return (1000 + skillLevel * (900 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+          }
+          return (1400 + skillLevel * (1450 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+        }
       },
     },
     {
       name: 'Talisman of Black Tortoise',
-      label: '[V2] Talisman of Black Tortoise Lv5',
+      label: 'Talisman of Black Tortoise Lv5',
       value: 'Talisman of Black Tortoise==5',
       acd: 0,
       fct: 1.5,
@@ -282,17 +297,17 @@ export class SoulAscetic extends SoulReaper {
         const baseLevel = model.level;
         const talisMaster = this.learnLv('Talisman Mastery');
 
-        if (this.isSkillActive('Talisman of Five Elements')) {
-          return (1850 + skillLevel * (1850 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+        if (this.activeSkillLv('_SoulAscetic_Blessing') === BlessingValue.Four_Directions) {
+          return (2300 + skillLevel * (2100 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
 
         }
 
-        return (2150 + skillLevel * (1450 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+        return (2150 + skillLevel * (1600 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
       },
     },
     {
       name: 'Talisman of Four Bearing God',
-      label: '[V2] Talisman of Four Bearing God Lv5',
+      label: 'Talisman of Four Bearing God Lv5',
       value: 'Talisman of Four Bearing God==5',
       acd: 0,
       fct: 1.5,
@@ -320,6 +335,26 @@ export class SoulAscetic extends SoulReaper {
         return (50 + skillLevel * (250 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
       },
     },
+    {
+      name: 'Talisman of Soul Stealing',
+      label: 'Talisman of Soul Stealing Lv5',
+      value: 'Talisman of Soul Stealing==5',
+      acd: 0,
+      fct: 1.5,
+      vct: 3,
+      cd: 1,
+      isMatk: true,
+      hit: 1,
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const { totalSpl } = status;
+        const baseLevel = model.level;
+        const soulMasteryLv = this.learnLv('Soul Mastery');
+        const talisMaster = this.learnLv('Talisman Mastery');
+
+        return (500 + skillLevel * (1250 + (talisMaster + soulMasteryLv) * 7) + totalSpl * 3) * (baseLevel / 100);
+      },
+    },
   ];
   private readonly activeSkillList4th: ActiveSkillModel[] = [
     {
@@ -337,6 +372,14 @@ export class SoulAscetic extends SoulReaper {
         m_element_earth: lv * 4,
         m_element_fire: lv * 4,
         m_element_neutral: lv * 4,
+      })),
+    },
+    {
+      name: 'Talisman of Magician',
+      label: 'Talisman of Magician',
+      inputType: 'dropdown',
+      dropdown: genSkillList(5, lv => ({
+        sMatk: lv * 2,
       })),
     },
     {
@@ -374,6 +417,12 @@ export class SoulAscetic extends SoulReaper {
       label: 'Soul Mastery',
       inputType: 'dropdown',
       dropdown: genSkillList(10, lv => ({ spl: lv })),
+    },
+    {
+      name: 'Circle of Directions and Elementals',
+      label: 'Circle of 4 Directions',
+      inputType: 'dropdown',
+      dropdown: genSkillList(5),
     },
   ];
 

@@ -158,6 +158,15 @@ export class Merchant extends CharacterBase {
 
   protected readonly _activeSkillList: ActiveSkillModel[] = [
     {
+      inputType: 'dropdown',
+      label: 'Skill Version',
+      name: 'Skill Version',
+      dropdown: [
+        { label: 'GGT', value: 0, isUse: false },
+        { label: 'Lv275 KRO', value: 1, isUse: true },
+      ],
+    },
+    {
       label: 'Crazy Uproar',
       name: 'Crazy Uproar',
       inputType: 'selectButton',

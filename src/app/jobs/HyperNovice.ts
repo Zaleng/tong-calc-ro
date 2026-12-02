@@ -4,6 +4,8 @@ import { genSkillList } from '../utils';
 import { SuperNovice } from './SuperNovice';
 import { ActiveSkillModel, AtkSkillFormulaInput, AtkSkillModel, PassiveSkillModel } from './_character-base.abstract';
 import { ClassName } from './_class-name';
+import { InfoForClass } from '../models/info-for-class.model';
+import { floor } from '../utils';
 
 const jobBonusTable: Record<number, [number, number, number, number, number, number]> = {
   1: [1, 1, 0, 0, 0, 0],
@@ -163,7 +165,7 @@ export class HyperNovice extends SuperNovice {
   private readonly atkSkillList4th: AtkSkillModel[] = [
     {
       name: 'Double Bowling Bash',
-      label: '[V2] Double Bowling Bash Lv10',
+      label: 'Double Bowling Bash Lv10',
       value: 'Double Bowling Bash==10',
       acd: 1,
       fct: 0,
@@ -177,17 +179,30 @@ export class HyperNovice extends SuperNovice {
         const baseLevel = model.level;
         const skillBonusLv = this.learnLv('Self Study Tactics');
 
-        return (150 + skillLevel * (250 + skillBonusLv * 3) + totalPow * 2) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) { // GGT
+          if (this.isSkillActive('Breaking Limit')) {
+            return (200 + skillLevel * (300 + skillBonusLv * 3) + totalPow * 2) * (baseLevel / 100) * 170 / 100;
+          }
+
+          return (200 + skillLevel * (300 + skillBonusLv * 3) + totalPow * 2) * (baseLevel / 100);
+        }
+        else { // KRO
+          if (this.isSkillActive('Breaking Limit')) {
+            return (250 + skillLevel * (400 + skillBonusLv * 3) + totalPow * 2) * (baseLevel / 100) * 220 / 100;
+          }
+
+          return (250 + skillLevel * (400 + skillBonusLv * 3) + totalPow * 2) * (baseLevel / 100);
+        }
       },
     },
     {
       name: 'Mega Sonic Blow',
-      label: '[V2] Mega Sonic Blow Lv10',
+      label: 'Mega Sonic Blow Lv10',
       value: 'Mega Sonic Blow==10',
       acd: 0.5,
       fct: 0,
       vct: 0,
-      cd: 0.3,
+      cd: 0.35,
       hit: 8,
       isMelee: true,
       canCri: true,
@@ -199,17 +214,20 @@ export class HyperNovice extends SuperNovice {
         const baseLevel = model.level;
         const skillBonusLv = this.learnLv('Self Study Tactics');
 
-        return (850 + skillLevel * (450 + skillBonusLv * 5) + totalPow * 4) * (baseLevel / 100);
+        if (this.isSkillActive('Breaking Limit'))
+          return (900 + skillLevel * (750 + skillBonusLv * 5) + totalPow * 4) * (baseLevel / 100) * 200 / 100;
+
+        return (900 + skillLevel * (750 + skillBonusLv * 5) + totalPow * 4) * (baseLevel / 100);
       },
     },
     {
       name: 'Shield Chain Rush',
-      label: '[V2] Shield Chain Rush Lv10',
+      label: 'Shield Chain Rush Lv10',
       value: 'Shield Chain Rush==10',
       acd: 0.5,
       fct: 0.3,
       vct: 1.2,
-      cd: 0.3,
+      cd: 0.35,
       hit: 5,
       verifyItemFn: ({ model }) => !model.shield ? 'Shield' : '',
       formula: (input: AtkSkillFormulaInput): number => {
@@ -218,17 +236,27 @@ export class HyperNovice extends SuperNovice {
         const baseLevel = model.level;
         const skillBonusLv = this.learnLv('Self Study Tactics');
 
-        return (600 + skillLevel * (450 + skillBonusLv * 3) + totalPow * 3) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) { // GGT
+          if (this.isSkillActive('Breaking Limit'))
+            return (700 + skillLevel * (500 + skillBonusLv * 3) + totalPow * 3) * (baseLevel / 100) * 170 / 100;
+
+          return (700 + skillLevel * (500 + skillBonusLv * 3) + totalPow * 3) * (baseLevel / 100);
+        } else { // KRO
+          if (this.isSkillActive('Breaking Limit'))
+            return (850 + skillLevel * (1050 + skillBonusLv * 3) + totalPow * 3) * (baseLevel / 100) * 220 / 100;
+
+          return (850 + skillLevel * (1050 + skillBonusLv * 3) + totalPow * 3) * (baseLevel / 100);
+        }
       },
     },
     {
       name: 'Spiral Pierce Max',
-      label: '[V2] Spiral Pierce Max Lv10',
+      label: 'Spiral Pierce Max Lv10',
       value: 'Spiral Pierce Max==10',
       acd: 0.5,
       fct: 0.3,
       vct: 1,
-      cd: 0.3,
+      cd: 0.35,
       hit: 5,
       verifyItemFn: ({ model }) => !model.shield ? 'Shield' : '',
       formula: (input: AtkSkillFormulaInput): number => {
@@ -243,12 +271,22 @@ export class HyperNovice extends SuperNovice {
         };
         const sizeModifier = sizeMap[monster.size];
 
-        return (550 + skillLevel * (350 + skillBonusLv * 3) * sizeModifier + totalPow * 3) * (baseLevel / 100);
+        if (this.activeSkillLv('Skill Version') === 0) { // GGT
+          if (this.isSkillActive('Breaking Limit'))
+            return (700 + skillLevel * (800 + skillBonusLv * 3) * sizeModifier + totalPow * 3) * (baseLevel / 100) * 200 / 100;
+
+          return (700 + skillLevel * (800 + skillBonusLv * 3) * sizeModifier + totalPow * 3) * (baseLevel / 100);
+        } else { // KRO
+          if (this.isSkillActive('Breaking Limit'))
+            return (1000 + skillLevel * (1500 + skillBonusLv * 3) * sizeModifier + totalPow * 3) * (baseLevel / 100) * 200 / 100;
+
+          return (1000 + skillLevel * (1500 + skillBonusLv * 3) * sizeModifier + totalPow * 3) * (baseLevel / 100);
+        }
       },
     },
     {
       name: 'Napalm Vulcan Strike',
-      label: '[V2] Napalm Vulcan Strike Lv10',
+      label: 'Napalm Vulcan Strike Lv10',
       value: 'Napalm Vulcan Strike==10',
       acd: 0.5,
       fct: 1,
@@ -263,18 +301,20 @@ export class HyperNovice extends SuperNovice {
         const baseLevel = model.level;
         const skillBonusLv = this.learnLv('Self Study Sorcery');
 
+        if (this.isSkillActive('Rule Break'))
+          return (350 + skillLevel * (650 + skillBonusLv * 4) + totalSpl * 3) * (baseLevel / 100) * 140 / 100;
+
         return (350 + skillLevel * (650 + skillBonusLv * 4) + totalSpl * 3) * (baseLevel / 100);
       },
     },
     {
       name: 'Jupitel Thunderstorm',
-      label: '[V2] Jupitel Thunderstorm Lv10',
+      label: 'Jupitel Thunderstorm Lv10',
       value: 'Jupitel Thunderstorm==10',
       acd: 0.5,
       fct: 1,
       vct: 2,
       cd: 1.8,
-      totalHit: 10,
       isMatk: true,
       element: ElementType.Wind,
       formula: (input: AtkSkillFormulaInput): number => {
@@ -283,12 +323,53 @@ export class HyperNovice extends SuperNovice {
         const baseLevel = model.level;
         const skillBonusLv = this.learnLv('Self Study Sorcery');
 
-        return (skillLevel * (1600 + skillBonusLv * 3) + totalSpl * 3) * (baseLevel / 100);
+        if (this.isSkillActive('Rule Break'))
+          return ((skillLevel * (1800 + skillBonusLv * 3) + totalSpl * 3) * baseLevel / 100) * 170 / 100;
+
+        return (skillLevel * (1800 + skillBonusLv * 3) + totalSpl * 3) * baseLevel / 100;
+      },
+    },
+    {
+      name: 'Jack Frost Nova',
+      label: 'Jack Frost Nova Lv10',
+      value: 'Jack Frost Nova==10',
+      acd: 0.3,
+      fct: 1.5,
+      vct: 2.5,
+      cd: 3,
+      isMatk: true,
+      totalHit: () => {
+        if (this.activeSkillLv('Jack Frost Nova Type') === 1) {
+          return 1;
+        } else {
+          return 10;
+        }
+      },
+      element: ElementType.Water,
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const { totalSpl } = status;
+        const baseLevel = model.level;
+        const skillBonusLv = this.learnLv('Self Study Sorcery');
+
+        if (this.activeSkillLv('Jack Frost Nova Type') === 1) {
+
+          if (this.isSkillActive('Rule Break'))
+            return (skillLevel * (200 + skillBonusLv * 3) + totalSpl * 2) * (baseLevel / 100) * 170 / 100;
+
+          return (skillLevel * (200 + skillBonusLv * 3) + totalSpl * 2) * (baseLevel / 100);
+        } else {
+
+          if (this.isSkillActive('Rule Break'))
+            return (400 + skillLevel * (500 + skillBonusLv * 3) + totalSpl * 2) * (baseLevel / 100) * 170 / 100;
+
+          return (400 + skillLevel * (500 + skillBonusLv * 3) + totalSpl * 2) * (baseLevel / 100);
+        }
       },
     },
     {
       name: "Hell's Drive",
-      label: "[V2] Hell's Drive Lv10",
+      label: "Hell's Drive Lv10",
       value: "Hell's Drive==10",
       acd: 1,
       fct: 1,
@@ -303,11 +384,114 @@ export class HyperNovice extends SuperNovice {
         const baseLevel = model.level;
         const skillBonusLv = this.learnLv('Self Study Sorcery');
 
+        if (this.activeSkillLv('Skill Version') === 1) { // KRO
+          if (this.isSkillActive('Rule Break'))
+            return (1700 + skillLevel * (900 + skillBonusLv * 4) + totalSpl * 3) * (baseLevel / 100) * 170 / 100;
+
+          return (1700 + skillLevel * (900 + skillBonusLv * 4) + totalSpl * 3) * (baseLevel / 100);
+        }
+
+        if (this.isSkillActive('Rule Break'))
+          return (1500 + skillLevel * (700 + skillBonusLv * 4) + totalSpl * 3) * (baseLevel / 100) * 170 / 100;
+
         return (1500 + skillLevel * (700 + skillBonusLv * 4) + totalSpl * 3) * (baseLevel / 100);
       },
     },
+    {
+      name: 'Ground Gravitation',
+      label: 'Ground Gravitation Lv10',
+      value: 'Ground Gravitation==10',
+      acd: 1,
+      fct: 1.5,
+      vct: 5,
+      cd: 5,
+      isMatk: true,
+      totalHit: () => {
+        if (this.activeSkillLv('Gravitation Type') === 1) {
+          return 1;
+        } else {
+          return 10;
+        }
+      },
+      element: ElementType.Neutral,
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel, status } = input;
+        const { totalSpl } = status;
+        const baseLevel = model.level;
+        const skillBonusLv = this.learnLv('Self Study Sorcery');
+
+        if (this.activeSkillLv('Gravitation Type') === 1) {
+
+          if (this.isSkillActive('Rule Break'))
+            return (3000 + skillLevel * (1500 + skillBonusLv * 4) + totalSpl * 10) * (baseLevel / 100) * 150 / 100;
+
+          return (3000 + skillLevel * (1500 + skillBonusLv * 4) + totalSpl * 10) * (baseLevel / 100);
+        } else {
+
+          if (this.isSkillActive('Rule Break'))
+            return (800 + skillLevel * (700 + skillBonusLv * 4) + totalSpl * 2) * (baseLevel / 100) * 150 / 100;
+
+          return (800 + skillLevel * (700 + skillBonusLv * 4) + totalSpl * 2) * (baseLevel / 100);
+        }
+      },
+    },
   ];
-  private readonly activeSkillList4th: ActiveSkillModel[] = [];
+  private readonly activeSkillList4th: ActiveSkillModel[] = [
+    {
+      inputType: 'selectButton',
+      label: 'Jack Frost Nova',
+      name: 'Jack Frost Nova Type',
+      dropdown: [
+        { label: 'ระเบิด', value: 1, isUse: true },
+        { label: 'บ่อ', value: 0, isUse: false },
+      ],
+    },
+    {
+      inputType: 'selectButton',
+      label: 'Ground Gravity.',
+      name: 'Gravitation Type',
+      dropdown: [
+        { label: 'ระเบิด', value: 1, isUse: true },
+        { label: 'บ่อ', value: 0, isUse: false },
+      ],
+    },
+    {
+      name: 'Breaking Limit',
+      label: 'Breaking Limit',
+      inputType: 'selectButton',
+      dropdown: [
+        { label: 'Yes', value: 1, isUse: true },
+        { label: 'No', value: 0, isUse: false },
+      ],
+    },
+    {
+      name: 'Rule Break',
+      label: 'Rule Break',
+      inputType: 'selectButton',
+      dropdown: [
+        { label: 'Yes', value: 1, isUse: true },
+        { label: 'No', value: 0, isUse: false },
+      ],
+    },
+    {
+      inputType: 'selectButton',
+      label: 'Recogn Spell (GE Set))',
+      name: 'Recognized Spell',
+      dropdown: [
+        { label: 'Yes', isUse: true, value: 1, bonus: { spell_maximize: 1 } },
+        { label: 'No', isUse: false, value: 0 },
+      ],
+    },
+    {
+      label: 'Power (Good&Evil)',
+      name: 'Power',
+      inputType: 'dropdown',
+      dropdown: [
+        { label: '-', value: 0, isUse: false },
+        { label: 'Lv 4', value: 4, isUse: true },
+      ],
+    },
+  ];
   private readonly passiveSkillList4th: PassiveSkillModel[] = [
     {
       name: 'Self Study Tactics',
@@ -329,8 +513,22 @@ export class HyperNovice extends SuperNovice {
         sMatk: lv,
         'Jupitel Thunderstorm': lv,
         "Hell's Drive": lv,
+        'Jack Frost Nova': lv,
         'Napalm Vulcan Strike': lv * 2,
+        'Ground Gravitation': lv,
       }))
+    },
+    {
+      name: 'Jack Frost Nova',
+      label: 'Jack Frost Nova',
+      inputType: 'dropdown',
+      dropdown: genSkillList(10),
+    },
+    {
+      name: 'Breaking Limit',
+      label: 'Breaking Limit',
+      inputType: 'dropdown',
+      dropdown: genSkillList(1),
     },
   ];
 
@@ -343,5 +541,16 @@ export class HyperNovice extends SuperNovice {
       passiveSkillList: this.passiveSkillList4th,
       classNames: this.classNames4th,
     });
+  }
+
+  override modifyFinalAtk(currentAtk: number, _params: InfoForClass) {
+    const powerLv = this.bonuses.usedSkillMap.get('Power');
+
+    let totalAtk = currentAtk;
+    if (powerLv >= 1) {
+      totalAtk = totalAtk + floor(totalAtk * (powerLv * 20) * 0.01);
+    }
+
+    return totalAtk;
   }
 }

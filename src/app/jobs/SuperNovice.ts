@@ -4,6 +4,7 @@ import { InfoForClass } from '../models/info-for-class.model';
 import { floor } from '../utils';
 import { ActiveSkillModel, AtkSkillFormulaInput, AtkSkillModel, CharacterBase, PassiveSkillModel } from './_character-base.abstract';
 import { ClassName } from './_class-name';
+import { genSkillList } from '../utils';
 
 const jobBonusTable: Record<number, [number, number, number, number, number, number]> = {
   1: [1, 0, 0, 0, 0, 0],
@@ -128,6 +129,21 @@ export class SuperNovice extends CharacterBase {
       element: ElementType.Wind,
       formula: (): number => {
         return 100;
+      },
+    },
+    {
+      label: 'Fire Ball Lv10',
+      name: 'Fire Ball',
+      value: 'Fire Ball==10',
+      acd: 0.7,
+      fct: 0.2,
+      vct: 0.8,
+      cd: 0,
+      isMatk: true,
+      hit: 1,
+      element: ElementType.Fire,
+      formula: (): number => {
+        return (340);
       },
     },
     {
@@ -318,8 +334,36 @@ export class SuperNovice extends CharacterBase {
         return damage + bonusDamge;
       },
     },
+    {
+      name: 'Judex',
+      label: 'Judex Lv10',
+      value: 'Judex==10',
+      values: ['Judex==10'],
+      fct: 0.5,
+      vct: 2,
+      acd: 0.5,
+      cd: 0,
+      isMatk: true,
+      element: ElementType.Holy,
+      hit: 3,
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel } = input;
+        const baseLevel = model.level;
+
+        return (300 + skillLevel * 70) * (baseLevel / 100);
+      },
+    },
   ];
   protected readonly _activeSkillList: ActiveSkillModel[] = [
+    {
+      inputType: 'dropdown',
+      label: 'Skill Version',
+      name: 'Skill Version',
+      dropdown: [
+        { label: 'GGT', value: 0, isUse: false },
+        { label: 'Lv275 KRO', value: 1, isUse: true },
+      ],
+    },
     {
       name: 'Improve Concentration',
       label: 'Improve Con',
@@ -485,6 +529,30 @@ export class SuperNovice extends CharacterBase {
         { label: 'Lv 4', value: 4, isUse: true },
         { label: 'Lv 5', value: 5, isUse: true },
       ],
+    },
+    {
+      label: 'Auto Guard',
+      name: 'Auto Guard',
+      inputType: 'dropdown',
+      dropdown: [
+        { label: '-', value: 0, isUse: false },
+        { label: 'Lv 1', value: 1, isUse: true },
+        { label: 'Lv 2', value: 2, isUse: true },
+        { label: 'Lv 3', value: 3, isUse: true },
+        { label: 'Lv 4', value: 4, isUse: true },
+        { label: 'Lv 5', value: 5, isUse: true },
+        { label: 'Lv 6', value: 6, isUse: true },
+        { label: 'Lv 7', value: 7, isUse: true },
+        { label: 'Lv 8', value: 8, isUse: true },
+        { label: 'Lv 9', value: 9, isUse: true },
+        { label: 'Lv 10', value: 10, isUse: true },
+      ],
+    },
+    {
+      name: 'Help Angel',
+      label: 'Help Angel',
+      inputType: 'dropdown',
+      dropdown: genSkillList(1)
     },
   ];
 
