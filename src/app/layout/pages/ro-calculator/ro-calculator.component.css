@@ -549,3 +549,7 @@
 .lv200 {
   color: var(--yellow-200);
 }
+
+.exp-drop-row .summary_stat_atk {
+  color: var(--green-300);
+}
