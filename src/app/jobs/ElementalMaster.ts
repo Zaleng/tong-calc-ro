@@ -479,12 +479,13 @@ export class ElementalMaster extends Sorcerer {
 
   private setSpiritBonus(totalBonus: EquipmentSummaryModel) {
     const spiritName = this.spiritName;
+    const isKro = this.activeSkillLv('Skill Version') === 1;
     const mapSkill: Record<typeof spiritName, [SKILL_NAME, number]> = {
-      Divulio: ['Cold Bolt', 100],
-      Ardor: ['Fire Bolt', 100],
-      Procella: ['Lightening Bolt', 100],
-      Terramotus: ['Earth Spike', 80],
-      Serpens: ['Kiling Cloud', 50],
+      Divulio: ['Cold Bolt', isKro ? 400 : 100],
+      Ardor: ['Fire Bolt', isKro ? 400 : 100],
+      Procella: ['Lightening Bolt', isKro ? 400 : 100],
+      Terramotus: ['Earth Spike', isKro ? 800 : 80],
+      Serpens: ['Kiling Cloud', isKro ? 1500 : 50],
     };
     const mapMyEle: Record<typeof spiritName, keyof typeof totalBonus> = {
       Divulio: 'm_my_element_water',

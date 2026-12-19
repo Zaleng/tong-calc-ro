@@ -386,15 +386,15 @@ export class HyperNovice extends SuperNovice {
 
         if (this.activeSkillLv('Skill Version') === 1) { // KRO
           if (this.isSkillActive('Rule Break'))
-            return (1700 + skillLevel * (900 + skillBonusLv * 4) + totalSpl * 3) * (baseLevel / 100) * 170 / 100;
+            return (1700 + skillLevel * (900 + skillBonusLv * 3) + totalSpl * 3) * (baseLevel / 100) * 170 / 100;
 
-          return (1700 + skillLevel * (900 + skillBonusLv * 4) + totalSpl * 3) * (baseLevel / 100);
+          return (1700 + skillLevel * (900 + skillBonusLv * 3) + totalSpl * 3) * (baseLevel / 100);
         }
 
         if (this.isSkillActive('Rule Break'))
-          return (1500 + skillLevel * (700 + skillBonusLv * 4) + totalSpl * 3) * (baseLevel / 100) * 170 / 100;
+          return (1500 + skillLevel * (700 + skillBonusLv * 3) + totalSpl * 3) * (baseLevel / 100) * 170 / 100;
 
-        return (1500 + skillLevel * (700 + skillBonusLv * 4) + totalSpl * 3) * (baseLevel / 100);
+        return (1500 + skillLevel * (700 + skillBonusLv * 3) + totalSpl * 3) * (baseLevel / 100);
       },
     },
     {

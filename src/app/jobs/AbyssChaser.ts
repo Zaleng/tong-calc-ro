@@ -253,7 +253,7 @@ export class AbyssChaser extends ShadowChaser {
         const { level: baseLevel } = model;
 
         const primary = (skillLevel * 850 + totalCon * 15) * (baseLevel / 100);
-        const second = (600 + skillLevel * 2350 + totalCon * 15) * (baseLevel / 100);
+        const second = ((this.activeSkillLv('Skill Version') === 1 ? 600 + skillLevel * 2590 : 600 + skillLevel * 2350) + totalCon * 15) * (baseLevel / 100);
 
         return floor(primary) + floor(second);
       },
@@ -262,7 +262,7 @@ export class AbyssChaser extends ShadowChaser {
       name: 'Frenzy Shot',
       label: 'Frenzy Shot Lv10',
       value: 'Frenzy Shot==10',
-      totalHit: () => (this.activeSkillLv('Skill Version') === 0 ? 2 : 1),
+      totalHit: 2,
       acd: 0.5,
       fct: 0,
       vct: 0,
