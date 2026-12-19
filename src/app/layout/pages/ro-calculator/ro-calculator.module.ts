@@ -29,6 +29,7 @@ import { BlockUIModule } from 'primeng/blockui';
 import { DataViewModule } from 'primeng/dataview';
 import { TreeSelectModule } from 'primeng/treeselect';
 
+import { TouchNoAutofocusDirective } from './touch-no-autofocus.directive';
 import { RoCalculatorComponent } from './ro-calculator.component';
 import { PrettyJsonPipe } from '../../prettier-json.pipe';
 import { RoCalculatorRoutingModule } from './ro-calculator-routing.module';
@@ -84,6 +85,7 @@ import { StatusInputComponent } from './status-input/status-input.component';
     RoCalculatorRoutingModule,
   ],
   declarations: [
+    TouchNoAutofocusDirective,
     RoCalculatorComponent,
     EquipmentComponent,
     CalcValueComponent,
