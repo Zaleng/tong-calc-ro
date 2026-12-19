@@ -360,8 +360,8 @@ export class SuperNovice extends CharacterBase {
       label: 'Skill Version',
       name: 'Skill Version',
       dropdown: [
-        { label: 'GGT', value: 0, isUse: false },
-        { label: 'Lv275 KRO', value: 1, isUse: true },
+        { label: 'Rebalance (4th) GGT', value: 0, isUse: false },
+        { label: 'Rebalance (5th)', value: 1, isUse: true },
       ],
     },
     {
