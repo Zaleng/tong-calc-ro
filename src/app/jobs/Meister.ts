@@ -184,7 +184,7 @@ export class Meister extends Mechanic {
         const { totalPow } = status;
 
         if (this.activeSkillLv('Skill Version') === 0) // GGT
-          return (350 + skillLevel * 950 + totalPow * 5) * (baseLevel / 100);
+          return (400 + skillLevel * 950 + totalPow * 5) * (baseLevel / 100);
         else // KRO
           return (450 + skillLevel * 1150 + totalPow * 5) * (baseLevel / 100);
 

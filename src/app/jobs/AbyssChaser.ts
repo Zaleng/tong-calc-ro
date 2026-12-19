@@ -260,8 +260,9 @@ export class AbyssChaser extends ShadowChaser {
     },
     {
       name: 'Frenzy Shot',
-      label: 'Frenzy Shot Lv10 (1 hit)',
+      label: 'Frenzy Shot Lv10',
       value: 'Frenzy Shot==10',
+      totalHit: () => (this.activeSkillLv('Skill Version') === 0 ? 2 : 1),
       acd: 0.5,
       fct: 0,
       vct: 0,

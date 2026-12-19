@@ -565,7 +565,7 @@ export class ArchMage extends Warlock {
         { label: 'Lv 2', value: 2, isUse: true },
         { label: 'Lv 3', value: 3, isUse: true, bonus: { "All Bloom": 300, "Violent Quake": 200, "Destructive Hurricane": 150 } },
         { label: 'Lv 4', value: 4, isUse: true },
-        { label: 'Lv 5', value: 5, isUse: true, bonus: { "Destructive Hurricane": 20 } },
+        { label: 'Lv 5', value: 5, isUse: true, bonus: { "Destructive Hurricane": -20 } },
       ],
     },
     {

@@ -231,7 +231,7 @@ export class ImperialGuard extends RoyalGuard {
 
         if (this.activeSkillLv('Skill Version') === 0) { // GGT
           if (this.isSkillActive('Holy Shield')) {
-            return (skillLevel * (450 + ssMastLv * 15) + totalSpl * 5) * (baseLevel / 100);
+            return (skillLevel * (450 + ssMastLv * 15) + totalSpl * 7) * (baseLevel / 100);
           }
 
           return (skillLevel * (320 + ssMastLv * 10) + totalSpl * 2) * (baseLevel / 100);
