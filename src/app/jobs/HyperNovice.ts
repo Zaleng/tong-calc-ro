@@ -243,9 +243,9 @@ export class HyperNovice extends SuperNovice {
           return (700 + skillLevel * (500 + skillBonusLv * 3) + totalPow * 3) * (baseLevel / 100);
         } else { // KRO
           if (this.isSkillActive('Breaking Limit'))
-            return (850 + skillLevel * (1050 + skillBonusLv * 3) + totalPow * 3) * (baseLevel / 100) * 220 / 100;
+            return (850 + skillLevel * ((this.isRebalance6() ? 1275 : 1050) + skillBonusLv * 3) + totalPow * 3) * (baseLevel / 100) * 220 / 100;
 
-          return (850 + skillLevel * (1050 + skillBonusLv * 3) + totalPow * 3) * (baseLevel / 100);
+          return (850 + skillLevel * ((this.isRebalance6() ? 1275 : 1050) + skillBonusLv * 3) + totalPow * 3) * (baseLevel / 100);
         }
       },
     },
@@ -278,7 +278,7 @@ export class HyperNovice extends SuperNovice {
           return (700 + skillLevel * (800 + skillBonusLv * 3) * sizeModifier + totalPow * 3) * (baseLevel / 100);
         } else { // KRO
           if (this.isSkillActive('Breaking Limit'))
-            return (1000 + skillLevel * (1500 + skillBonusLv * 3) * sizeModifier + totalPow * 3) * (baseLevel / 100) * 200 / 100;
+            return (1000 + skillLevel * (1500 + skillBonusLv * 3) * sizeModifier + totalPow * 3) * (baseLevel / 100) * (this.isRebalance6() ? 230 : 200) / 100;
 
           return (1000 + skillLevel * (1500 + skillBonusLv * 3) * sizeModifier + totalPow * 3) * (baseLevel / 100);
         }

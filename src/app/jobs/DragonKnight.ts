@@ -296,11 +296,13 @@ export class DragonKnight extends RuneKnight {
         const baseLevel = model.level;
 
         if (this.activeSkillLv('Skill Version') === 1) { // KRO
+          const base = this.isRebalance6() ? 420 : 350;
+          const spWeight = this.isRebalance6() ? maxSp : maxSp / 2;
           if (this.activeSkillLv('Dragonic Aura')) {
-            return (50 + skillLevel * (350 + 0.07 * (maxHp / 4 + maxSp / 2)) + totalPow * 10) * (baseLevel / 100);
+            return (50 + skillLevel * (base + 0.07 * (maxHp / 4 + spWeight)) + totalPow * 10) * (baseLevel / 100);
           }
 
-          return (50 + skillLevel * (350 + 0.05 * (maxHp / 4 + maxSp / 2)) + totalPow * 7) * (baseLevel / 100);
+          return (50 + skillLevel * (base + 0.05 * (maxHp / 4 + spWeight)) + totalPow * 7) * (baseLevel / 100);
         }
 
         if (this.activeSkillLv('Dragonic Aura')) {

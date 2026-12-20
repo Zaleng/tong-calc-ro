@@ -202,7 +202,8 @@ export class Cardinal extends ArchBishop {
       acd: 0.5,
       fct: 1.5,
       vct: 4,
-      cd: 1,
+      cd: () => (this.isRebalance6() ? 0.75 : 1),
+      totalHit: () => (this.isRebalance6() ? 2 : 1),
       isMatk: true,
       element: ElementType.Holy,
       formula: (input: AtkSkillFormulaInput): number => {
@@ -210,6 +211,9 @@ export class Cardinal extends ArchBishop {
         const { totalSpl } = status;
         const baseLevel = model.level;
         const fidusLv = this.learnLv('Fidus Animus');
+
+        // Rebalance (6th) part 1: single-target damage removed, area damage deals 2 hits
+        if (this.isRebalance6()) return (skillLevel * (950 + fidusLv * 10) + totalSpl * 10) * (baseLevel / 100);
 
         const primaryDmg = (skillLevel * (1750 + fidusLv * 50) + totalSpl * 10) * (baseLevel / 100);
         const secondaryDmg = (skillLevel * (1000 + fidusLv * 10) + totalSpl * 10) * (baseLevel / 100);
@@ -261,7 +265,7 @@ export class Cardinal extends ArchBishop {
         const baseLevel = model.level;
         const mAndBookLv = this.learnLv('Mace & Book Mastery');
 
-        return (skillLevel * (1050 + mAndBookLv * 50) + totalPow * 5) * (baseLevel / 100);
+        return (skillLevel * ((this.isRebalance6() ? 1200 : 1050) + mAndBookLv * 50) + totalPow * 5) * (baseLevel / 100);
       },
     },
   ];

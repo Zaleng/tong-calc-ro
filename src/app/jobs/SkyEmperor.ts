@@ -297,7 +297,7 @@ export class SkyEmperor extends StarEmperor {
         const baseLevel = model.level;
         const skillBonusLv = this.learnLv('Sky Mastery');
 
-        return (250 + skillLevel * (550 + skillBonusLv * 5) + totalPow * 5) * (baseLevel / 100);
+        return (250 + skillLevel * ((this.isRebalance6() ? 630 : 550) + skillBonusLv * 5) + totalPow * 5) * (baseLevel / 100);
       },
     },
     {

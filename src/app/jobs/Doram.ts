@@ -187,6 +187,7 @@ export class Doram extends CharacterBase {
       dropdown: [
         { label: 'Rebalance (4th) GGT', value: 0, isUse: false },
         { label: 'Rebalance (5th)', value: 1, isUse: true },
+        { label: 'Rebalance (6th) part 1', value: 2, isUse: true },
       ],
     },
     {

@@ -177,6 +177,8 @@ export class Inquisitor extends Sura {
       vct: 0,
       cd: 0.3,
       isMelee: true,
+      canCri: () => this.isRebalance6(),
+      criDmgPercentage: 0.5,
       formula: (input: AtkSkillFormulaInput): number => {
         const { model, skillLevel, status } = input;
         const { totalPow } = status;
@@ -195,6 +197,8 @@ export class Inquisitor extends Sura {
       cd: 0.7,
       isMelee: true,
       hit: 2,
+      canCri: () => this.isRebalance6(),
+      criDmgPercentage: 0.5,
       formula: (input: AtkSkillFormulaInput): number => {
         const { model, skillLevel, status } = input;
         const { totalPow } = status;
@@ -245,10 +249,14 @@ export class Inquisitor extends Sura {
       cd: 0.7,
       isMelee: true,
       hit: 3,
+      totalHit: () => (this.isRebalance6() ? 3 : 1),
       formula: (input: AtkSkillFormulaInput): number => {
         const { model, skillLevel, status } = input;
         const { totalPow } = status;
         const baseLevel = model.level;
+
+        // Rebalance (6th) part 1: 3 cumulative hits, 4500% per hit
+        if (this.isRebalance6()) return (skillLevel * 900 + totalPow * 7) * (baseLevel / 100);
 
         return (150 + skillLevel * 2600 + totalPow * 7) * (baseLevel / 100);
       },
@@ -260,7 +268,7 @@ export class Inquisitor extends Sura {
       acd: 0,
       fct: 0,
       vct: 0,
-      cd: 1,
+      cd: () => (this.isRebalance6() ? 0.7 : 1),
       isMelee: true,
       totalHit: 5,
       formula: (input: AtkSkillFormulaInput): number => {
@@ -268,7 +276,7 @@ export class Inquisitor extends Sura {
         const { totalPow } = status;
         const baseLevel = model.level;
 
-        return (skillLevel * 700 + totalPow * 10) * (baseLevel / 100);
+        return (skillLevel * (this.isRebalance6() ? 1200 : 700) + totalPow * 10) * (baseLevel / 100);
       },
     },
     {

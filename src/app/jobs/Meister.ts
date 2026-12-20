@@ -254,6 +254,26 @@ export class Meister extends Mechanic {
       },
     },
     {
+      name: 'Activation Attack Machine',
+      label: 'Activation Attack Machine Lv5 (Rebalance 6th)',
+      value: 'Activation Attack Machine==5',
+      acd: 0.5,
+      fct: 0.5,
+      vct: 1,
+      cd: 0.7,
+      totalHit: 4,
+      canCri: true,
+      criDmgPercentage: 0.5,
+      baseCriPercentage: 1,
+      verifyItemFn: () => (this.isRebalance6() ? '' : 'Rebalance (6th) part 1'),
+      formula: (input: AtkSkillFormulaInput): number => {
+        const { model, skillLevel } = input;
+        const baseLevel = model.level;
+
+        return skillLevel * 730 * (baseLevel / 100);
+      },
+    },
+    {
       name: 'Mighty Smash',
       label: 'Mighty Smash Lv10',
       value: 'Mighty Smash==10',

@@ -173,6 +173,8 @@ export class ShadowCross extends GuillotineCross {
       cd: 0.35,
       isMelee: true,
       verifyItemFn: ({ weapon }) => {
+        if (this.isRebalance6()) return '';
+
         const requires: WeaponTypeName[] = ['dagger'];
         if (requires.some(wType => weapon.isType(wType))) return '';
 
@@ -197,7 +199,7 @@ export class ShadowCross extends GuillotineCross {
           return (skillLevel * 350 + totalPow * 5) * (baseLevel / 100);
         }
         else { // KRO
-          if (this.isSkillActive('Cloaking Exceed'))
+          if (this.isSkillActive('Cloaking Exceed') || this.isRebalance6())
             return (skillLevel * 650 + totalPow * 7) * (baseLevel / 100);
           return (skillLevel * 550 + totalPow * 5) * (baseLevel / 100);
         }
@@ -337,21 +339,25 @@ export class ShadowCross extends GuillotineCross {
       name: 'Impact Crater',
       label: 'Impact Crater Lv5',
       value: 'Impact Crater==5',
-      acd: 0.5,
+      acd: () => (this.isRebalance6() ? 0.8 : 0.5),
       fct: 0,
       vct: 0,
       cd: 1.5,
       isMelee: true,
-      canCri: true,
+      canCri: ({ weapon }) => !this.isRebalance6() || weapon.isType('katar'),
       baseCriPercentage: 0.5,
       criDmgPercentage: 0.5,
       verifyItemFn: ({ weapon }) => {
+        if (this.isRebalance6()) return '';
+
         const requires: WeaponTypeName[] = ['katar'];
         if (requires.some(wType => weapon.isType(wType))) return '';
 
         return requires.join(', ');
       },
       totalHit: () => {
+        if (this.isRebalance6()) return 5;
+
         return this.activeSkillLv('Spin Count') || 1;
       },
       formula: (input: AtkSkillFormulaInput): number => {
