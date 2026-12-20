@@ -219,10 +219,10 @@ export class SoulAscetic extends SoulReaper {
         }
         else { // KRO
           if (this.activeSkillLv('_SoulAscetic_Blessing') === BlessingValue.Four_Directions) {
-            return (950 + skillLevel * (2950 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+            return (950 + skillLevel * ((this.isRebalance6Part2() ? 3560 : 2950) + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
           }
 
-          return (850 + skillLevel * (2250 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+          return (850 + skillLevel * ((this.isRebalance6Part2() ? 2730 : 2250) + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
         }
       },
     },
@@ -243,10 +243,10 @@ export class SoulAscetic extends SoulReaper {
         const talisMaster = this.learnLv('Talisman Mastery');
 
         if (this.activeSkillLv('_SoulAscetic_Blessing') === BlessingValue.Four_Directions) {
-          return (400 + skillLevel * (1400 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+          return (400 + skillLevel * ((this.isRebalance6Part2() ? 1720 : 1400) + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
         }
 
-        return (400 + skillLevel * (1000 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+        return (400 + skillLevel * ((this.isRebalance6Part2() ? 1240 : 1000) + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
       },
     },
     {
@@ -274,10 +274,10 @@ export class SoulAscetic extends SoulReaper {
         }
         else { // KRO
           if (this.activeSkillLv('_SoulAscetic_Blessing') === BlessingValue.Four_Directions) {
-            return (1600 + skillLevel * (1850 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+            return (1600 + skillLevel * ((this.isRebalance6Part2() ? 2780 : 1850) + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
 
           }
-          return (1400 + skillLevel * (1450 + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
+          return (1400 + skillLevel * ((this.isRebalance6Part2() ? 2200 : 1450) + talisMaster * 15) + totalSpl * 5) * (baseLevel / 100);
         }
       },
     },

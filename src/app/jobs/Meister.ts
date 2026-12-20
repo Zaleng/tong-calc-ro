@@ -336,10 +336,10 @@ export class Meister extends Mechanic {
         const { totalPow } = status;
         const baseLevel = model.level;
         if (this.isSkillActive('Research Report')) {
-          return (350 + skillLevel * 300 + totalPow * 10) * (baseLevel / 100);
+          return (350 + skillLevel * (this.isRebalance6Part2() ? 345 : 300) + totalPow * 10) * (baseLevel / 100);
         }
 
-        return (200 + skillLevel * 300 + totalPow * 7) * (baseLevel / 100);
+        return (200 + skillLevel * (this.isRebalance6Part2() ? 340 : 300) + totalPow * 7) * (baseLevel / 100);
       },
     },
   ];

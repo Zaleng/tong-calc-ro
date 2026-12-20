@@ -192,7 +192,7 @@ export class SkyEmperor extends StarEmperor {
         const baseLevel = model.level;
         const skillBonusLv = this.learnLv('Sky Mastery');
 
-        return (1600 + skillLevel * (1250 + skillBonusLv * 5) + totalPow * 5) * (baseLevel / 100);
+        return (1600 + skillLevel * ((this.isRebalance6Part2() ? 1580 : 1250) + skillBonusLv * 5) + totalPow * 5) * (baseLevel / 100);
       },
     },
     {
@@ -214,7 +214,7 @@ export class SkyEmperor extends StarEmperor {
         const baseLevel = model.level;
         const skillBonusLv = this.learnLv('Sky Mastery');
 
-        return (950 + skillLevel * (400 + skillBonusLv * 5) + totalPow * 5) * (baseLevel / 100);
+        return (950 + skillLevel * ((this.isRebalance6Part2() ? 550 : 400) + skillBonusLv * 5) + totalPow * 5) * (baseLevel / 100);
       },
     },
     {
@@ -236,10 +236,10 @@ export class SkyEmperor extends StarEmperor {
 
         if (this.activeSkillLv('Skill Version') === 1) { // KRO
           if (this.activeSkillLv('_SkyEmperor_Rising_Moon') === RisingMoon.Midnight || this.isSkillActive('Enchanting Sky')) {
-            return (1750 + skillLevel * (1750 + skillBonusLv * 5) + totalPow * 5) * (baseLevel / 100);
+            return (1750 + skillLevel * ((this.isRebalance6Part2() ? 2010 : 1750) + skillBonusLv * 5) + totalPow * 5) * (baseLevel / 100);
           }
 
-          return (800 + skillLevel * (1500 + skillBonusLv * 5) + totalPow * 5) * (baseLevel / 100);
+          return (800 + skillLevel * ((this.isRebalance6Part2() ? 1710 : 1500) + skillBonusLv * 5) + totalPow * 5) * (baseLevel / 100);
         }
 
         if (this.activeSkillLv('_SkyEmperor_Rising_Moon') === RisingMoon.Midnight || this.isSkillActive('Enchanting Sky')) {
@@ -268,10 +268,10 @@ export class SkyEmperor extends StarEmperor {
 
         if (this.activeSkillLv('Skill Version') === 1) { // KRO
           if (this.activeSkillLv('_SkyEmperor_Rising_Moon') === RisingMoon.Moonset || this.isSkillActive('Enchanting Sky')) {
-            return (600 + skillLevel * (900 + skillBonusLv * 5) + totalPow * 5) * (baseLevel / 100);
+            return (600 + skillLevel * ((this.isRebalance6Part2() ? 1120 : 900) + skillBonusLv * 5) + totalPow * 5) * (baseLevel / 100);
           }
 
-          return (600 + skillLevel * (700 + skillBonusLv * 5) + totalPow * 5) * (baseLevel / 100);
+          return (600 + skillLevel * ((this.isRebalance6Part2() ? 880 : 700) + skillBonusLv * 5) + totalPow * 5) * (baseLevel / 100);
         }
 
         if (this.activeSkillLv('_SkyEmperor_Rising_Moon') === RisingMoon.Moonset || this.isSkillActive('Enchanting Sky')) {

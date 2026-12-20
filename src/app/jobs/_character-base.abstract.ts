@@ -354,7 +354,7 @@ export abstract class CharacterBase {
     const sortedSkill = this._passiveSkillList.map((a) => {
       if (a.inputType === 'selectButton') return a;
 
-      const sortedDropdown = a.dropdown.sort(sortSkill);
+      const sortedDropdown = a.name === 'Skill Version' ? a.dropdown : a.dropdown.sort(sortSkill);
 
       return {
         ...a,
@@ -372,7 +372,7 @@ export abstract class CharacterBase {
   get activeSkills() {
     const sortedSkill = this._activeSkillList.map((a) => {
       if (a.inputType === 'selectButton') return a;
-      const sortedDropdown = a.dropdown.sort(sortSkill);
+      const sortedDropdown = a.name === 'Skill Version' ? a.dropdown : a.dropdown.sort(sortSkill);
 
       return {
         ...a,
@@ -413,13 +413,17 @@ export abstract class CharacterBase {
   protected activeSkillLv(skillName: SKILL_NAME) {
     const lv = this.bonuses.usedSkillMap.get(skillName) || 0;
     // Rebalance (6th) part 1 (value 2) = Rebalance (5th) (value 1) + extra changes, see isRebalance6()
-    if (skillName === 'Skill Version' && lv === 2) return 1;
+    if (skillName === 'Skill Version' && lv >= 2) return 1;
 
     return lv;
   }
 
   protected isRebalance6() {
-    return (this.bonuses.usedSkillMap.get('Skill Version') || 0) === 2;
+    return (this.bonuses.usedSkillMap.get('Skill Version') || 0) >= 2;
+  }
+
+  protected isRebalance6Part2() {
+    return (this.bonuses.usedSkillMap.get('Skill Version') || 0) === 3;
   }
 
   setLearnSkills(a: { activeSkillIds: number[]; passiveSkillIds: number[]; }) {

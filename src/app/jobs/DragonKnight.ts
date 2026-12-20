@@ -219,7 +219,7 @@ export class DragonKnight extends RuneKnight {
         if (this.activeSkillLv('Skill Version') === 0) // GGT
           return (200 + skillLevel * 750 + totalPow * 7) * (baseLevel / 100);
         else// KRO
-          return (350 + skillLevel * 820 + totalPow * 7) * (baseLevel / 100);
+          return (350 + skillLevel * (this.isRebalance6Part2() ? 1015 : 820) + totalPow * 7) * (baseLevel / 100);
       },
     },
     {
@@ -275,7 +275,7 @@ export class DragonKnight extends RuneKnight {
         if (this.activeSkillLv('Skill Version') === 0) // GGT
           return (350 + skillLevel * 1600 + totalPow * 10 + weight * baseWeaponLevel) * (baseLevel / 100);
         else // KRO
-          return (1000 + skillLevel * 3800 + totalPow * 10 + weight * baseWeaponLevel) * (baseLevel / 100);
+          return (1000 + skillLevel * (this.isRebalance6Part2() ? 4400 : 3800) + totalPow * 10 + weight * baseWeaponLevel) * (baseLevel / 100);
       },
     },
     {

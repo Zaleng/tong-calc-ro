@@ -284,12 +284,12 @@ export class Troubadour extends Minstrel {
 
         if (this.isSkillActive('Sound Blend')) {
           const primaryDmg = (200 + skillLevel * 2200 + status.totalCon * 3 * stageMannerLv) * (baseLevel / 100);
-          const secondaryDmg = (250 + skillLevel * 3000 + status.totalCon * 3 * stageMannerLv) * (baseLevel / 100);
+          const secondaryDmg = (250 + skillLevel * (this.isRebalance6Part2() ? 4110 : 3000) + status.totalCon * 3 * stageMannerLv) * (baseLevel / 100);
 
           return primaryDmg + secondaryDmg;
         } else {
           const primaryDmg = (200 + skillLevel * 2000 + status.totalCon * 3 * stageMannerLv) * (baseLevel / 100);
-          const secondaryDmg = (250 + skillLevel * 2800 + status.totalCon * 3 * stageMannerLv) * (baseLevel / 100);
+          const secondaryDmg = (250 + skillLevel * (this.isRebalance6Part2() ? 3910 : 2800) + status.totalCon * 3 * stageMannerLv) * (baseLevel / 100);
 
           return primaryDmg + secondaryDmg;
         }

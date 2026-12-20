@@ -186,7 +186,7 @@ export class ImperialGuard extends RoyalGuard {
         if (this.activeSkillLv('Skill Version') === 0) // GGT
           return (skillLevel * (160 + ssMastLv * 25) + totalPow * 7) * (baseLevel / 100);
         else // KRO
-          return (skillLevel * (220 + ssMastLv * 50) + totalPow * 7) * (baseLevel / 100);
+          return (skillLevel * ((this.isRebalance6Part2() ? 260 : 220) + ssMastLv * (this.isRebalance6Part2() ? 60 : 50)) + totalPow * 7) * (baseLevel / 100);
       },
     },
     {
@@ -249,7 +249,7 @@ export class ImperialGuard extends RoyalGuard {
       name: 'Radiant Spear',
       label: 'Radiant Spear Lv10',
       value: 'Radiant Spear==10',
-      acd: 1.2,
+      acd: () => (this.isRebalance6Part2() ? 1 : 1.2),
       fct: 1,
       vct: 1,
       cd: 0.7,

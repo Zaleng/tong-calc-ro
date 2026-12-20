@@ -331,7 +331,7 @@ export class Shiranui extends Oboro {
         const skillBonusLv = this.learnLv('Kunai - Distortion');
 
         if (this.activeSkillLv('Skill Version') === 1) // KRO
-          return (950 + skillLevel * (1050 + skillBonusLv * 100) + totalPow * 4) * (baseLevel / 100);
+          return (950 + skillLevel * ((this.isRebalance6Part2() ? 1360 : 1050) + skillBonusLv * 100) + totalPow * 4) * (baseLevel / 100);
 
         return (800 + skillLevel * (700 + skillBonusLv * 70) + totalPow * 4) * (baseLevel / 100);
       },
@@ -352,7 +352,7 @@ export class Shiranui extends Oboro {
         const skillBonusLv = this.learnLv('Kunai - Rotation');
 
         if (this.activeSkillLv('Skill Version') === 1) // KRO
-          return (250 + skillLevel * (420 + skillBonusLv * 10) + totalPow * 5) * (baseLevel / 100);
+          return (250 + skillLevel * ((this.isRebalance6Part2() ? 455 : 420) + skillBonusLv * 10) + totalPow * 5) * (baseLevel / 100);
 
         return (200 + skillLevel * (360 + skillBonusLv * 10) + totalPow * 5) * (baseLevel / 100);
       },

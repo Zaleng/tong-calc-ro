@@ -188,10 +188,10 @@ export class Cardinal extends ArchBishop {
           return (skillLevel * (950 + fidusLv * 5) + totalSpl * 3) * (baseLevel / 100);
         } else { // KRO
           if (monster.isRace('demon', 'undead')) {
-            return (skillLevel * (1350 + fidusLv * 5) + totalSpl * 5) * (baseLevel / 100);
+            return (skillLevel * ((this.isRebalance6Part2() ? 1600 : 1350) + fidusLv * 5) + totalSpl * 5) * (baseLevel / 100);
           }
 
-          return (skillLevel * (1300 + fidusLv * 5) + totalSpl * 3) * (baseLevel / 100);
+          return (skillLevel * ((this.isRebalance6Part2() ? 1550 : 1300) + fidusLv * 5) + totalSpl * 3) * (baseLevel / 100);
         }
       },
     },
@@ -213,7 +213,7 @@ export class Cardinal extends ArchBishop {
         const fidusLv = this.learnLv('Fidus Animus');
 
         // Rebalance (6th) part 1: single-target damage removed, area damage deals 2 hits
-        if (this.isRebalance6()) return (skillLevel * (950 + fidusLv * 10) + totalSpl * 10) * (baseLevel / 100);
+        if (this.isRebalance6()) return (skillLevel * ((this.isRebalance6Part2() ? 1200 : 950) + fidusLv * 3.5) + totalSpl * 10) * (baseLevel / 100);
 
         const primaryDmg = (skillLevel * (1750 + fidusLv * 50) + totalSpl * 10) * (baseLevel / 100);
         const secondaryDmg = (skillLevel * (1000 + fidusLv * 10) + totalSpl * 10) * (baseLevel / 100);
@@ -265,7 +265,7 @@ export class Cardinal extends ArchBishop {
         const baseLevel = model.level;
         const mAndBookLv = this.learnLv('Mace & Book Mastery');
 
-        return (skillLevel * ((this.isRebalance6() ? 1200 : 1050) + mAndBookLv * 50) + totalPow * 5) * (baseLevel / 100);
+        return (skillLevel * ((this.isRebalance6Part2() ? 1375 : this.isRebalance6() ? 1200 : 1050) + mAndBookLv * 50) + totalPow * 5) * (baseLevel / 100);
       },
     },
   ];

@@ -276,7 +276,7 @@ export class Inquisitor extends Sura {
         const { totalPow } = status;
         const baseLevel = model.level;
 
-        return (skillLevel * (this.isRebalance6() ? 1200 : 700) + totalPow * 10) * (baseLevel / 100);
+        return (skillLevel * (this.isRebalance6Part2() ? 1250 : this.isRebalance6() ? 1200 : 700) + totalPow * 10) * (baseLevel / 100);
       },
     },
     {
@@ -355,7 +355,7 @@ export class Inquisitor extends Sura {
       acd: 0.5,
       fct: 0,
       vct: 0,
-      cd: 5,
+      cd: () => (this.isRebalance6Part2() ? 3.5 : 5),
       canCri: true,
       baseCriPercentage: 1,
       criDmgPercentage: 0.5,
@@ -365,9 +365,9 @@ export class Inquisitor extends Sura {
         const baseLevel = model.level;
 
         if (monster.isRace('demihuman', 'brute')) {
-          return (skillLevel * (2450) + totalPow * 15) * (baseLevel / 100);
+          return (skillLevel * (this.isRebalance6Part2() ? 2650 : 2450) + totalPow * 15) * (baseLevel / 100);
         }
-        return (skillLevel * (2300) + totalPow * 15) * (baseLevel / 100);
+        return (skillLevel * (this.isRebalance6Part2() ? 2500 : 2300) + totalPow * 15) * (baseLevel / 100);
       },
     },
     {

@@ -190,10 +190,10 @@ export class ElementalMaster extends Sorcerer {
 
         if (this.activeSkillLv('Skill Version') === 1) { // KRO
           if (this.isSpirit('Divulio')) {
-            return (7800 + skillLevel * 2600 + totalSpl * 10) * (baseLevel / 100);
+            return (7800 + skillLevel * (this.isRebalance6Part2() ? 2760 : 2600) + totalSpl * 10) * (baseLevel / 100);
           }
 
-          return (500 + skillLevel * 2400 + totalSpl * 5) * (baseLevel / 100);
+          return (500 + skillLevel * (this.isRebalance6Part2() ? 3020 : 2400) + totalSpl * (this.isRebalance6Part2() ? 7 : 5)) * (baseLevel / 100);
         }
         else {
           if (this.isSpirit('Divulio')) {
@@ -294,10 +294,10 @@ export class ElementalMaster extends Sorcerer {
 
         if (this.activeSkillLv('Skill Version') === 1) { // KRO
           if (this.isSpirit('Terramotus')) {
-            return (7800 + skillLevel * 2600 + totalSpl * 10) * (baseLevel / 100);
+            return (7800 + skillLevel * (this.isRebalance6Part2() ? 2760 : 2600) + totalSpl * 10) * (baseLevel / 100);
           }
 
-          return (500 + skillLevel * 2400 + totalSpl * 5) * (baseLevel / 100);
+          return (500 + skillLevel * (this.isRebalance6Part2() ? 3020 : 2400) + totalSpl * (this.isRebalance6Part2() ? 7 : 5)) * (baseLevel / 100);
         }
         else {
           if (this.isSpirit('Terramotus')) {
@@ -399,7 +399,7 @@ export class ElementalMaster extends Sorcerer {
         const { level: baseLevel } = model;
 
         if (this.activeSkillLv('Skill Version') === 1) // KRO
-          return (skillLevel * 300 + totalSpl * 3) * (baseLevel / 100);
+          return (skillLevel * (this.isRebalance6Part2() ? 340 : 300) + totalSpl * 3) * (baseLevel / 100);
         else
           return (skillLevel * 250 + totalSpl * 3) * (baseLevel / 100);
       }

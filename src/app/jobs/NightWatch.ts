@@ -189,10 +189,10 @@ export class NightWatch extends Rebellion {
         const aimningCnt = this.activeSkillLv('_NightWatch_Aiming Count');
 
         if (weapon.isSubType('Gatling Gun')) {
-          return (skillLevel * (300 + aimningCnt * 100) + totalCon * 2) * (baseLevel / 100);
+          return (skillLevel * ((this.isRebalance6Part2() ? 350 : 300) + aimningCnt * 100) + totalCon * 2) * (baseLevel / 100);
         }
 
-        return (800 + skillLevel * (700 + aimningCnt * 200) + totalCon * 5) * (baseLevel / 100);
+        return (800 + skillLevel * ((this.isRebalance6Part2() ? 810 : 700) + aimningCnt * 200) + totalCon * 5) * (baseLevel / 100);
       },
     },
     {
@@ -309,10 +309,10 @@ export class NightWatch extends Rebellion {
         const aimningCnt = this.activeSkillLv('_NightWatch_Aiming Count');
 
         if (weapon.isSubType('Shotgun')) {
-          return (1500 + skillLevel * (3200 + aimningCnt * 500) + totalCon * 3) * (baseLevel / 100);
+          return (1500 + skillLevel * ((this.isRebalance6Part2() ? 3550 : 3200) + aimningCnt * 500) + totalCon * 3) * (baseLevel / 100);
         }
 
-        return (1500 + skillLevel * (3000 + aimningCnt * 500) + totalCon * 3) * (baseLevel / 100);
+        return (1500 + skillLevel * ((this.isRebalance6Part2() ? 3450 : 3000) + aimningCnt * 500) + totalCon * 3) * (baseLevel / 100);
       },
     },
     {

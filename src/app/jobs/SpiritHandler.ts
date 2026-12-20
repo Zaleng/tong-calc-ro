@@ -188,10 +188,10 @@ export class SpiritHandler extends Doram {
         }
         else { // KRO
           if (this.learnLv('Commune with Chulho') || this.isSkillActive('Temporary Communion')) {
-            return (1100 + skillLevel * (2600) + skillBonusLv * 100 + totalPow * 5) * (baseLevel / 100);
+            return (1100 + skillLevel * (this.isRebalance6Part2() ? 21300 / 7 : 2600) + skillBonusLv * 100 + totalPow * 5) * (baseLevel / 100);
           }
 
-          return (1100 + skillLevel * (2200) + skillBonusLv * 50 + totalPow * 5) * (baseLevel / 100);
+          return (1100 + skillLevel * (this.isRebalance6Part2() ? 2700 : 2200) + skillBonusLv * 50 + totalPow * 5) * (baseLevel / 100);
         }
       },
     },
@@ -289,10 +289,10 @@ export class SpiritHandler extends Doram {
 
         // KRO
         if (this.learnLv('Commune with Hyunrok') || this.isSkillActive('Temporary Communion')) {
-          return (1100 + skillLevel * 2450 + skillBonusLv * 75 + totalSpl * 5) * (baseLevel / 100);
+          return (1100 + skillLevel * (this.isRebalance6Part2() ? 2750 : 2450) + skillBonusLv * 75 + totalSpl * 5) * (baseLevel / 100);
         }
 
-        return (1100 + skillLevel * 2050 + skillBonusLv * 50 + totalSpl * 5) * (baseLevel / 100);
+        return (1100 + skillLevel * (this.isRebalance6Part2() ? 16400 / 7 : 2050) + skillBonusLv * 50 + totalSpl * 5) * (baseLevel / 100);
       },
     },
   ];

@@ -253,7 +253,7 @@ export class AbyssChaser extends ShadowChaser {
         const { level: baseLevel } = model;
 
         const primary = (skillLevel * 850 + totalCon * 15) * (baseLevel / 100);
-        const second = ((this.activeSkillLv('Skill Version') === 1 ? 600 + skillLevel * 2590 : 600 + skillLevel * 2350) + totalCon * 15) * (baseLevel / 100);
+        const second = ((this.activeSkillLv('Skill Version') === 1 ? 600 + skillLevel * (this.isRebalance6Part2() ? 2720 : 2590) : 600 + skillLevel * 2350) + totalCon * 15) * (baseLevel / 100);
 
         return floor(primary) + floor(second);
       },
@@ -285,7 +285,7 @@ export class AbyssChaser extends ShadowChaser {
           return (150 + skillLevel * 600 + totalCon * 15) * (baseLevel / 100);
 
         // KRO
-        return (250 + skillLevel * 800 + totalCon * 15) * (baseLevel / 100);
+        return (250 + skillLevel * (this.isRebalance6Part2() ? 835 : 800) + totalCon * 15) * (baseLevel / 100);
       },
     },
     {
@@ -337,7 +337,7 @@ export class AbyssChaser extends ShadowChaser {
         const magicSwordMasLv = this.learnLv('Magic Sword Mastery');
 
         if (this.activeSkillLv('Skill Version') === 1) { // KRO
-          return (skillLevel * (750 + magicSwordMasLv * 40) + totalSpl * 5) * (baseLevel / 100);
+          return (skillLevel * ((this.isRebalance6Part2() ? 900 : 750) + magicSwordMasLv * (this.isRebalance6Part2() ? 50 : 40)) + totalSpl * 5) * (baseLevel / 100);
         }
         return (skillLevel * (570 + magicSwordMasLv * 20) + totalSpl * 5) * (baseLevel / 100);
       },
@@ -360,7 +360,7 @@ export class AbyssChaser extends ShadowChaser {
         const magicSwordMasLv = this.learnLv('Magic Sword Mastery');
 
         if (this.activeSkillLv('Skill Version') === 1) { // KRO
-          return (Math.min(5, skillLevel) * (750 + magicSwordMasLv * 40) + totalSpl * 5) * 2 * (baseLevel / 100);
+          return (Math.min(5, skillLevel) * ((this.isRebalance6Part2() ? 900 : 750) + magicSwordMasLv * (this.isRebalance6Part2() ? 50 : 40)) + totalSpl * 5) * 2 * (baseLevel / 100);
         }
         return (Math.min(5, skillLevel) * (570 + magicSwordMasLv * 20) + totalSpl * 5) * 2 * (baseLevel / 100);
       },
@@ -459,7 +459,7 @@ export class AbyssChaser extends ShadowChaser {
         const { level: baseLevel } = model;
 
         if (this.activeSkillLv('Skill Version') === 1) // KRO
-          return (skillLevel * 300 + totalSpl * 3) * (baseLevel / 100);
+          return (skillLevel * (this.isRebalance6Part2() ? 340 : 300) + totalSpl * 3) * (baseLevel / 100);
         else
           return (skillLevel * 250 + totalSpl * 3) * (baseLevel / 100);
       }

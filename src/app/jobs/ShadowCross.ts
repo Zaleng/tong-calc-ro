@@ -322,10 +322,10 @@ export class ShadowCross extends GuillotineCross {
 
         if (this.activeSkillLv('Skill Version') === 1) { // KRO
           if (this.isSkillActive('Shadow Exceed')) {
-            return (skillLevel * 125 + totalPow * 7) * (baseLevel / 100);
+            return (skillLevel * (this.isRebalance6Part2() ? 160 : 125) + totalPow * 7) * (baseLevel / 100);
           }
 
-          return (skillLevel * 105 + totalPow * 5) * (baseLevel / 100);
+          return (skillLevel * (this.isRebalance6Part2() ? 130 : 105) + totalPow * 5) * (baseLevel / 100);
         }
         
         if (this.isSkillActive('Shadow Exceed')) {
@@ -365,7 +365,7 @@ export class ShadowCross extends GuillotineCross {
         const { totalPow } = status;
         const baseLevel = model.level;
 
-        return (skillLevel * 80 + totalPow * 3) * (baseLevel / 100);
+        return (skillLevel * (this.isRebalance6Part2() ? 200 : 80) + totalPow * 3) * (baseLevel / 100);
       },
     },
     {

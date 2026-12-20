@@ -180,7 +180,7 @@ export class ArchMage extends Warlock {
         const { level: baseLevel } = model;
 
         if (this.activeSkillLv('Skill Version') === 1) // KRO
-          return (skillLevel * 300 + totalSpl * 3) * (baseLevel / 100);
+          return (skillLevel * (this.isRebalance6Part2() ? 340 : 300) + totalSpl * 3) * (baseLevel / 100);
         else
           return (skillLevel * 250 + totalSpl * 3) * (baseLevel / 100);
       }
@@ -492,19 +492,19 @@ export class ArchMage extends Warlock {
 
         const blimaxBonus = this.isSkillActive('Climax') ? 600 : 0;
         if (this.activeSkillLv('Climax') === 3 || this.activeSkillLv('Climax') === -3) {
-          const directDmg = floor(((250 + (skillLevel * 1300 + totalSpl * 5)) * (baseLevel / 100)) * 150 / 100);
-          const bomDmg = floor((250 + (skillLevel * 1300 + totalSpl * 5)) * (baseLevel / 100));
+          const directDmg = floor(((250 + (skillLevel * (this.isRebalance6Part2() ? 1430 : 1300) + totalSpl * (this.isRebalance6Part2() ? 10 : 5))) * (baseLevel / 100)) * 150 / 100);
+          const bomDmg = floor((250 + (skillLevel * (this.isRebalance6Part2() ? 1430 : 1300) + totalSpl * (this.isRebalance6Part2() ? 10 : 5))) * (baseLevel / 100));
           return directDmg + bomDmg;
         } else if (this.activeSkillLv('Climax') === 4) {
-          const directDmg = floor(((250 + (skillLevel * 1300 + totalSpl * 5)) * (baseLevel / 100)) * 50 / 100);
-          const bomDmg = floor(((250 + (skillLevel * 1300 + totalSpl * 5)) * (baseLevel / 100)) * 250 / 100);
+          const directDmg = floor(((250 + (skillLevel * (this.isRebalance6Part2() ? 1430 : 1300) + totalSpl * (this.isRebalance6Part2() ? 10 : 5))) * (baseLevel / 100)) * 50 / 100);
+          const bomDmg = floor(((250 + (skillLevel * (this.isRebalance6Part2() ? 1430 : 1300) + totalSpl * (this.isRebalance6Part2() ? 10 : 5))) * (baseLevel / 100)) * 250 / 100);
           return directDmg + bomDmg;
         } else if (this.activeSkillLv('Climax') === 1) {
           return 0;
         }
         else {
-          const directDmg = floor((250 + (skillLevel * 1300 + totalSpl * 5)) * (baseLevel / 100));
-          const bomDmg = floor((250 + (skillLevel * 1300 + totalSpl * 5)) * (baseLevel / 100));
+          const directDmg = floor((250 + (skillLevel * (this.isRebalance6Part2() ? 1430 : 1300) + totalSpl * (this.isRebalance6Part2() ? 10 : 5))) * (baseLevel / 100));
+          const bomDmg = floor((250 + (skillLevel * (this.isRebalance6Part2() ? 1430 : 1300) + totalSpl * (this.isRebalance6Part2() ? 10 : 5))) * (baseLevel / 100));
           return directDmg + bomDmg;
         }
       },
@@ -526,9 +526,9 @@ export class ArchMage extends Warlock {
         //const climaxBonus = this.activeSkillLv('Climax') === 3 ? 200 : 0;
 
         if (this.activeSkillLv('Climax') === 1)
-          return ((600 + skillLevel * 2850 + totalSpl * 5) * (baseLevel / 100)) + 12500;
+          return ((600 + skillLevel * (this.isRebalance6Part2() ? 3250 : 2850) + totalSpl * (this.isRebalance6Part2() ? 10 : 5)) * (baseLevel / 100)) + 12500;
         else
-          return (600 + skillLevel * 2850 + totalSpl * 5) * (baseLevel / 100);
+          return (600 + skillLevel * (this.isRebalance6Part2() ? 3250 : 2850) + totalSpl * (this.isRebalance6Part2() ? 10 : 5)) * (baseLevel / 100);
       },
     },
     // {
