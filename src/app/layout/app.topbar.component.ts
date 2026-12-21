@@ -204,15 +204,9 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
     // },
   ];
 
-  updates: { v: string; date: string; logs: string[]; }[] = [
-    {
-      v: 'Final Version',
-      date: '24-04-2569',
-      logs: [
-        "ขออภัยทุกท่าน ผมเลิกทำตารางแล้วครับ สามารถใช้ตารางเวอร์ชั่นล่าสุดได้ที่ ",
-        "https://valkyrie2.github.io/ro-calculator/#/",
-      ],
-    },
+  // ประวัติอัปเดตจริงดึงจาก GitHub + changelog.json (ดู autoVersion) เก็บรายการล่าสุดไว้ใน localStorage เป็นตัวสำรอง
+  updates: { v: string; date: string; logs: string[]; }[] = this.loadCachedUpdates() || [
+    { v: 'CHANGELOG', date: '', logs: ['กำลังโหลดประวัติการอัปเดต...'] },
     //{
     //  v: 'Extra v57.2',
     //  date: '02-04-2569',
@@ -1523,10 +1517,20 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
   unreadVersion = this.updates.findIndex((a) => a.v === this.localVersion);
   showUnreadVersion = this.unreadVersion === -1 ? this.updates.length + 1 : this.unreadVersion;
 
-  visibleUpdate = this.lastestVersion !== this.localVersion;
+  visibleUpdate = this.lastestVersion !== this.localVersion && this.lastestVersion !== 'CHANGELOG';
+
+  private loadCachedUpdates(): { v: string; date: string; logs: string[]; }[] | null {
+    try {
+      const c = JSON.parse(localStorage.getItem('roChangelog') || 'null');
+
+      return Array.isArray(c) && c.length ? c : null;
+    } catch {
+      return null;
+    }
+  }
 
   // changelog from GitHub push history + changelog.json
-  private readonly autoVersion = Promise.all([fetch('https://api.github.com/repos/Zaleng/tong-calc-ro-host/commits?path=docs&per_page=30').then(r=>r.ok?r.json():[]).catch((): any[]=>[]),fetch('changelog.json?t='+Date.now()).then(r=>r.ok?r.json():[]).catch((): any[]=>[])]).then(([l,cl]: any[])=>{const d: Record<string, string[]> = {};const day=(x: string)=>new Date(x).toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'});for(const c of (Array.isArray(l)?l:[]) as any[]){const k=day(c.commit.author.date);const m=c.commit.message.split('\n')[0];const a=d[k]||(d[k]=[]);if(!/^(Add files via upload|Merge )/.test(m)&&!a.includes(m))a.push(m)}const nm=(a: string[],n: string)=>a.length?n+' '+a.length+': '+a.slice(0,10).join(', ')+(a.length>10?' และอีก '+(a.length-10):''):'';for(const e of (Array.isArray(cl)?cl:[]) as any[]){const a=d[e.date]||(d[e.date]=[]);for(const[g,t]of[['items','ไอเทม'],['monsters','มอนสเตอร์']]){const x=e[g];if(!x)continue;for(const[f,w]of[['added','เพิ่ม'],['changed','แก้ไข'],['removed','ลบ']]){const s=nm(x[f]||[],w+t);if(s)a.push(s)}}}const u=Object.keys(d).sort().reverse().slice(0,10).map(k=>{const[y,mo,da]=k.split('-');return{v:'v'+y+'.'+mo+'.'+da,date:da+'-'+mo+'-'+(+y+543),logs:d[k].length?d[k]:['อัปเดตข้อมูล']}});if(!u.length)return;this.updates=u;this.lastestVersion=this.updates[0].v;const i=this.updates.findIndex((x: any)=>x.v===this.localVersion);this.unreadVersion=i;this.showUnreadVersion=i===-1?this.updates.length+1:i;this.visibleUpdate=this.lastestVersion!==this.localVersion}).catch(()=>{});
+  private readonly autoVersion = Promise.all([fetch('https://api.github.com/repos/Zaleng/tong-calc-ro-host/commits?path=docs&per_page=30').then(r=>r.ok?r.json():[]).catch((): any[]=>[]),fetch('changelog.json?t='+Date.now()).then(r=>r.ok?r.json():[]).catch((): any[]=>[])]).then(([l,cl]: any[])=>{const d: Record<string, string[]> = {};const day=(x: string)=>new Date(x).toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'});for(const c of (Array.isArray(l)?l:[]) as any[]){const k=day(c.commit.author.date);const m=c.commit.message.split('\n')[0];const a=d[k]||(d[k]=[]);if(!/^(Add files via upload|Merge )/.test(m)&&!a.includes(m))a.push(m)}const nm=(a: string[],n: string)=>a.length?n+' '+a.length+': '+a.slice(0,10).join(', ')+(a.length>10?' และอีก '+(a.length-10):''):'';for(const e of (Array.isArray(cl)?cl:[]) as any[]){const a=d[e.date]||(d[e.date]=[]);for(const[g,t]of[['items','ไอเทม'],['monsters','มอนสเตอร์']]){const x=e[g];if(!x)continue;for(const[f,w]of[['added','เพิ่ม'],['changed','แก้ไข'],['removed','ลบ']]){const s=nm(x[f]||[],w+t);if(s)a.push(s)}}}const u=Object.keys(d).sort().reverse().slice(0,10).map(k=>{const[y,mo,da]=k.split('-');return{v:'v'+y+'.'+mo+'.'+da,date:da+'-'+mo+'-'+(+y+543),logs:d[k].length?d[k]:['อัปเดตข้อมูล']}});if(!u.length){if(this.updates.length===1&&this.updates[0].v==='CHANGELOG')this.updates[0].logs=['โหลดประวัติการอัปเดตไม่ได้ ลองรีเฟรชภายหลัง'];return}try{localStorage.setItem('roChangelog',JSON.stringify(u))}catch(e){}this.updates=u;this.lastestVersion=this.updates[0].v;const i=this.updates.findIndex((x: any)=>x.v===this.localVersion);this.unreadVersion=i;this.showUnreadVersion=i===-1?this.updates.length+1:i;this.visibleUpdate=this.lastestVersion!==this.localVersion}).catch(()=>{});
 
   username: string;
 
