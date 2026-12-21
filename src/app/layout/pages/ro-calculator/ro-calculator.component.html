@@ -1964,7 +1964,7 @@
             <p-table
               styleClass="p-datatable-striped"
               filterValue="label"
-              [columns]="selectedColumns"
+              [columns]="getBattleColumns()"
               [value]="calcDamages"
               [loading]="isCalculating"
               [tableStyle]="{ 'min-width': '40rem' }"

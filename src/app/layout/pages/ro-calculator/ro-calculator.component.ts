@@ -887,6 +887,27 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
     this.calculateToSelectedMonsters();
   }
 
+  private columnCache: { cols: any[]; rows: any[]; result: any[] };
+
+  // ถ้าทุกมอน SkillMin เท่ากับ SkillMax ให้เหลือคอลัมน์เดียว
+  getBattleColumns() {
+    const cols = this.selectedColumns;
+    const rows = this.calcDamages;
+    if (this.columnCache?.cols === cols && this.columnCache?.rows === rows) return this.columnCache.result;
+
+    const same = (r: any) => !r || r.skillMinDamage === r.skillMaxDamage;
+    const merge =
+      rows?.length > 0 &&
+      rows.every((r) => same(r) && same(r.compare)) &&
+      cols.some((c) => c.field === 'skillMinDamage') &&
+      cols.some((c) => c.field === 'skillMaxDamage');
+    const result = merge
+      ? cols.filter((c) => c.field !== 'skillMaxDamage').map((c) => (c.field === 'skillMinDamage' ? { ...c, header: 'SkillDmg' } : c))
+      : cols;
+    this.columnCache = { cols, rows, result };
+    return result;
+  }
+
   getCompareCell(row: any, field: string) {
     const a = row[field];
     const b = row.compare?.[field];
