@@ -1616,6 +1616,7 @@
   <div class="p-fluid col-5">
     <p-accordion [multiple]="true" [activeIndex]="[2, 7]">
       <p-accordionTab header="Consumables" class="consumable">
+        <button type="button" class="p-button p-component p-button-outlined p-button-danger p-button-sm m-2 justify-content-center" (click)="clearConsumables()">ยกเลิกยาทั้งหมด</button>
         <div class="grid grid-nogutter">
           <!-- Consumable -->
           <div class="col-4">

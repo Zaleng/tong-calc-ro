@@ -2462,6 +2462,14 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
     this.updateItemEvent.next(1);
   }
 
+  clearConsumables() {
+    this.model.consumables = [];
+    this.model.consumables2 = [];
+    this.model.aspdPotion = undefined;
+    this.model.aspdPotions = [];
+    this.onConsumableChange();
+  }
+
   onConsumableChange() {
     this.updateItemEvent.next(1);
   }
