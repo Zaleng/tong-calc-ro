@@ -2019,8 +2019,8 @@
               <ng-template pTemplate="body" let-item let-columns="columns">
                 <tr>
                   <td class="{{ 'property_' + item.elementName }}">{{ item.label }}</td>
-                  <td *ngFor="let col of columns" class="battle_row_{{ col.field }}">
-                    {{ item[col.field] > 0 ? (item[col.field] | number) : item[col.field] }}
+                  <td *ngFor="let col of columns" class="battle_row_{{ col.field }} {{ getCompareCell(item, col.field).css }}">
+                    {{ item[col.field] > 0 ? (item[col.field] | number) : item[col.field] }}{{ getCompareCell(item, col.field).text }}
                   </td>
                 </tr>
               </ng-template>

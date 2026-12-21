@@ -530,6 +530,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
           this.resetModel2();
           this.chanceList2 = [];
           this.selectedChances2 = [];
+          this.applyMonsterCompare();
         }
         this.onSelectItemDescription(this.isEnableCompare && Boolean(this.selectedCompareItemDesc));
 
@@ -886,6 +887,33 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
     this.calculateToSelectedMonsters();
   }
 
+  getCompareCell(row: any, field: string) {
+    const a = row[field];
+    const b = row.compare?.[field];
+    if (field === 'health' || typeof a !== 'number' || typeof b !== 'number' || a === b) return { text: '', css: '' };
+    const percent = a && field !== 'skillHitKill' ? `\u00a0(${b > a ? '+' : ''}${(((b - a) / a) * 100).toFixed(1)}%)` : '';
+    const better = field === 'skillHitKill' ? b < a : b > a;
+    return { text: `\n\u2192\u00a0${b.toLocaleString('en-US')}${percent}`, css: better ? 'cmp_up' : 'cmp_down' };
+  }
+
+  private applyMonsterCompare() {
+    if (!this.calcDamages?.length) return;
+    if (!(this.compareItemNames?.length > 0)) {
+      this.calcDamages = this.calcDamages.map(({ compare, ...row }) => row);
+      return;
+    }
+    const isUseHpL = this.model.consumables.includes(12424);
+    this.calculator2.setSelectedChances(this.selectedChances2);
+    this.calcDamages = this.calcDamages.map((row) => ({
+      ...row,
+      compare: this.calculator2
+        .setMonster(this.monsterDataMap[row.id])
+        .prepareAllItemBonus()
+        .calcDmgWithExtraBonus({ skillValue: this.model.selectedAtkSkill, isUseHpL }),
+    }));
+    this.calculator2.setMonster(this.monsterDataMap[this.selectedMonster]).prepareAllItemBonus().calcAllAtk();
+  }
+
   private calcCompare() {
     if (this.compareItemNames?.length > 0) {
       const m2 = JSON.parse(JSON.stringify(this.model2));
@@ -899,6 +927,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
           return this.selectedChances2.includes(name);
         })
         .map(({ name }) => name);
+      this.applyMonsterCompare();
     }
   }
 
@@ -1102,6 +1131,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
 
     // reset to main selected monster
     this.calculator.setMonster(this.monsterDataMap[this.selectedMonster]).prepareAllItemBonus().calcAllAtk();
+    this.applyMonsterCompare();
   }
 
   private resetModel() {
