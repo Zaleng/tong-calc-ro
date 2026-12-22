@@ -114,6 +114,7 @@
     [resizable]="false"
     [modal]="true"
     [(visible)]="visibleUpdate"
+    appendTo="body"
     [dismissableMask]="true"
     (onHide)="onHideUpdateDialog()"
     [style]="{ height: '70vh' }"
@@ -148,7 +149,7 @@
     </div>
   </p-dialog>
 
-  <p-dialog header="References" [draggable]="false" [resizable]="false" [modal]="true" [(visible)]="visibleReference" [style]="{ width: '50vw', height: '70vh' }">
+  <p-dialog header="References" [draggable]="false" [resizable]="false" [modal]="true" [(visible)]="visibleReference" appendTo="body" [style]="{ width: '50vw', height: '70vh' }">
     <ul>
       <li *ngFor="let reference of references">
         <span class="">[ by {{ reference.writer }} ]</span>
