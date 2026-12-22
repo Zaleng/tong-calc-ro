@@ -60,3 +60,5 @@ $gutter: 1rem; //for primeflex grid system
   color: white !important;
 }
 td.cmp_up,td.cmp_down{white-space:pre-line}td.cmp_up{color:#81c784}td.cmp_down{color:#f48a82}td.cmp_up::first-line,td.cmp_down::first-line{color:var(--text-color)}
+
+@media (max-width:1499px){[style*="min-width: 1500px"]{min-width:0!important}[style*="min-width: 1500px"]>.p-fluid.col-7,[style*="min-width: 1500px"]>.p-fluid.col-5{flex:0 0 100%;width:100%;max-width:100%}.p-dropdown.p-dropdown-clearable .p-dropdown-label{padding-right:2.5rem}}
