@@ -80,8 +80,10 @@ export class EquipmentInDetailComponent implements OnInit {
             : [this.model[`${itemType}Card`]];
 
         const enchantIds = [this.model[`${itemType}Enchant1`], this.model[`${itemType}Enchant2`], this.model[`${itemType}Enchant3`]];
-        const optionTxts = (ItemOptionMap.get(itemType) || []).map((a) => {
-          return ExtraOptionMap.get(optTxts[a]);
+        const optionTxts = (ItemOptionMap.get(itemType) || []).flatMap((a) => {
+          return String(optTxts[a] ?? '')
+            .split('|')
+            .map((v) => ExtraOptionMap.get(v));
         });
 
         return {
@@ -115,8 +117,10 @@ export class EquipmentInDetailComponent implements OnInit {
       }
 
       const refine = this.model[`${itemType}Refine`];
-      const optionTxts = (ItemOptionMap.get(itemType) || []).map((a) => {
-        return ExtraOptionMap.get(optTxts[a]);
+      const optionTxts = (ItemOptionMap.get(itemType) || []).flatMap((a) => {
+        return String(optTxts[a] ?? '')
+          .split('|')
+          .map((v) => ExtraOptionMap.get(v));
       });
 
       return {
