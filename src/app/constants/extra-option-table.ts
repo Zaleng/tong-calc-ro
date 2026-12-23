@@ -142,4 +142,12 @@ export const ExtraOptionTable = {
   //Spade_Ace_Melee: 2,
   Temporal_Armor_TW_LT: 3,
 
+  // Nebula armors
+  Star_Armor_Of_Pow: 3,
+  Star_Armor_Of_Sta: 3,
+  Star_Suit_Of_Con: 3,
+  Star_Suit_Of_Crt: 3,
+  Star_Robe_Of_Spl: 3,
+  Star_Robe_Of_Wis: 3,
+
 } as const;
