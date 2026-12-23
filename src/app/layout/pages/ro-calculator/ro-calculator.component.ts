@@ -258,6 +258,10 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
     if (this.isAquila) {
       return 21531;
     }
+    // [Event] Betelgeuse Power Up uses the Betelgeuse picture
+    if (this.selectedMonster === 221533) {
+      return 20994;
+    }
     return this.selectedMonster;
   }
 
