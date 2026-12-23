@@ -2390,6 +2390,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
 
   private getOptionScripts(rawOptionTxts: string[]) {
     return (rawOptionTxts || [])
+      .flatMap((a) => (typeof a === 'string' ? a.split('|') : [a]))
       .map((a) => {
         if (typeof a !== 'string' || a === '') return '';
 
