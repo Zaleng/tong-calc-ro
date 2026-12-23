@@ -584,7 +584,8 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
 
     for (const [id, mon] of Object.entries(this.monsterDataMap)) {
       const name = (mon?.name || '').toString();
-      if (name.includes('Betelgeuse')) {
+      // [Event] monsters keep their own damage taken (e.g. Golden Aura)
+      if (name.includes('Betelgeuse') && !name.includes('[Event]')) {
         if (!mon.stats) mon.stats = { ...mon.stats } as any;
         // set dmgtaken as percent value (100 means 100%)
         mon.stats.dmgtaken = defMap[Math.max(0, Math.min(5, star))];
