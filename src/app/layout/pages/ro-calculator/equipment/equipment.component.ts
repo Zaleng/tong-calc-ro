@@ -75,8 +75,23 @@ export class EquipmentComponent implements OnChanges, OnInit {
   @Input() option2Value = undefined;
   @Output() option2ValueChange = new EventEmitter<string>();
 
-  @Input() option3Value = undefined;
+  /**
+   * Option 3 and Option 4 share the same stored slot as "opt3|opt4" (plain "opt3" when there is no Option 4)
+   */
+  private option3Raw: string | undefined;
+  @Input()
+  get option3Value() {
+    return this.option3Raw;
+  }
+  set option3Value(value: string | undefined) {
+    this.option3Raw = value;
+    const parts = typeof value === 'string' && value.includes('|') ? value.split('|') : [value];
+    this.option3Display = parts[0] || undefined;
+    this.option4Value = parts[1] || undefined;
+  }
   @Output() option3ValueChange = new EventEmitter<string>();
+  option3Display: string | undefined = undefined;
+  option4Value: string | undefined = undefined;
 
   totalCardSlots = 0;
   enchant1List: DropdownModel[] = [];
@@ -236,7 +251,7 @@ export class EquipmentComponent implements OnChanges, OnInit {
       }
 
       if (this.isWeapon) {
-        this.totalExtraOption = 3;
+        this.totalExtraOption = 4;
       } else if (OptionableItemTypeSet.has(this.itemType as any)) {
         const itemAegisName = item?.aegisName;
         this.totalExtraOption = ExtraOptionTable[itemAegisName] || 0;
@@ -278,9 +293,16 @@ export class EquipmentComponent implements OnChanges, OnInit {
   }
 
   onOptionChange(optionType: string, optionValue: any) {
-    const e = this[`${optionType}Change`];
+    const eventName = optionType === 'option3Value' || optionType === 'option4Value' ? 'option3ValueChange' : `${optionType}Change`;
+    const e = this[eventName];
     if (e instanceof EventEmitter) {
-      e.emit(optionValue?.value);
+      let value = optionValue?.value;
+      if (eventName === 'option3ValueChange') {
+        const opt3 = optionType === 'option3Value' ? value : this.option3Display;
+        const opt4 = optionType === 'option4Value' ? value : this.option4Value;
+        value = opt4 ? `${opt3 || ''}|${opt4}` : opt3;
+      }
+      e.emit(value);
     }
 
     this.optionChange.emit(optionValue);
