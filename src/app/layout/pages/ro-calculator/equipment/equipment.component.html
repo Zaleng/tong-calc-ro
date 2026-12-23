@@ -29,7 +29,7 @@
             </div>
           </ng-template>
         </p-dropdown>
-        <label *ngIf="overlayLabel" for="baseItem" class="item_float_label" style="position: absolute; top: -1.5rem">{{ overlayLabel }}</label>
+        <label *ngIf="overlayLabel || placeholder" for="baseItem" class="item_float_label" style="position: absolute; top: -1.5rem">{{ overlayLabel || placeholder }}</label>
       </div>
       <div class="col-6" [hidden]="!gradeList.length || !itemId">
         <p-dropdown
