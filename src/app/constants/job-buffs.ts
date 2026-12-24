@@ -4,7 +4,7 @@ import { BragisPoemFn, DarkClawFn, ShieldSpellFn, SwingDanceFn } from './share-a
 export const JobBuffs: ActiveSkillModel[] = [
   {
     name: 'VIP',
-    label: 'VIP Stat+7 Trait+3',
+    label: 'VIP Bonus: All Stat +7, All Trait +3',
     inputType: 'selectButton',
     dropdown: [
       { label: 'Yes', isUse: true, value: 5, bonus: { allStatus: 7, allTrait: 3 } },
@@ -13,7 +13,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: 'Cantocandidus',
-    label: 'Agi Up',
+    label: 'Cantocandidus (Arch Bishop)',
     inputType: 'dropdown',
     dropdown: [
       { label: '-', value: 0, isUse: false },
@@ -30,7 +30,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: 'Clementia',
-    label: 'Blessing',
+    label: 'Clementia (Arch Bishop)',
     inputType: 'dropdown',
     dropdown: [
       { label: '-', value: 0, isUse: false },
@@ -46,7 +46,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: 'Impositio Manus',
-    label: 'Impositio 5',
+    label: 'Impositio Manus Lv5 (Priest)',
     inputType: 'selectButton',
     dropdown: [
       { label: 'Yes', isUse: true, value: 5, bonus: { atk: 25, matk: 25 } },
@@ -55,7 +55,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: 'Expiatio',
-    label: 'Expiatio 5',
+    label: 'Expiatio Lv5 (Arch Bishop)',
     inputType: 'selectButton',
     dropdown: [
       { label: 'Yes', isUse: true, value: 5, bonus: { p_pene_race_all: 25, m_pene_race_all: 25 } },
@@ -64,7 +64,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: "Odin's Power",
-    label: "Odin's Power",
+    label: "Odin's Power (Special)",
     inputType: 'dropdown',
     dropdown: [
       { label: '-', isUse: false, value: 0 },
@@ -74,7 +74,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: 'Competentia',
-    label: '[บิC4] Competentia',
+    label: 'Competentia Lv5 (Cardinal)',
     inputType: 'selectButton',
     dropdown: [
       { label: 'Yes', isUse: true, value: 5, bonus: { pAtk: 50, sMatk: 50 } },
@@ -83,7 +83,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: '_Religio_Benedictum',
-    label: '[บิC4] All Trait +10',
+    label: 'Religio + Benedictum Lv5 (Cardinal)',
     inputType: 'selectButton',
     dropdown: [
       { label: 'Yes', isUse: true, value: 5, bonus: { spl: 10, wis: 10, sta: 10, pow: 10, crt: 10, con: 10 } },
@@ -92,7 +92,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: '_Argutus Vita_Telum',
-    label: '[บิC4] เจาะ Res/MRes',
+    label: 'Argutus Vita + Argutus Telum (Cardinal)',
     inputType: 'dropdown',
     dropdown: [
       { label: 'Lv5 (25%)', isUse: true, value: 5, bonus: { pene_res: 25, pene_mres: 25 } },
@@ -138,7 +138,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   // },
   {
     name: 'Presens Acies',
-    label: 'Presens Acies 5',
+    label: 'Presens Acies Lv5 (Cardinal)',
     inputType: 'selectButton',
     dropdown: [
       { label: 'Yes', isUse: true, value: 5, bonus: { cRate: 10 } },
@@ -147,7 +147,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: 'Crazy Uproar',
-    label: 'Crazy Uproar',
+    label: 'Crazy Uproar (Merchant)',
     inputType: 'selectButton',
     isMasteryAtk: true,
     dropdown: [
@@ -157,7 +157,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: 'Adrenaline Rush',
-    label: 'Adrenaline 5',
+    label: 'Adrenaline Rush Lv5 (Blacksmith)',
     inputType: 'selectButton',
     dropdown: [
       { label: 'Yes', value: 5, skillLv: 5, isUse: true, bonus: { hit: 20, skillAspd: 5 } },
@@ -166,7 +166,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: 'Power Thrust',
-    label: 'Power Thrust 5',
+    label: 'Power Thrust Lv5 (Blacksmith)',
     inputType: 'selectButton',
     dropdown: [
       { label: 'Yes', value: 5, skillLv: 5, isUse: true, bonus: { flatDmg: 15 } },
@@ -174,7 +174,7 @@ export const JobBuffs: ActiveSkillModel[] = [
     ],
   },
   {
-    label: 'Weapon Perfect 5',
+    label: 'Weapon Perfection Lv5 (Blacksmith)',
     inputType: 'selectButton',
     name: 'Weapon Perfection',
     dropdown: [
@@ -183,7 +183,7 @@ export const JobBuffs: ActiveSkillModel[] = [
     ],
   },
   {
-    label: 'Magnum Break',
+    label: 'Magnum Break (Swordsman)',
     name: 'Magnum Break',
     inputType: 'dropdown',
     dropdown: [
@@ -195,7 +195,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   ShieldSpellFn(),
   {
     name: 'Soul',
-    label: 'Soul 5',
+    label: 'Shadow / Fairy / Falcon Soul (Soul Reaper)',
     inputType: 'dropdown',
     dropdown: [
       { label: '-', isUse: false, value: 0 },
@@ -206,7 +206,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: '_Talisman_pAtk_sMatk',
-    label: 'Talisman Buff 5',
+    label: 'Talisman of Warrior + Magician Lv5 (Soul Ascetic)',
     inputType: 'selectButton',
     dropdown: [
       { label: 'Yes', isUse: true, value: 5, bonus: { sMatk: 10, pAtk: 10 } },
@@ -215,7 +215,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: 'Talisman of Five Elements',
-    label: 'Talisman Five Ele 5',
+    label: 'Talisman of Five Elements Lv5 (Soul Ascetic)',
     inputType: 'selectButton',
     dropdown: [
       { label: 'Yes', isUse: true, value: 5, bonus: { m_element_water: 20, m_element_fire: 20, m_element_wind: 20, m_element_earth: 20, m_element_neutral: 20, p_element_water: 20, p_element_fire: 20, p_element_wind: 20, p_element_earth: 20, p_element_neutral: 20 } },
@@ -224,7 +224,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: 'Soul of Heaven and Earth',
-    label: 'Soul of Heaven 10',
+    label: 'Soul of Heaven and Earth Lv10 (Soul Ascetic)',
     inputType: 'selectButton',
     dropdown: [
       { label: 'Yes', isUse: true, value: 5, bonus: { melee: 25, range: 25, m_my_element_all: 25 } },
@@ -233,7 +233,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: 'Mystical Amplification',
-    label: 'Mystical Amp',
+    label: 'Mystical Amplification (High Wizard)',
     inputType: 'dropdown',
     dropdown: [
       { label: '-', isUse: false, value: 0 },
@@ -243,7 +243,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: 'Spell Enchanting',
-    label: 'Spell Enchanting 5',
+    label: 'Spell Enchanting Lv5 (Elemental Master)',
     inputType: 'selectButton',
     dropdown: [
       { label: 'Yes', isUse: true, value: 5, bonus: { sMatk: 5 * 4 } },
@@ -252,7 +252,7 @@ export const JobBuffs: ActiveSkillModel[] = [
   },
   {
     name: 'Striking',
-    label: 'Striking 5',
+    label: 'Striking Lv5 (Sorcerer)',
     inputType: 'selectButton',
     isEquipAtk: true,
     dropdown: [

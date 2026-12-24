@@ -71,3 +71,5 @@ td.cmp_up,td.cmp_down{white-space:pre-line}td.cmp_up{color:#81c784}td.cmp_down{c
 app-ro-calculator app-equipment{display:block;margin-top:1.3rem}app-ro-calculator .item_float_label{top:-1.2rem!important;font-size:.75rem;line-height:1.15;padding:0 5px;border-radius:3px;pointer-events:none}app-equipment .grid:has(>.col-3:nth-child(4)[hidden])>.col-3:not([hidden]){flex:0 0 33.3333%;width:33.3333%}
 
 .img_monster{background-color:transparent!important}
+
+.p-inputgroup-addon.text_group_ellips{white-space:normal!important;text-overflow:clip;line-height:1.2;text-align:center;justify-content:center;padding-top:.3rem;padding-bottom:.3rem;word-break:break-word}
