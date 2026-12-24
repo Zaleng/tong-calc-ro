@@ -30,6 +30,7 @@
               "src/favicon.ico",
               "src/color-theme.js",
               "src/monster-image.js",
+              "src/buff-tooltip.js",
               "src/assets"
             ],
             "styles": [
