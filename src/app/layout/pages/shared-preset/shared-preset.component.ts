@@ -450,7 +450,8 @@ export class SharedPresetComponent implements OnInit, OnDestroy {
     const buffEquips = {};
     const buffMasterys = {};
     this.skillBuffs.forEach((skillBuff, i) => {
-      const buffVal = (model.skillBuffs || [])[i];
+      // Use the saved name map first because the buff list order can change
+      const buffVal = model.skillBuffMap && skillBuff.name in model.skillBuffMap ? model.skillBuffMap[skillBuff.name] : (model.skillBuffs || [])[i];
       const buff = skillBuff.dropdown.find((a) => a.value === buffVal);
       if (buff?.isUse && !activeSkillNames.has(skillBuff.name)) {
         if (skillBuff.isMasteryAtk) {

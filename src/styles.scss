@@ -73,3 +73,5 @@ app-ro-calculator app-equipment{display:block;margin-top:1.3rem}app-ro-calculato
 .img_monster{background-color:transparent!important}
 
 .p-inputgroup-addon.text_group_ellips{white-space:normal!important;text-overflow:clip;line-height:1.2;text-align:center;justify-content:center;padding-top:.3rem;padding-bottom:.3rem;word-break:break-word}
+
+.p-inputgroup:has(>p-selectbutton .p-selectbutton:empty)>p-selectbutton{display:none}.p-inputgroup:has(>p-selectbutton .p-selectbutton:empty)>.p-inputgroup-addon{flex:1 1 auto;justify-content:flex-start;text-align:left;font-weight:700;background:var(--primary-color)!important;color:var(--primary-color-text,#1f2d40)!important;border-color:var(--primary-color)!important}

@@ -1,7 +1,8 @@
 import { ActiveSkillModel } from '../jobs/_character-base.abstract';
+import { arrangeJobBuffs } from '../utils/arrange-job-buffs';
 import { BragisPoemFn, DarkClawFn, ShieldSpellFn, SwingDanceFn } from './share-active-skills';
 
-export const JobBuffs: ActiveSkillModel[] = [
+export const JobBuffs: ActiveSkillModel[] = arrangeJobBuffs([
   {
     name: 'VIP',
     label: 'VIP Bonus: All Stat +7, All Trait +3',
@@ -500,4 +501,4 @@ export const JobBuffs: ActiveSkillModel[] = [
   //     { label: 'Lv 5', value: 5, isUse: true },
   //   ],
   // },
-];
+]);
