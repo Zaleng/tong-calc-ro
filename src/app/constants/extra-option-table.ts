@@ -149,5 +149,11 @@ export const ExtraOptionTable = {
   Star_Suit_Of_Crt: 3,
   Star_Robe_Of_Spl: 3,
   Star_Robe_Of_Wis: 3,
+  BP11_Antares_Armor: 3,
+  BP11_Sirius_Armor: 3,
+  BP11_Vega_Armor: 3,
+  BP11_Regulus_Armor: 3,
+  Corrupt_P_R_Cloth: 3,
+  Corrupt_P_R_Cloth2: 3,
 
 } as const;
