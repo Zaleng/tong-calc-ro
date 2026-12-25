@@ -14,9 +14,9 @@ const BuffGroups: { title: string; names: string[] }[] = [
   { title: 'Rogue / Assassin line', names: ['Raid', 'Venom Impression', 'Dark Claw'] },
   { title: 'High Wizard / Warlock / Arch Mage', names: ['Mystical Amplification', 'Comet Amp', 'All Bloom lv4'] },
   { title: 'Sage / Sorcerer / Elemental Master', names: ['_Land_Sage', 'Striking', '_Insignia', 'Spell Enchanting'] },
-  { title: 'Bard / Dancer line', names: ["Bragi's Poem", 'Swing Dance', 'Moonlight Serenade', '_Trouvere_Troubadour_pAtk_sMatk'] },
-  { title: 'Summoner / Soul Reaper', names: ['Bunch of Shrimp', 'Soul'] },
-  { title: 'Soul Ascetic', names: ['_Talisman_pAtk_sMatk', 'Talisman of Five Elements', 'Soul of Heaven and Earth'] },
+  { title: 'Bard / Dancer line', names: ['Party Rush To Windmill', 'Party Rush To Windmill Lesson', 'Bragi\'s Poem', 'Swing Dance', 'Moonlight Serenade', 'Party Dance With Wug', 'Party Unlimited Humming Voice', 'Party Prontera March', 'Party Serenade of Jawaii'] },
+  { title: 'Summoner', names: ['Bunch of Shrimp'] },
+  { title: 'Soul Ascetic', names: ['Soul', '_Talisman_pAtk_sMatk', 'Talisman of Five Elements', 'Soul of Heaven and Earth'] },
 ];
 
 const OtherGroupTitle = 'Other / Event';
@@ -26,22 +26,27 @@ const BuffLabels: Record<string, string> = {
   "Bragi's Poem": "Poem of Bragi Lv10 (Minstrel / Wanderer)",
   "Swing Dance": "Swing Dance Lv5 (Wanderer)",
   "Moonlight Serenade": "Moonlight Serenade (Wanderer)",
-  _Trouvere_Troubadour_pAtk_sMatk: "Stage Etiquette (Troubadour / Trouvère)",
   "Bunch of Shrimp": "Bunch of Shrimp (Summoner)",
   "Comet Amp": "Comet Amp (Warlock)",
-  Raid: "Raid (Rogue)",
+  "Raid": "Raid (Rogue)",
   "Dark Claw": "Dark Claw Lv5 (Guillotine Cross / Shadow Chaser)",
   "Debuff_Spore Explosion": "Spore Explosion (Genetic)",
-  _Meister_Quake: "Quake Lv10 (Meister)",
+  "_Meister_Quake": "Quake Lv10 (Meister)",
   "Oleum Sanctum": "Oleum Sanctum Lv5 (Inquisitor)",
   "All Bloom lv4": "All Bloom Lv4 (Arch Mage)",
-  Oratio: "Oratio (Arch Bishop)",
+  "Oratio": "Oratio (Arch Bishop)",
+  "_Land_Sage": "Volcano / Deluge / Violent Gale (Sage)",
+  "_Insignia": "Fire / Water / Wind / Earth Insignia (Sorcerer)",
+  "Venom Impression": "Venom Impression (Guillotine Cross)",
   "Ep21 Race": "Lunapoma's Blessing: Race (Ep21)",
   "Ep21 ATK MATK": "Lunapoma's Blessing: ATK/MATK (Ep21)",
   "Ep21 Speed": "Lunapoma's Blessing: Speed (Ep21)",
-  _Land_Sage: "Volcano / Deluge / Violent Gale (Sage)",
-  _Insignia: "Fire / Water / Wind / Earth Insignia (Sorcerer)",
-  "Venom Impression": "Venom Impression (Guillotine Cross)",
+};
+
+// Extra notes shown in the hover text
+const BuffNotes: Record<string, string> = {
+  "Party Rush To Windmill Lesson": "Use together with Rush To Windmill. ATK = Lesson Lv + Job Lv/5 (assumes the supporter is Job Lv 70, +14).",
+  "Party Unlimited Humming Voice": "The extra bonus from the supporter's Lesson skill is not included (no formula available).",
 };
 
 // Readable names for the bonus keys that appear in the buff list
@@ -74,6 +79,7 @@ const publishBuffInfo = (buffs: ActiveSkillModel[]) => {
     const options = (buff.dropdown || []).filter((a: any) => a.bonus);
     if (!options.length) continue;
     const lines = options.length === 1 ? [bonusText(options[0].bonus)] : options.map((a: any) => `${a.label}: ${bonusText(a.bonus)}`);
+    if (BuffNotes[buff.name]) lines.push(BuffNotes[buff.name]);
     info[buff.label] = { debuff: !!buff.isDebuff, lines };
   }
   (globalThis as any).__jobBuffInfo = info;
