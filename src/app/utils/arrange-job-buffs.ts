@@ -85,7 +85,11 @@ const publishBuffInfo = (buffs: ActiveSkillModel[]) => {
   (globalThis as any).__jobBuffInfo = info;
 };
 
+// ปิดไว้เพราะยังไม่ได้ใช้งาน (ลบชื่อออกจากรายการนี้เพื่อเปิดกลับ)
+const HiddenBuffs = ["Odin's Power","Ep21 Race","Ep21 ATK MATK","Ep21 Speed"];
+
 export const arrangeJobBuffs = (buffs: ActiveSkillModel[]): ActiveSkillModel[] => {
+  buffs = buffs.filter((a) => !HiddenBuffs.includes(a.name));
   const byName = new Map(buffs.map((a) => [a.name, a]));
   for (const [name, label] of Object.entries(BuffLabels)) {
     const buff = byName.get(name);
