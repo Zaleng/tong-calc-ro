@@ -29,6 +29,7 @@
             "assets": [
               "src/favicon.ico",
               "src/color-theme.js",
+              "src/multi-skill.js",
               "src/monster-image.js",
               "src/buff-tooltip.js",
               "src/assets"

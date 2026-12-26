@@ -866,6 +866,7 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
   }
 
   private calculate() {
+    (window as any).roMultiSkill?.(this);
     const calc = this.prepare(this.calculator);
 
     this.totalSummary = calc.getTotalSummary();
