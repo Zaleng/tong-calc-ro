@@ -3597,7 +3597,17 @@
     "unusableClass": [
       "Novice"
     ],
-    "script": {}
+    "script": {
+      "str": [
+        "EQUIP[Odin's Blessing&&Magni's Cap]===2"
+      ],
+      "def": [
+        "EQUIP[Odin's Blessing&&Magni's Cap]===5"
+      ],
+      "mdef": [
+        "EQUIP[Odin's Blessing&&Magni's Cap]===5"
+      ]
+    }
   },
   "2115": {
     "id": 2115,
@@ -3778,7 +3788,7 @@
         "7===2"
       ],
       "aspdPercent": [
-        "EQUIP[Encyclopedia]===1"
+        "EQUIP[Encyclopedia]REFINE[weapon==1]---1"
       ]
     }
   },
@@ -3808,7 +3818,7 @@
       ],
       "matk": [
         "7===20",
-        "EQUIP[Rafini Staff]REFINE[weapon==1]---15",
+        "EQUIP[Rafini Staff]REFINE[shield==9]REFINE[weapon==1]---15",
         "EQUIP[Rafini Staff]REFINE[weapon==10]===50"
       ],
       "vct": [
@@ -220669,12 +220679,6 @@
       "drop": [
         "GRADE[me==A]===5"
       ],
-      "p_size_all": [
-        "GRADE[me==C]2---1"
-      ],
-      "m_size_all": [
-        "GRADE[me==C]2---1"
-      ],
       "exp_race_plant": [
         "EQUIP[Alnoldi Card]===5",
         "EQUIP[Alnoldi Card]REFINE[8]===5",
@@ -311437,6 +311441,95 @@
       ],
       "vct": [
         "5"
+      ]
+    }
+  },
+  "1564": {
+    "id": 1564,
+    "aegisName": "Encyclopedia_2",
+    "name": "Encyclopedia [2]",
+    "unidName": "Book",
+    "resName": "대백과사전",
+    "description": "สารานุกรมจากสำนักพิมพ์แห่งหนึ่งในเมือง Prontera ขึ้นชื่อเรื่องความแข็งของสันหนังสือ\nผู้โดนหนังสือเล่มนี้ตีจะต้องร้องด้วยความเจ็บปวดเพราะความแข็งของมัน\nMatk + 15%, INT + 3, DEX + 2, CRI + 20.\nค่า CRI จะเพิ่มขึ้นโดยขึ้นอยู่กับค่า LUK ของผู้ใช้\nประเภท : ^777777Book^000000 พลังโจมตี : ^777777110^000000\nน้ำหนัก : ^777777200^000000\nอาวุธเลเวล : ^7777773^000000\nเลเวลที่ต้องการ : ^77777770^000000\nอาชีพ : ^777777Priest/Sage/Taekwon Master^000000",
+    "slots": 2,
+    "itemTypeId": 1,
+    "itemSubTypeId": 271,
+    "itemLevel": 3,
+    "attack": 110,
+    "defense": null,
+    "weight": 200,
+    "requiredLevel": 70,
+    "location": null,
+    "compositionPos": null,
+    "usableClass": [
+      "Priest",
+      "Sage",
+      "Taekwondo"
+    ],
+    "script": {
+      "matkPercent": [
+        "15"
+      ],
+      "int": [
+        "3"
+      ],
+      "dex": [
+        "2"
+      ],
+      "cri": [
+        "20"
+      ]
+    }
+  },
+  "2353": {
+    "id": 2353,
+    "aegisName": "Odin_s_Blessing_1",
+    "name": "Odin's Blessing [1]",
+    "unidName": "Odin's Blessing",
+    "resName": "오딘의축복",
+    "description": "ชิ้นส่วนหลักของ Hermod Armor set\nถ้าผู้ใช้สวม Stone Buckler[1] และ Magni's Cap ไว้ด้วยจะได้รับ Str +2 Def +5 Mdef +5\nถ้าใส่โดย Swordman Class จะได้รับ Def +6 เพิ่ม\nประเภท : ^777777Armor^000000 พลังป้องกัน : ^77777753^000000\nน้ำหนัก : ^777777250^000000\nLv ที่ต้องการ : ^77777765^000000\nอาชีพ : ^777777ทุกอาชีพ ยกเว้น Novice Cls^000000",
+    "slots": 1,
+    "itemTypeId": 2,
+    "itemSubTypeId": 513,
+    "itemLevel": null,
+    "attack": null,
+    "defense": 53,
+    "weight": 250,
+    "requiredLevel": 65,
+    "location": null,
+    "compositionPos": null,
+    "usableClass": [
+      "all"
+    ],
+    "script": {
+      "def": [
+        "USED[Swordman]===6"
+      ]
+    }
+  },
+  "5122": {
+    "id": 5122,
+    "aegisName": "Magni_s_Cap",
+    "name": "Magni's Cap",
+    "unidName": "Magni's Cap",
+    "resName": "메긴캡",
+    "description": "หมวกของ Magni บุตรแห่ง Thor มันเหมือนจะมอบพลังอันไร้ขีดจำกัดแห่ง Magni ให้แก่ผู้ใช้\nSTR +2\n^99FF66Magni Set^000000\n^00FF00Magni's Hat^000000\n^00FF00Stone Buckler^000000\n^00FF00Odin's Blessing^000000\n+2 STR, +5 MDEF, +5 DEF\nSwordman Class : ได้รับ DEF เพิ่มขึ้น 6 (รวม 11 DEF)\nประเภท : ^777777Headgear^000000\nพลังป้องกัน : ^7777779^000000\nใช้สำหรับ : ^777777Upper^000000\nน้ำหนัก : ^777777100^000000\nLv ที่ต้องการ : ^77777765^000000\nอาชีพ : ^777777ทุกอาชีพ ยกเว้น Novice Cls^000000",
+    "slots": 0,
+    "itemTypeId": 2,
+    "itemSubTypeId": 512,
+    "itemLevel": null,
+    "attack": null,
+    "defense": 9,
+    "weight": 100,
+    "requiredLevel": 65,
+    "location": "Upper",
+    "compositionPos": null,
+    "usableClass": [
+      "all"
+    ],
+    "script": {
+      "str": [
+        "2"
       ]
     }
   }
