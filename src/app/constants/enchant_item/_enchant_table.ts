@@ -1093,7 +1093,6 @@ const OurEnchantTable: EntTable[] = [
   { name: 'Star_Suit_Of_Crt', enchants: [null, nebular2, nebular3, nebular4] },
   { name: 'Star_Robe_Of_Spl', enchants: [null, nebular2, nebular3, nebular4] },
   { name: 'Star_Robe_Of_Wis', enchants: [null, nebular2, nebular3, nebular4] },
-  { name: 'Sunglasses_', enchants: [null, ['Evt_HonorEnc_A'], ['Evt_HonorEnc_Melee', 'Evt_HonorEnc_Range', 'Evt_HonorEnc_Magic'], ['Evt_HonorEnc_Melee', 'Evt_HonorEnc_Range', 'Evt_HonorEnc_Magic']] },
     ...orrivaneCrownCodes.map((c) => ({ name: `LMN_Orrivane_C_${c}`, enchants: [null, null, orrivaneCrownA, orrivaneCrownB] as EntTable['enchants'] })),
   ...orrivaneRingCodes.map((c) => ({ name: `${c}_Orrivane_R_TH`, enchants: [null, [`Orrivane_Enc_${c}`], orrivaneRingA, orrivaneRingB] as EntTable['enchants'] })),
 
@@ -1789,17 +1788,6 @@ const OurEnchantTable: EntTable[] = [
   { name: "Angel_R_Wing_RD_LT", enchants: [null, null, angelRibbonWing3, angelRibbonWing4] },
   { name: "Angel_R_Wing_WH_LT", enchants: [null, null, angelRibbonWing3, angelRibbonWing4] },
 
-  { name: "5th_Mask_Melee", enchants: [null, anni5th, anni5th, anni5th] },
-  { name: "5th_Mask_Magic", enchants: [null, anni5th, anni5th, anni5th] },
-  { name: "5th_Mask_Range", enchants: [null, anni5th, anni5th, anni5th] },
-  { name: "Karasu_TenguMask_", enchants: [null, anni5th, anni5th, anni5th] },
-  { name: "WishingTree_", enchants: [null, anni5th, anni5th, anni5th] },
-  { name: "CherubCoronet_", enchants: [null, anni5th, anni5th, anni5th] },
-  { name: "Clown_Smiling_", enchants: [null, anni5th, anni5th, anni5th] },
-  { name: "Imperial_Earwing_", enchants: [null, anni5th, anni5th, anni5th] },
-  { name: "D_Protect_Shields", enchants: [null, anni5th, anni5th, anni5th] },
-  { name: "Ear_Of_Abyss_TH", enchants: [null, anni5th, anni5th, anni5th] },
-  { name: "Raven_Of_Tomb_LT", enchants: [null, anni5th, anni5th, anni5th] },
 
   { name: "S_Master_Weapon", enchants: [null, null, mShadow3, mShadow4] },
   { name: "S_Master_Shield", enchants: [null, null, mShadow3, mShadow4] },
