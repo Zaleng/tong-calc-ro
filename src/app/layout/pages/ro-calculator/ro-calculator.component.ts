@@ -735,6 +735,8 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
       })
       .getSkillBonusAndName();
 
+    // ยาที่ลบออกแล้ว ล้างค่าจาก preset เก่าด้วย
+    this.model.aspdPotions = (this.model.aspdPotions || []).filter((x) => ![103428,103429,103430,103431,102911,102912,102913,102924,103065,103066,103067].includes(x));
     const { consumables, consumables2, aspdPotion, aspdPotions } = this.model;
     const usedSupBattlePill = consumables.includes(12792);
     const usedHpL = consumables.includes(12424);
