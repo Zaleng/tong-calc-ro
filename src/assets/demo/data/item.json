@@ -223796,7 +223796,7 @@
         "11===10"
       ],
       "Silvervine Stem Spear": [
-        "20"
+        "LEARN_SKILL[Catnip Meteor==5]===20"
       ],
       "matk": [
         "LEARN_SKILL[Nyang Grass==5]50",
@@ -224420,7 +224420,7 @@
         "3---110"
       ],
       "sp": [
-        "3---3"
+        "3---10"
       ],
       "aspdPercent": [
         "9===7"
@@ -225997,10 +225997,10 @@
         "REFINE[13]SUM[con==60]===15"
       ],
       "hplus": [
-        "REFINE[13]SUM[crt==60]===15"
+        "REFINE[13]SUM[crt==60]===10"
       ],
       "cRate": [
-        "REFINE[13]SUM[crt==60]===15"
+        "REFINE[13]SUM[crt==60]===10"
       ],
       "pAtk": [
         "GRADE[boot==C]===5"
@@ -229055,15 +229055,15 @@
         "EQUIP[Signet of Circulation: Autumn]===7"
       ],
       "m_my_element_poison": [
-        "11===15",
+        "9===15",
         "GRADE[me==A]===15"
       ],
       "m_my_element_dark": [
-        "11===15",
+        "9===15",
         "GRADE[me==A]===15"
       ],
       "m_my_element_neutral": [
-        "11===15",
+        "9===15",
         "GRADE[me==A]===15"
       ],
       "fct": [
