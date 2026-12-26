@@ -155,5 +155,10 @@ export const ExtraOptionTable = {
   BP11_Regulus_Armor: 3,
   Corrupt_P_R_Cloth: 3,
   Corrupt_P_R_Cloth2: 3,
+  Flame_E_R_Armor2: 3,
+  Ice_S_R_Suits2: 3,
+  Soul_P_R_Robe2: 3,
+  ST_Orleans_Gown: 3,
+  ST_Naga_Armor: 3,
 
 } as const;
