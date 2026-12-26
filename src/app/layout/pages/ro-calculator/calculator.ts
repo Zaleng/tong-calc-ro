@@ -1020,6 +1020,9 @@ export class Calculator {
         return sum + Number(restCondition);
       }, 0);
 
+      // Big Eggring Card: penalties never push this card's own bonus below 0
+      if (item.id === 4662 && total[attr] < 0) total[attr] = 0;
+
       if (attr.startsWith('chance__') && isNumber(total[attr]) && total[attr] !== 0) {
         const actualAttr = attr.replace('chance__', '');
         // console.log({ actualAttr, t: total[attr] });
