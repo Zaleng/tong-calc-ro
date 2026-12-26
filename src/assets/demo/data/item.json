@@ -60259,6 +60259,9 @@
     "location": null,
     "compositionPos": 769,
     "script": {
+      "hp": [
+        "500"
+      ],
       "chance__p_element_neutral": [
         "EQUIP[Singing Pere Card&&Playing Pere Card]===200"
       ],
