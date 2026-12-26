@@ -1239,7 +1239,7 @@ export class Calculator {
 
         switch(valNum) {
           case 10020: // Betelgeuse +20%
-            if (this.monster.data.name === 'Betelgeuse') {
+            if (this.monster.data.name.includes('Betelgeuse')) {
               valNum = 20;
             } else
               valNum = 0;
