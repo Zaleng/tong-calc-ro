@@ -127,8 +127,10 @@ export class HpSpCalculator {
 
   calculate() {
     try {
-      const baseHp = this.hpSpTable[this._dataIndex].baseHp[Math.min(this._level, 250)];
-      const baseSp = this.hpSpTable[this._dataIndex].baseSp[Math.min(this._level, 250)];
+      const tableHp = this.hpSpTable[this._dataIndex].baseHp;
+      const baseHp = tableHp[Math.min(this._level, Math.max(...Object.keys(tableHp).map(Number)))];
+      const tableSp = this.hpSpTable[this._dataIndex].baseSp;
+      const baseSp = tableSp[Math.min(this._level, Math.max(...Object.keys(tableSp).map(Number)))];
 
       const { hp, hpPercent, sp, spPercent } = this._totalBonus;
       // console.log({ baseHp, baseSp, hp, hpPercent, sp, spPercent });
