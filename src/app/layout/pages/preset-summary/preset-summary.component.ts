@@ -43,6 +43,7 @@ export class PresetSummaryComponent implements OnInit, OnDestroy {
   private subscribtions = [] as Subscription[];
 
   isLoading = false;
+  infoDate = '';
 
   allItemPositions = Object.values(EquipmentPosition);
   allClasses = getClassDropdownList();
@@ -72,6 +73,10 @@ export class PresetSummaryComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.loadData();
     this.subscribeEvent();
+    fetch('assets/demo/data/x_summaryInfo.json', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((j) => (this.infoDate = j.date))
+      .catch(() => {});
   }
 
   ngOnDestroy(): void {
