@@ -163,10 +163,19 @@ html ::-webkit-scrollbar-thumb{background:linear-gradient(${a},${b},${c}) !impor
 `;
   }
 
-  async function apply(id) {
+  // ธีมเทศกาล: ใช้เป็นค่าเริ่มต้นชั่วคราว 1 ธ.ค. - 5 ม.ค. (แก้วันที่ตรงนี้ได้)
+  const PICKED = 'colorThemeSeasonPick';
+  function season() {
+    const d = new Date();
+    if (d.getMonth() === 11) return `${d.getFullYear()}`;
+    if (d.getMonth() === 0 && d.getDate() <= 5) return `${d.getFullYear() - 1}`;
+    return '';
+  }
+
+  async function apply(id, persist = true) {
     if (!THEMES[id]) id = 'default';
     wanted = id;
-    try { localStorage.setItem(KEY, id); } catch (e) {}
+    if (persist) try { localStorage.setItem(KEY, id); } catch (e) {}
     mark();
     if (id === 'default') {
       document.getElementById('color-theme-css')?.remove();
@@ -211,7 +220,10 @@ html ::-webkit-scrollbar-thumb{background:linear-gradient(${a},${b},${c}) !impor
       if (t.mix) { // วงกลมหลายสี
         b.querySelector('svg').outerHTML = `<span aria-hidden="true" style="width:32px;height:32px;flex:none;border-radius:50%;background:conic-gradient(${t.mix.concat(t.mix[0]).join(',')})"></span>`;
       }
-      b.onclick = () => apply(id);
+      b.onclick = () => {
+        try { localStorage.setItem(PICKED, season()); } catch (e) {} // เลือกเองแล้ว ไม่บังคับธีมเทศกาล
+        apply(id);
+      };
       box.lastChild.appendChild(b);
     }
     scale.parentNode.insertBefore(box, scale);
@@ -234,5 +246,9 @@ html ::-webkit-scrollbar-thumb{background:linear-gradient(${a},${b},${c}) !impor
 
   let saved = 'default';
   try { saved = localStorage.getItem(KEY) || 'default'; } catch (e) {}
-  apply(saved);
+  let picked = '';
+  try { picked = localStorage.getItem(PICKED) || ''; } catch (e) {}
+  // เฉพาะคนที่ใช้สีเริ่มต้นและยังไม่ได้เลือกเองในเทศกาลนี้ และไม่บันทึกทับค่าเดิม
+  if (saved === 'default' && season() && picked !== season()) apply('xmas', false);
+  else apply(saved);
 })();
