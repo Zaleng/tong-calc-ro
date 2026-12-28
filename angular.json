@@ -28,6 +28,7 @@
             "aot": true,
             "assets": [
               "src/favicon.ico",
+              "src/apple-touch-icon.png",
               "src/color-theme.js",
               "src/tour.js",
               "src/multi-skill.js",
@@ -114,6 +115,7 @@
             "scripts": [],
             "assets": [
               "src/favicon.ico",
+              "src/apple-touch-icon.png",
               "src/assets"
             ]
           }
