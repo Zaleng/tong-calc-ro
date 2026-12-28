@@ -77,3 +77,13 @@ app-ro-calculator app-equipment{display:block;margin-top:1.3rem}app-ro-calculato
 .p-inputgroup:has(>p-selectbutton .p-selectbutton:empty)>p-selectbutton{display:none}.p-inputgroup:has(>p-selectbutton .p-selectbutton:empty)>.p-inputgroup-addon{flex:1 1 auto;justify-content:flex-start;text-align:left;font-weight:700;background:var(--primary-color)!important;color:var(--primary-color-text,#1f2d40)!important;border-color:var(--primary-color)!important}
 
 .select_skill .p-selectbutton .p-button.p-highlight[aria-label="Yes"],.select_skill .p-selectbutton .p-button.p-highlight[aria-label="Yes"]:hover{background:#3f9a60!important;border-color:#3f9a60!important;color:#fff!important}.select_skill .p-selectbutton .p-button.p-highlight[aria-label="No"],.select_skill .p-selectbutton .p-button.p-highlight[aria-label="No"]:hover{background:#c25454!important;border-color:#c25454!important;color:#fff!important}
+
+@media (max-width:767px){
+app-equipment>.grid>.col-3,app-equipment>.grid>.col-9{flex:0 0 100%;width:100%}
+app-equipment p-dropdown,app-equipment p-cascadeselect{display:block;width:100%}
+app-equipment .p-dropdown,app-equipment .p-cascadeselect{display:flex;width:100%}
+app-equipment .p-dropdown-label,app-equipment .p-cascadeselect-label{flex:1 1 auto;width:1%;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+app-equipment .item_template{min-width:0;overflow:hidden}
+app-equipment>.grid>.col-9>.grid>.col-4,app-equipment>.grid>.col-9>.grid>.col-12>.grid>.col-4{flex:0 0 100%;width:100%}
+app-equipment>.grid>.col-9>.grid>.col-12>.grid>.col-3{flex:0 0 50%;width:50%}
+}
