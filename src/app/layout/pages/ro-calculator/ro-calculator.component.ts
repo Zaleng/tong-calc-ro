@@ -919,7 +919,8 @@ export class RoCalculatorComponent implements OnInit, OnDestroy {
   getCompareCell(row: any, field: string) {
     const a = row[field];
     const b = row.compare?.[field];
-    if (field === 'health' || typeof a !== 'number' || typeof b !== 'number' || a === b) return { text: '', css: '' };
+    if (field === 'health' || typeof a !== 'number' || typeof b !== 'number') return { text: '', css: '' };
+    if (a === b) return { text: `\n=\u00a0${b.toLocaleString('en-US')}`, css: 'cmp_eq' };
     const percent = a && field !== 'skillHitKill' ? `\u00a0(${b > a ? '+' : ''}${(((b - a) / a) * 100).toFixed(1)}%)` : '';
     const better = field === 'skillHitKill' ? b < a : b > a;
     return { text: `\n\u2192\u00a0${b.toLocaleString('en-US')}${percent}`, css: better ? 'cmp_up' : 'cmp_down' };

@@ -26,8 +26,20 @@ export class CalcValueComponent {
 
   constructor() { }
 
+  get isEqualCompare() {
+    return (
+      this.showPercentDiff &&
+      this.enableCompare &&
+      this.max2 != null &&
+      this.max === this.max2 &&
+      this._min === this._min2 &&
+      (this.totalHit || 1) === (this.totalHit2 || 1)
+    );
+  }
+
   get compareStyleClass() {
     if (!this.isDisplayCompare) return this.styleClass2;
+    if (this.isEqualCompare) return 'cmp_eq';
 
     const isGreater = this.max2 > this.max;
 
@@ -49,7 +61,7 @@ export class CalcValueComponent {
   get isDisplayCompare() {
     const isDiffVale = this.max !== this.max2;
 
-    return this.enableCompare && this.max2 != null && isDiffVale;
+    return this.enableCompare && this.max2 != null && (isDiffVale || this.isEqualCompare);
   }
 
   get _min() {
@@ -66,7 +78,7 @@ export class CalcValueComponent {
   }
 
   get _diffPercent() {
-    if (!this.isDisplayCompare || !this.showPercentDiff) return '';
+    if (!this.isDisplayCompare || !this.showPercentDiff || this.isEqualCompare) return '';
 
     const avg1 = (this.totalHit || 1) * (this._min + this.max) / 2;
     const avg2 = (this.totalHit2 || 1) * (this._min2 + this.max2) / 2;
