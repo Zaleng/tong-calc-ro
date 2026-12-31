@@ -33,6 +33,7 @@
               "src/tour.js",
               "src/multi-skill.js",
               "src/drain-rate.js",
+              "src/equip-window.js",
               "src/monster-image.js",
               "src/buff-tooltip.js",
               "src/assets"
