@@ -242421,7 +242421,7 @@
       ],
       "melee": [
         "EQUIP[Violet Halo&&Sigrun's Wing_]===5",
-        "EQUIP[Violet Halo&&Sigrun's Wing_]REFINE[garment==9]===5"
+        "EQUIP[Violet Halo&&Sigrun's Wing_]REFINE[garment==9]===10"
       ],
       "perfectHit": [
         "EQUIP[Violet Halo&&Sigrun's Wing_]REFINE[garment==7]===10"
@@ -243958,7 +243958,7 @@
       ],
       "criDmg": [
         "level:35---1",
-        "level:175===5"
+        "LEVEL[175-999]level:35---1"
       ]
     }
   },
@@ -245030,11 +245030,11 @@
         "25"
       ],
       "chance__atkPercent": [
-        "1---1"
+        "REFINE[shield==1]---1"
       ],
       "chance__hit": [
         "2",
-        "1---1"
+        "REFINE[shield==1]---1"
       ],
       "Grand Cross": [
         "EQUIP[Dark Shield]level:1---1"
