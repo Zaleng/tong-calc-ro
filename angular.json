@@ -32,6 +32,7 @@
               "src/color-theme.js",
               "src/tour.js",
               "src/multi-skill.js",
+              "src/drain-rate.js",
               "src/monster-image.js",
               "src/buff-tooltip.js",
               "src/assets"
