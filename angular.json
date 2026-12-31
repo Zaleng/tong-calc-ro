@@ -35,6 +35,7 @@
               "src/drain-rate.js",
               "src/equip-window.js",
               "src/status-layout.js",
+              "src/battle-layout.js",
               "src/monster-image.js",
               "src/buff-tooltip.js",
               "src/assets"
