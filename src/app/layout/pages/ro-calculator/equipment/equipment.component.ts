@@ -130,7 +130,7 @@ export class EquipmentComponent implements OnChanges, OnInit {
         this.requireSet.delete('items')
       }
     }
-    if (changes['itemList'] && !changes['itemList']?.isFirstChange()) {
+    if (changes['itemList'] && (!changes['itemList']?.isFirstChange() || changes['itemList'].currentValue?.length)) {
       this.requireSet.delete('itemList')
     }
     if ((changes['mapEnchant'])) {
